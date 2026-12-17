@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>定级动画 · 样式 demo</title>
+<style>
+  :root { --ink:#3C322C; --muted:#8A7568; --orange:#F4A261; --paper:#FBF6EE; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; gap: 28px;
+    background:
+      radial-gradient(900px 520px at 12% 0%, #F6E6D4 0%, transparent 55%),
+      #EFE6DA;
+    font-family: "PingFang SC","Microsoft YaHei",sans-serif; color: var(--ink);
+  }
+  .desk-note { width: 260px; font-size: 13px; line-height: 1.65; color: #6A5648; }
+  .desk-note b { display: block; margin-bottom: 8px; font-size: 15px; color: var(--ink); }
+  .desk-note label { display: block; margin-top: 12px; font-size: 12px; font-weight: 700; color: #8A7568; }
+  .desk-note select, .desk-note button {
+    width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid #E7D3BE; background: #fff; font: inherit; cursor: pointer;
+  }
+  .phone {
+    width: 390px; height: 844px; border-radius: 36px; overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(255,249,242,.97), rgba(251,246,238,.95)),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 28px, rgba(246,230,212,.22) 28px 56px);
+    box-shadow: 0 28px 60px -28px rgba(60,40,24,.4);
+    position: relative; display: flex; flex-direction: column;
+  }
+  .phone::before {
+    content: "";
+    position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 64px;
+    background: linear-gradient(180deg, #FBF6EE 0%, #FBF6EE 58%, rgba(251,246,238,0));
+    pointer-events: none;
+  }
+  .back, .skip {
+    position: absolute; z-index: 6; top: 16px;
+    border: 0; background: rgba(255,255,255,.9); color: #8A7568;
+    font: inherit; cursor: pointer;
+  }
+  .back { left: 14px; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; line-height: 1; }
+  .skip {
+    right: 16px; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 99px;
+  }
+  .pressable { transition: transform .16s ease; }
+  .pressable.pressed { transform: scale(.96); }
+  .rank {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    transition: opacity .48s ease, transform .48s ease;
+  }
+  .rank.out { opacity: 0; transform: translateY(-8px); }
+  .rank.hide { display: none; }
+  .avatar { width: 168px; animation: bob 3.2s ease-in-out infinite; }
+  .avatar img { width: 150px; display: block; margin: 0 auto; filter: drop-shadow(0 14px 18px rgba(190,104,32,.22)); }
+  .avatar.pop img { animation: grow .55s cubic-bezier(.22,1,.36,1); }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  @keyframes grow { from { transform: scale(.94); } to { transform: scale(1); } }
+  .lv {
+    padding: 8px 16px; border-radius: 999px; background: #fff; font-weight: 700; color: #C56A12;
+    box-shadow: 0 10px 24px -18px rgba(180,90,20,.55);
+  }
+  .badge { font-size: 12px; font-weight: 700; color: #8A7568; }
+  .map { display: none; flex: 1; overflow: auto; padding: 58px 14px 148px; }
+  .map.show { display: block; animation: mapIn .5s ease both; }
+  @keyframes mapIn { from { opacity: 0; transform: translateY(12px); } }
+  .block { position: relative; margin: 0 0 18px; padding: 8px 8px 14px; border-radius: 26px; }
+  .tone-0 { background: linear-gradient(180deg, rgba(255,220,180,.78), rgba(255,246,234,.3)); }
+  .tone-1 { background: linear-gradient(180deg, rgba(196,230,206,.78), rgba(244,251,246,.3)); }
+  .tone-2 { background: linear-gradient(180deg, rgba(255,196,160,.74), rgba(255,244,236,.28)); }
+  .tone-3 { background: linear-gradient(180deg, rgba(186,214,240,.76), rgba(240,248,252,.28)); }
+  .tone-4 { background: linear-gradient(180deg, rgba(244,198,214,.76), rgba(255,244,246,.28)); }
+  .chapter, .node { scroll-margin-top: 72px; scroll-margin-bottom: 180px; }
+  .chapter { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; margin: 4px 4px 12px; }
+  .chapter em {
+    width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(255,255,255,.72); font-style: normal; font-size: 13px; font-weight: 800; color: #8A776C;
+    transition: background .35s ease, color .35s ease;
+  }
+  .chapter b { display: block; font-size: 15px; }
+  .chapter span { font-size: 11px; font-weight: 700; color: #8A776C; }
+  .chapter.on em, .chapter.lit em { background: #fff; }
+  .tone-0 .chapter.on em, .tone-0 .chapter.lit em { color: #C56A12; }
+  .tone-1 .chapter.on em, .tone-1 .chapter.lit em { color: #3E8F62; }
+  .tone-2 .chapter.on em, .tone-2 .chapter.lit em { color: #D06A3A; }
+  .tone-3 .chapter.on em, .tone-3 .chapter.lit em { color: #3A78B4; }
+  .tone-4 .chapter.on em, .tone-4 .chapter.lit em { color: #C45B78; }
+  .tone-0 .chapter.on span, .tone-0 .chapter.lit span { color: #C56A12; }
+  .tone-1 .chapter.on span, .tone-1 .chapter.lit span { color: #3E8F62; }
+  .tone-2 .chapter.on span, .tone-2 .chapter.lit span { color: #D06A3A; }
+  .tone-3 .chapter.on span, .tone-3 .chapter.lit span { color: #3A78B4; }
+  .tone-4 .chapter.on span, .tone-4 .chapter.lit span { color: #C45B78; }
+  .fog {
+    position: absolute; z-index: 2; left: 6px; right: 6px; top: 58px; bottom: 6px;
+    border-radius: 20px; overflow: hidden; pointer-events: none;
+    background: rgba(236,240,242,.42);
+  }
+  .fog i {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.98) 0%, rgba(255,255,255,.55) 56%, transparent 74%);
+    animation: drift 6.4s ease-in-out infinite;
+  }
+  .fog i:nth-child(1) { width: 200px; height: 110px; left: -30px; top: 6px; }
+  .fog i:nth-child(2) { width: 220px; height: 128px; right: -40px; top: 86px; animation-delay: -2.1s; }
+  .fog i:nth-child(3) { width: 180px; height: 100px; left: 24px; bottom: 4px; animation-delay: -3.6s; }
+  .fog i:nth-child(4) { width: 140px; height: 80px; right: 20px; top: 36px; animation-delay: -1.2s; }
+  .block.open:not(.settled) .fog { animation: veil 1.05s ease forwards; }
+  .block.open:not(.settled) .fog i:nth-child(1) { animation: puffL 1.05s ease forwards; }
+  .block.open:not(.settled) .fog i:nth-child(2) { animation: puffR 1.05s ease forwards; }
+  .block.open:not(.settled) .fog i:nth-child(3) { animation: puffL 1.05s ease forwards; }
+  .block.open:not(.settled) .fog i:nth-child(4) { animation: puffR 1.05s ease forwards; }
+  .block.open.settled .fog { opacity: 0; }
+  @keyframes drift { 50% { transform: translate3d(12px, -8px, 0) scale(1.05); } }
+  @keyframes veil { to { opacity: 0; } }
+  @keyframes puffL { to { transform: translate3d(-26px, -16px, 0) scale(1.18); opacity: 0; } }
+  @keyframes puffR { to { transform: translate3d(24px, -12px, 0) scale(1.14); opacity: 0; } }
+  .node {
+    width: 214px; min-height: 92px; border-radius: 20px; padding: 16px 14px 14px; position: relative; z-index: 1;
+    background: rgba(255,255,255,.46); color: #8A7568;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.65);
+  }
+  .node.left { margin-right: auto; }
+  .node.right { margin-left: auto; }
+  .node .tag {
+    position: absolute; top: -11px; right: 16px; background: #C9B8A8; color: #fff;
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px 10px 10px 4px;
+  }
+  .node.right .tag { right: auto; left: 16px; }
+  .node .kind { font-size: 11px; font-weight: 700; letter-spacing: .3px; }
+  .node .name { margin-top: 6px; font-size: 15px; font-weight: 700; line-height: 1.35; }
+  .node .lock {
+    position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
+    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.7); font-size: 12px;
+  }
+  .node.on, .node.lit {
+    background: #fff; color: var(--ink);
+    box-shadow: 0 12px 24px -16px rgba(60,40,24,.4);
+  }
+  .node.on { animation: light .48s ease both; }
+  .node.on.xue .tag, .node.lit.xue .tag { background: #F4A261; }
+  .node.on.lian .tag, .node.lit.lian .tag { background: #5EAE68; }
+  .node.on.ping .tag, .node.lit.ping .tag { background: #D46A88; }
+  .node.on .lock, .node.lit .lock { display: none; }
+  .node.on.xue, .node.lit.xue { box-shadow: inset 0 0 0 1.5px #F4A261, 0 12px 24px -16px rgba(60,40,24,.35); }
+  .node.on.lian, .node.lit.lian { box-shadow: inset 0 0 0 1.5px #7BC67E, 0 12px 24px -16px rgba(60,40,24,.35); }
+  .node.on.ping, .node.lit.ping { box-shadow: inset 0 0 0 1.5px #E7A0B4, 0 12px 24px -16px rgba(60,40,24,.35); }
+  .node.on.now { animation: light .48s ease both, breath 2.4s ease-in-out .48s infinite; }
+  .map.instant .node.on { animation: none; }
+  .map.instant .node.on.now { animation: breath 2.4s ease-in-out infinite; }
+  @keyframes light { from { transform: translateY(8px); opacity: .25; } }
+  @keyframes breath {
+    0%,100% { box-shadow: 0 0 0 0 rgba(244,162,97,.28), inset 0 0 0 1.5px #F4A261; }
+    50% { box-shadow: 0 0 0 8px rgba(244,162,97,0), inset 0 0 0 1.5px #F4A261; }
+  }
+  .join { height: 46px; position: relative; }
+  .join .across, .join .down {
+    position: absolute; border-color: #E7D3BE; border-style: dashed; opacity: .7;
+  }
+  .join .across { top: 10px; left: 40px; right: 40px; border-top-width: 2px; transform: scaleX(0); }
+  .join.to-right .across { transform-origin: left center; }
+  .join.to-left .across { transform-origin: right center; }
+  .join .down { top: 10px; bottom: 0; border-left-width: 2px; transform: scaleY(0); transform-origin: top center; }
+  .join.to-right .down { right: 40px; }
+  .join.to-left .down { left: 40px; }
+  .join.on .across, .join.on .down {
+    border-color: #F4A261; opacity: 1; transform: scale(1);
+    transition: transform .42s ease, border-color .42s ease, opacity .42s ease;
+  }
+  .join.on .down { transition-delay: .16s; }
+  .map.instant .join.on .across, .map.instant .join.on .down { transition: none; }
+  .unlock {
+    position: absolute; z-index: 4; left: 50%; top: 54%;
+    transform: translate(-50%, -50%);
+    border: 0; background: #fff; color: #C56A12;
+    font: inherit; font-size: 13px; font-weight: 700;
+    padding: 8px 18px; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 10px 22px -14px rgba(60,40,24,.5);
+  }
+  .unlock.pressed { transform: translate(-50%, -50%) scale(.96); }
+  .sheet, .explain {
+    position: absolute; z-index: 5; background: #fff;
+    box-shadow: 0 18px 40px -24px rgba(60,40,24,.45);
+  }
+  .sheet {
+    display: none; left: 16px; right: 16px; bottom: 22px;
+    border-radius: 22px; padding: 18px 16px 16px; text-align: center;
+  }
+  .sheet.show { display: block; animation: rise .4s cubic-bezier(.2,1.05,.4,1); }
+  .sheet h3, .explain h3 { margin: 0; font-size: 17px; line-height: 1.45; }
+  .sheet p, .explain p { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: #6A5648; font-weight: 650; }
+  .go, .later {
+    width: 100%; border: 0; border-radius: 14px; padding: 12px;
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .go {
+    margin-top: 14px;
+    background: linear-gradient(180deg,#FFB15A,#F08A2A); color: #fff;
+  }
+  .later { margin-top: 8px; background: #F6EFE6; color: #8A7568; }
+  .explain {
+    display: none; inset: 0; border-radius: 36px; padding: 72px 22px 28px;
+    flex-direction: column;
+  }
+  .explain.show { display: flex; animation: mapIn .35s ease both; }
+  .explain .body { flex: 1; overflow: auto; }
+  .toast {
+    display: none; position: absolute; z-index: 7; left: 28px; right: 28px; bottom: 28px;
+    background: rgba(60,50,44,.9); color: #fff; text-align: center;
+    font-size: 13px; font-weight: 650; line-height: 1.5;
+    padding: 12px 14px; border-radius: 14px;
+  }
+  .toast.show { display: block; animation: rise .3s ease; }
+  @keyframes rise { from { transform: translateY(12px); opacity: 0; } }
+</style>
+</head>
+<body>
+  <aside class="desk-note">
+    <b>定级动画 · 样式 demo</b>
+    定级先由 Q仔 整理，再从序章走到所选章节：每章先散雾，再沿虚线点亮。阶段升高不重播已经打开的章。更高的章继续盖着，只有紧邻的下一章有「解锁」。
+    <label for="mode">这段动画</label>
+    <select id="mode">
+      <option value="rank">定级</option>
+      <option value="up">阶段升高</option>
+    </select>
+    <div id="from-wrap" hidden>
+      <label for="from">上次已经打开到</label>
+      <select id="from">
+        <option value="0">序章</option>
+        <option value="1">分享会</option>
+        <option value="2">高EQ一阶</option>
+        <option value="3">高EQ二阶</option>
+      </select>
+    </div>
+    <label for="to" id="to-label">这次打开到</label>
+    <select id="to">
+      <option value="0">序章</option>
+      <option value="1">分享会</option>
+      <option value="2" selected>高EQ一阶</option>
+      <option value="3">高EQ二阶</option>
+      <option value="4">亲密关系工作坊</option>
+    </select>
+    <button id="replay" class="pressable" type="button">重播</button>
+  </aside>
+  <div class="phone">
+    <button class="back pressable" id="back" type="button" aria-label="返回">‹</button>
+    <button class="skip pressable" id="skip" type="button">跳过</button>
+    <div class="rank" id="rank">
+      <div class="avatar" id="avatar"><img src="assets/mascot-xiaoq.svg" alt="小Q"></div>
+      <div class="lv" id="lv">学习章节</div>
+      <div class="badge" id="badge">正在为你整理学习章节</div>
+    </div>
+    <div class="map" id="map"></div>
+    <div class="sheet" id="sheet">
+      <h3 id="sheet-title">你的学习章节已经准备好了</h3>
+      <p id="sheet-copy"></p>
+      <button class="go pressable" id="go" type="button">开始学习</button>
+    </div>
+    <div class="explain" id="explain">
+      <div class="body">
+        <h3 id="ex-title"></h3>
+        <p id="ex-copy"></p>
+      </div>
+      <button class="go pressable" id="ex-go" type="button">去查看</button>
+      <button class="later pressable" id="ex-later" type="button">下次再说</button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+<script>
+  var CHAPTERS = [
+    { short: "序章", name: "序章" },
+    { short: "分享会", name: "分享会" },
+    { short: "一阶", name: "高EQ智慧父母一阶" },
+    { short: "二阶", name: "高EQ智慧父母二阶" },
+    { short: "亲密关系工作坊", name: "亲密关系工作坊" }
+  ];
+  var NODES = [
+    [
+      { cls: "xue", kind: "学", sub: "直播", name: "进入这一节直播" },
+      { cls: "lian", kind: "练", sub: "练习", name: "做一次练习" },
+      { cls: "ping", kind: "评", sub: "测评", name: "做一次测评" }
+    ],
+    [
+      { cls: "xue", kind: "学", sub: "短视频", name: "进入这一条短视频" },
+      { cls: "lian", kind: "练", sub: "练习", name: "做一次练习" },
+      { cls: "ping", kind: "评", sub: "测评", name: "做一次测评" }
+    ],
+    [
+      { cls: "xue", kind: "学", sub: "线上课程", name: "进入这一节课程" },
+      { cls: "lian", kind: "练", sub: "练习", name: "做一次练习" },
+      { cls: "ping", kind: "评", sub: "测评", name: "做一次测评" }
+    ],
+    [
+      { cls: "xue", kind: "学", sub: "线上课程", name: "进入这一节课程" },
+      { cls: "lian", kind: "练", sub: "练习", name: "做一次练习" },
+      { cls: "ping", kind: "评", sub: "测评", name: "做一次测评" }
+    ],
+    [
+      { cls: "xue", kind: "学", sub: "直播", name: "进入这一节直播" },
+      { cls: "lian", kind: "练", sub: "练习", name: "做一次练习" },
+      { cls: "ping", kind: "评", sub: "测评", name: "做一次测评" }
+    ]
+  ];
+  var timers = [];
+  var run = { mode: "rank", to: 2, from: -1 };
+
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function press(btn, fn) {
+    btn.classList.add("pressed");
+    setTimeout(function () {
+      btn.classList.remove("pressed");
+      fn();
+    }, 160);
+  }
+  function toast(text) {
+    var el = document.getElementById("toast");
+    el.textContent = text;
+    el.classList.add("show");
+    later(function () { el.classList.remove("show"); }, 1600);
+  }
+  function readRun() {
+    var mode = document.getElementById("mode").value;
+    var to = +document.getElementById("to").value;
+    var from = mode === "up" ? +document.getElementById("from").value : -1;
+    if (mode === "up" && to <= from) {
+      to = Math.min(4, from + 1);
+      document.getElementById("to").value = String(to);
+    }
+    return { mode: mode, to: to, from: from };
+  }
+
+  function renderMap(from) {
+    var html = "";
+    var step = 0;
+    CHAPTERS.forEach(function (ch, ci) {
+      var opened = ci <= from;
+      html += '<section class="block tone-' + ci + (opened ? " open settled" : "") + '" data-block="' + ci + '">';
+      html += '<div class="chapter' + (opened ? " lit" : "") + '" data-ch="' + ci + '"><em>0' + (ci + 1) + "</em><div><b>" + ch.name + "</b><span>" + (opened ? "已经打开" : "还盖着") + "</span></div></div>";
+      html += "<div class=\"fog\"><i></i><i></i><i></i><i></i></div>";
+      NODES[ci].forEach(function (k, ki) {
+        var side = step % 2 === 0 ? "left" : "right";
+        if (step) {
+          var dir = side === "right" ? "to-right" : "to-left";
+          var joinOn = opened ? " on" : "";
+          html += '<div class="join ' + dir + joinOn + '" data-join="' + ci + "-" + ki + '"><i class="across"></i><i class="down"></i></div>';
+        }
+        html += '<div class="node ' + side + " " + k.cls + (opened ? " lit" : "") + '" data-node="' + ci + "-" + ki + '">' +
+          '<span class="tag">' + k.kind + "</span>" +
+          '<div class="kind">' + k.kind + " · " + k.sub + "</div>" +
+          '<div class="name">' + k.name + "</div>" +
+          '<span class="lock">锁</span></div>';
+        step++;
+      });
+      html += "</section>";
+    });
+    document.getElementById("map").innerHTML = html;
+  }
+
+  function openChapter(ci) {
+    var el = document.querySelector('[data-ch="' + ci + '"]');
+    el.classList.add("on");
+    el.querySelector("span").textContent = "已经打开";
+    document.querySelector('[data-block="' + ci + '"]').classList.add("open");
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function openNode(ci, ki) {
+    var el = document.querySelector('[data-node="' + ci + "-" + ki + '"]');
+    var join = document.querySelector('[data-join="' + ci + "-" + ki + '"]');
+    if (join) join.classList.add("on");
+    document.querySelectorAll(".node.now").forEach(function (n) { n.classList.remove("now"); });
+    el.classList.add("on", "now");
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function revealTo(from, to) {
+    var map = document.getElementById("map");
+    map.classList.add("instant");
+    for (var ci = Math.max(0, from + 1); ci <= to; ci++) openChapter(ci);
+    for (var cj = Math.max(0, from + 1); cj <= to; cj++) {
+      NODES[cj].forEach(function (_, ki) { openNode(cj, ki); });
+    }
+    document.querySelector('[data-block="' + to + '"]').scrollIntoView({ block: "center" });
+    later(function () { map.classList.remove("instant"); }, 40);
+  }
+  function markNext(to) {
+    if (to >= CHAPTERS.length - 1) return;
+    var next = document.querySelector('[data-block="' + (to + 1) + '"]');
+    var btn = document.createElement("button");
+    btn.className = "unlock pressable";
+    btn.type = "button";
+    btn.textContent = "解锁";
+    btn.onclick = function () { press(btn, function () { openExplain(to + 1); }); };
+    next.appendChild(btn);
+  }
+  function showEnd(state) {
+    var name = CHAPTERS[state.to].name;
+    var title = document.getElementById("sheet-title");
+    var copy = document.getElementById("sheet-copy");
+    var go = document.getElementById("go");
+    if (state.mode === "up") {
+      title.textContent = "恭喜完成（" + CHAPTERS[state.to].short + "）的学习，学习章节解锁啦";
+      copy.textContent = "已经打开到「" + name + "」。更早的章节可以回看。";
+      go.textContent = "去学习";
+    } else if (state.to === 0) {
+      title.textContent = "先从这里开始";
+      copy.textContent = "序章在这里。想开始的时候，从第一个还没学过的节点看起。";
+      go.textContent = "开始学习";
+    } else {
+      title.textContent = "你的学习章节已经准备好了";
+      copy.textContent = "已经打开到「" + name + "」。更早的章节也可以回看。";
+      go.textContent = "开始学习";
+    }
+    document.getElementById("sheet").classList.add("show");
+    document.getElementById("skip").style.visibility = "hidden";
+    markNext(state.to);
+    var chip = document.querySelector(".unlock");
+    if (chip) chip.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  function hideOverlays() {
+    document.getElementById("sheet").classList.remove("show");
+    document.getElementById("explain").classList.remove("show");
+    document.getElementById("toast").classList.remove("show");
+    document.getElementById("back").style.visibility = "visible";
+  }
+  function openExplain(ci) {
+    document.getElementById("sheet").classList.remove("show");
+    document.getElementById("ex-title").textContent = CHAPTERS[ci].name;
+    document.getElementById("ex-copy").textContent = "这一章还盖着。有这门课的资格，就去报读；还没有的话，先去看看这门线下课。看完会回到这张地图。";
+    document.getElementById("explain").classList.add("show");
+  }
+  function showMap(state) {
+    document.getElementById("rank").classList.add("hide");
+    document.getElementById("rank").classList.remove("out");
+    document.getElementById("map").classList.add("show");
+    if (state.from >= 0) {
+      document.querySelector('[data-block="' + state.from + '"]').scrollIntoView({ block: "start" });
+    }
+  }
+  function play() {
+    clearTimers();
+    run = readRun();
+    hideOverlays();
+    renderMap(run.from);
+    var rank = document.getElementById("rank");
+    var map = document.getElementById("map");
+    rank.classList.remove("hide", "out");
+    map.classList.remove("show", "instant");
+    document.getElementById("skip").style.visibility = "visible";
+    document.getElementById("lv").textContent = "学习章节";
+    document.getElementById("badge").textContent = "正在为你整理学习章节";
+    var av = document.getElementById("avatar");
+    av.classList.remove("pop");
+    void av.offsetWidth;
+    av.classList.add("pop");
+
+    var t = 0;
+    if (run.mode === "rank") {
+      t = 1100;
+      later(function () { rank.classList.add("out"); }, t);
+      t += 480;
+      later(function () { showMap(run); }, t);
+      t += 280;
+    } else {
+      rank.classList.add("hide");
+      map.classList.add("show");
+      if (run.from >= 0) {
+        document.querySelector('[data-block="' + run.from + '"]').scrollIntoView({ block: "start" });
+      }
+      t = 640;
+    }
+    for (var ci = run.from + 1; ci <= run.to; ci++) {
+      (function (ci, t) { later(function () { openChapter(ci); }, t); })(ci, t);
+      t += 720;
+      for (var ki = 0; ki < NODES[ci].length; ki++) {
+        (function (ci, ki, t) { later(function () { openNode(ci, ki); }, t); })(ci, ki, t);
+        t += 420;
+      }
+    }
+    later(function () { showEnd(run); }, t + 240);
+  }
+
+  document.getElementById("mode").onchange = function () {
+    document.getElementById("from-wrap").hidden = this.value !== "up";
+    document.getElementById("to-label").textContent = this.value === "up" ? "这次升到" : "这次打开到";
+    play();
+  };
+  document.getElementById("from").onchange = play;
+  document.getElementById("to").onchange = play;
+  document.getElementById("replay").onclick = function () { press(this, play); };
+  document.getElementById("skip").onclick = function () {
+    press(this, function () {
+      clearTimers();
+      run = readRun();
+      hideOverlays();
+      renderMap(run.from);
+      document.getElementById("rank").classList.add("hide");
+      document.getElementById("map").classList.add("show");
+      revealTo(run.from, run.to);
+      showEnd(run);
+    });
+  };
+  document.getElementById("back").onclick = function () {
+    press(this, function () {
+      if (document.getElementById("explain").classList.contains("show")) {
+        document.getElementById("explain").classList.remove("show");
+        document.getElementById("sheet").classList.add("show");
+        return;
+      }
+      clearTimers();
+      toast("已回到超级爸妈。放到一半的这段，下次不会重播。");
+    });
+  };
+  document.getElementById("go").onclick = function () {
+    press(this, function () {
+      document.getElementById("sheet").classList.remove("show");
+      var first = document.querySelector('[data-block="' + run.to + '"] .node');
+      document.querySelectorAll(".node.now").forEach(function (n) { n.classList.remove("now"); });
+      if (first) {
+        first.classList.add("now");
+        first.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    });
+  };
+  document.getElementById("ex-later").onclick = function () {
+    press(this, function () {
+      document.getElementById("explain").classList.remove("show");
+      document.getElementById("sheet").classList.add("show");
+    });
+  };
+  document.getElementById("ex-go").onclick = function () {
+    press(this, function () {
+      document.getElementById("explain").classList.remove("show");
+      toast("去看这门线下课。回来时直接回到地图。");
+    });
+  };
+  play();
+</script>
+</body>
+</html>

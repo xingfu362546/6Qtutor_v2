@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>情绪词练习</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/ios-device.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/emotion.css?v=63" />
+  <script>
+(function () {
+  if (window.self === window.top) {
+    var q = new URLSearchParams(location.search);
+    var p = new URLSearchParams();
+    ["mode"].forEach(function (k) { if (q.get(k)) p.set(k, q.get(k)); });
+    var qs = p.toString();
+    document.documentElement.style.visibility = "hidden";
+    location.replace("../home-app.html#/tutor/emotion" + (qs ? "?" + qs : ""));
+  } else {
+    document.documentElement.classList.add("embed-root");
+  }
+})();
+</script>
+<link rel="stylesheet" href="../css/tutor-embed.css?v=1" />
+</head>
+  <body class="app-body" data-page="greet" data-feature-page="fe-emotion">
+    <div class="ios-device">
+      <div class="ios-device__shell">
+        <i class="ios-device__btn ios-device__btn--silent"></i>
+        <i class="ios-device__btn ios-device__btn--vol-up"></i>
+        <i class="ios-device__btn ios-device__btn--vol-down"></i>
+        <i class="ios-device__btn ios-device__btn--power"></i>
+        <div class="ios-device__screen">
+          <div class="ios-status-bar">
+            <span class="ios-status-bar__time">9:41</span>
+            <span class="ios-status-bar__island"></span>
+            <span class="ios-status-bar__icons" aria-hidden="true"></span>
+          </div>
+          <div class="phone-frame">
+            <main class="emo-page">
+              <nav class="emo-nav">
+                <a href="../proto.html?from=practice" aria-label="返回学习地图">‹</a>
+                <div class="emo-who">
+                  <img src="assets/q-zai.png" alt="" />
+                  <div><strong>Q仔</strong><small>陪你做这次练习</small></div>
+                </div>
+              </nav>
+              <div class="emo-log" id="log"></div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/tutor-embed.js?v=1"></script>
+<script src="js/tutor-stub.js"></script>
+    <script src="js/emotion.js?v=66"></script>
+  </body>
+</html>

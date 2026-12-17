@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>宝山探索</title>
+<style>
+  :root {
+    --ink: #3c322c;
+    --muted: #8a7568;
+    --gold: #e2b43a;
+    --paper: #f6f1ea;
+    --line: #e6dfd6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: #e7eef2;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+  }
+  button, a { font-family: inherit; }
+  .ios {
+    width: 390px; height: 844px; padding: 10px; border-radius: 46px;
+    background: linear-gradient(165deg, #3a3a3c, #111);
+    box-shadow: 0 28px 60px -24px rgba(0,0,0,.45);
+  }
+  .phone {
+    height: 100%; border-radius: 36px; overflow: hidden;
+    background:
+      radial-gradient(140px 90px at 100% 0%, rgba(226,180,58,.28), transparent 70%),
+      radial-gradient(160px 100px at 0% 100%, rgba(196,122,58,.16), transparent 72%),
+      var(--paper);
+    display: flex; flex-direction: column; position: relative;
+  }
+  .island {
+    position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 32px; border-radius: 16px; background: #000;
+  }
+  .top {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    padding: 50px 16px 0;
+  }
+  .home {
+    flex: none; height: 32px; padding: 0 10px; border-radius: 99px;
+    display: flex; align-items: center;
+    background: #fff; color: var(--ink); text-decoration: none;
+    border: 1px solid var(--line); font-size: 13px; font-weight: 800;
+  }
+  .hud {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hud[hidden] { display: none !important; }
+  .count { font-size: 14px; color: #3d8f45; }
+  .bar { flex: 1; height: 14px; border-radius: 99px; background: #ddd4c8; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: #58c05a; transition: width .35s ease; }
+  .hearts { display: flex; gap: 4px; }
+  .heart { width: 22px; height: 22px; transition: transform .2s ease; }
+  .heart svg { width: 100%; height: 100%; display: block; }
+  .heart.lost { transform: scale(.82); }
+  .heart.lost svg path { fill: #e4ddd4; }
+  .stage {
+    position: relative; z-index: 1;
+    flex: 1; min-height: 0; overflow: auto;
+    padding: 8px 16px 18px;
+  }
+  .mt-card { margin-top: 4px; }
+  .mt-card svg { width: 100%; height: 196px; display: block; }
+  .phone.dig .mt-card svg { height: 148px; }
+  .mass { fill: #f3ece3; stroke: #e0d4c6; stroke-width: 1.6; stroke-linejoin: round; }
+  .tick { fill: none; stroke: var(--gold); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .lv line { stroke: #ddd4c8; stroke-width: 1.6; transition: stroke .25s ease, stroke-width .25s ease; }
+  .lv text { fill: #c8bfb4; font-size: 12px; font-weight: 700; }
+  .lv.lit line, .lv.hot line { stroke: var(--gold); stroke-width: 2.6; }
+  .lv.hot line { stroke-width: 3.4; }
+  .lv.lit text, .lv.hot text { fill: #8a6420; }
+  .lv.hot text { font-weight: 800; }
+  .lv.shake { animation: shake .36s linear; }
+  @keyframes shake {
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+  .steps { display: flex; justify-content: space-between; margin: 2px 2px 0; }
+  .steps b { font-size: 13px; font-weight: 800; color: #c8bfb4; }
+  .steps b.on { color: #c4474c; }
+  .lotus {
+    margin: 8px 0 0; padding: 6px 10px; border-radius: 999px;
+    background: #f3ece3; color: #c8bfb4; font-size: 11px; font-weight: 700;
+    text-align: center; letter-spacing: .02em;
+  }
+  .lotus.on { background: #f8efd4; color: #8a6420; }
+  .talk { display: flex; align-items: center; gap: 2px; margin-top: 12px; }
+  .talk img { width: 112px; height: 112px; object-fit: contain; flex: none; }
+  .talk-bubble {
+    position: relative; flex: 1; margin: 0; padding: 12px 14px;
+    border: 2px solid #eadfce; border-radius: 18px; background: #fff;
+  }
+  .talk-bubble::before, .talk-bubble::after {
+    content: ""; position: absolute; top: 40px; border: 9px solid transparent;
+  }
+  .talk-bubble::before { left: -18px; border-right-color: #eadfce; }
+  .talk-bubble::after { left: -14px; border-right-color: #fff; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #8a6420; }
+  .talk-bubble strong { display: block; margin-top: 2px; font-size: 16px; line-height: 1.35; }
+  .caption { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #5c4a40; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin: 12px 0; }
+  .dots i { width: 7px; height: 7px; border-radius: 99px; background: #e6dfd6; }
+  .dots i.on { width: 16px; background: var(--gold); }
+  .scene-card {
+    margin-top: 10px; padding: 12px 14px; border-radius: 16px;
+    background: #fff; border: 1px solid var(--line);
+  }
+  .scene-card .kicker { margin: 0; }
+  .scene-line { margin: 6px 0 0; font-size: 15px; font-weight: 750; line-height: 1.45; }
+  .habit { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .handoff {
+    margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #8a6420;
+  }
+  .handoff[hidden] { display: none !important; }
+  #ask { margin: 12px 2px 8px; font-size: 16px; line-height: 1.45; }
+  .opt {
+    display: block; width: 100%; text-align: left;
+    margin: 0 0 8px; padding: 12px 14px;
+    border-radius: 16px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--ink);
+    font-size: 15px; font-weight: 650; line-height: 1.45;
+  }
+  .opt.bad { border-color: #e7b4b2; background: #fde8e6; color: #9a3d40; }
+  .opt.ok { border-color: #b7d59a; background: #e7f6df; color: #3d6b28; }
+  .fb {
+    display: flex; align-items: center; gap: 6px; margin-top: 4px;
+  }
+  .fb[hidden] { display: none !important; }
+  .fb img { width: 64px; height: 64px; object-fit: contain; flex: none; }
+  .fb p {
+    margin: 0; flex: 1; padding: 10px 12px; border-radius: 14px;
+    background: #fde8e6; color: #9a3d40; font-size: 13px; line-height: 1.5;
+  }
+  .okline {
+    margin: 8px 0 0; padding: 10px 12px; border-radius: 14px;
+    background: #e7f6df; color: #3d6b28; font-size: 13px; line-height: 1.5;
+  }
+  .okline[hidden], #dig-go[hidden], #panel-teach[hidden], #panel-dig[hidden], #panel-done[hidden], #book[hidden], #review[hidden] {
+    display: none !important;
+  }
+  .go {
+    width: 100%; height: 44px; margin-top: 8px;
+    border: 0; border-radius: 16px;
+    background: var(--ink); color: #fff;
+    font-size: 16px; font-weight: 800;
+  }
+  .go.ghost {
+    background: #fff; color: var(--ink); border: 1.5px solid var(--line);
+  }
+  .link {
+    display: block; width: 100%; margin-top: 8px;
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 13px; font-weight: 700;
+  }
+  .pass { width: 104px; height: 104px; object-fit: contain; display: block; margin: 0 auto; }
+  .pass.fail-face { width: min(100%, 280px); height: auto; }
+  #panel-done h2 { margin: 2px 0 0; text-align: center; font-size: 20px; }
+  .lead { margin: 4px 8px 0; text-align: center; font-size: 13px; line-height: 1.45; color: #5c4a40; }
+  .book {
+    margin-top: 8px; padding: 10px 12px 6px; border-radius: 18px;
+    background: #fffdf8; border: 1px solid #eadfce;
+    box-shadow: 0 10px 24px -18px rgba(60, 40, 20, .45);
+  }
+  .book header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .book header b { font-size: 14px; }
+  .book header span { font-size: 12px; color: var(--muted); }
+  .book ol { list-style: none; margin: 8px 0 0; padding: 0; }
+  .book li { padding: 5px 0; border-top: 1px dashed #eadfce; }
+  .book li em { display: block; font-style: normal; font-size: 12px; font-weight: 800; color: #8a6420; }
+  .book li span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; }
+  .book footer { margin-top: 8px; font-size: 12px; line-height: 1.45; color: #c4474c; font-weight: 700; }
+</style>
+<script>
+(function () {
+  if (window.self === window.top) {
+    var q = new URLSearchParams(location.search);
+    var p = new URLSearchParams();
+    ["mountain", "review"].forEach(function (k) { if (q.get(k)) p.set(k, q.get(k)); });
+    var qs = p.toString();
+    document.documentElement.style.visibility = "hidden";
+    location.replace("home-app.html#/tutor/baoshan" + (qs ? "?" + qs : ""));
+  } else {
+    document.documentElement.classList.add("embed-root");
+  }
+})();
+</script>
+<link rel="stylesheet" href="css/tutor-embed.css?v=1" />
+</head>
+<body>
+  <div class="ios">
+    <div class="phone" id="phone">
+      <div class="island"></div>
+      <div class="top">
+        <a class="home" href="proto.html?from=practice">‹ 首页</a>
+        <div class="hud" id="hud" hidden>
+          <b class="count" id="count">1/6</b>
+          <div class="bar" aria-label="练习进度"><i id="bar"></i></div>
+          <div class="hearts" id="hearts" aria-label="还可错 3 次"></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="mt-card" id="mt-card">
+          <svg viewBox="0 0 360 188" aria-hidden="true">
+            <path class="mass" d="M16 172 L74 112 L102 134 L140 74 L164 98 L198 30 L232 76 L264 52 L344 172 Z"/>
+            <path class="tick" id="tick" d="M214 34 L128 166 L84 132"/>
+            <g class="lv" data-i="0"><line x1="188" y1="46" x2="232" y2="46"/><text x="238" y="50">行为 · 客观</text></g>
+            <g class="lv" data-i="1"><line x1="162" y1="68" x2="232" y2="68"/><text x="238" y="72">感受 · 丰富</text></g>
+            <g class="lv" data-i="2"><line x1="146" y1="90" x2="232" y2="90"/><text x="238" y="94">观点 · 三赢</text></g>
+            <g class="lv" data-i="3"><line x1="128" y1="112" x2="232" y2="112"/><text x="238" y="116">期待 · 合理</text></g>
+            <g class="lv" data-i="4"><line x1="108" y1="134" x2="232" y2="134"/><text x="238" y="138">渴望 · 满足</text></g>
+            <g class="lv" data-i="5"><line x1="78" y1="156" x2="232" y2="156"/><text x="238" y="160">自我 · 绽放</text></g>
+          </svg>
+          <div class="steps" id="steps">
+            <b>进得去</b><b>出得来</b><b>转到位</b><b>新成长</b>
+          </div>
+          <p class="lotus" id="lotus">爱 · 安全感 · 独立自主 · 联结 · 创造性 · 价值感</p>
+        </div>
+
+        <div id="panel-teach">
+          <div class="talk">
+            <img src="assets/sifang/teach.gif" alt="Q仔">
+            <div class="talk-bubble">
+              <div class="kicker" id="tk"></div>
+              <strong id="tt"></strong>
+              <p class="caption" id="tc"></p>
+            </div>
+          </div>
+          <div class="dots" id="dots"></div>
+          <button class="go" id="teach-go" type="button">下一句</button>
+        </div>
+
+        <div id="panel-dig" hidden>
+          <div class="scene-card">
+            <p class="kicker">场景 · 问自己</p>
+            <p class="scene-line" id="scene-line"></p>
+            <p class="habit" id="habit"></p>
+          </div>
+          <p class="handoff" id="handoff" hidden>讲解先收起。这一座换你挖，答对一层，对勾往下长一截。</p>
+          <h2 id="ask"></h2>
+          <div id="opts"></div>
+          <div class="fb" id="fb" hidden>
+            <img src="assets/sifang/teach.gif" alt="">
+            <p id="fb-text"></p>
+          </div>
+          <p class="okline" id="okline" hidden></p>
+          <button class="go" id="dig-go" type="button" hidden>继续挖</button>
+        </div>
+
+        <div id="panel-done" hidden>
+          <img class="pass" id="end-face" src="assets/sifang/pass.gif" alt="Q仔">
+          <h2 id="end-title">这座山进得去了</h2>
+          <p class="lead" id="end-lead">黑笔把六层写进挖宝笔记。同一座山以后还可以用别的颜色再挖。</p>
+          <article class="book" id="book">
+            <header>
+              <b>第 1 座 · 黑笔首挖</b>
+              <span id="book-title"></span>
+            </header>
+            <ol id="book-lines"></ol>
+            <footer>进得去。出得来、转到位、新成长留到后面。</footer>
+          </article>
+          <button class="go" id="home-go" type="button">回到首页</button>
+          <button class="go ghost" id="again" type="button">再挖一次</button>
+          <button class="link" id="review" type="button">再看讲解</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="js/tutor-embed.js?v=1"></script>
+<script src="tool-guides.js"></script>
+<script>
+(function () {
+  var TEACH = [
+    { layer: -1, kicker: "宝山", title: "先看见这座山", text: "一件事把山晃动了。你习惯的那一下回应，叫行为一。今天下午只练进得去。" },
+    { layer: 0, kicker: "行为 · 客观", title: "拍得下来的才算", text: "被子没折、电脑在床上、鞋子在中间。乱拍不下来，那是贴标签。" },
+    { layer: 1, kicker: "感受 · 丰富", title: "先记下第一个情绪", text: "推开门那一下，生气、烦、失望都可以。感受没有对错，先别归因到房间。" },
+    { layer: 2, kicker: "观点 · 三赢", title: "生气背后有一个看法", text: "看法一换，感受就换。人和人看法不同，先说两个字：正常。" },
+    { layer: 3, kicker: "期待 · 合理", title: "具体到能做出来", text: "衣服放进衣柜，鞋子放进鞋柜。把房间收拾干净，这句还太空。" },
+    { layer: 4, kicker: "渴望 · 满足", title: "人和人从这里相通", text: "这座山里，妈妈要的是被尊重、被认可。缺什么，就容易去控制对方。" },
+    { layer: 5, kicker: "自我 · 绽放", title: "能量打分，人和事分开", text: "不要写成我是失败的妈妈。虽然这件事没做成，同时我在学着协助他。" },
+    { layer: 6, kicker: "进得去", title: "对勾划下来", text: "六层走完，这一座算进得去。出得来、转到位、新成长，是后面的课。" }
+  ];
+  var FALLBACK = {
+    id: "BS-ROOM-01",
+    title: "推开门看见房间",
+    scene: "你推开孩子的房门，脱口而出：「乱七八糟。」",
+    habit: "行为一：边收拾边骂，觉得他又不会自己收拾。",
+    layers: [
+      { key: "act", name: "行为", tag: "客观", ask: "引爆你的是推开门那一眼。哪一句是照相机拍得下来的？", okLine: "拍得下来。这一层只留事实。", options: [
+        { text: "乱七八糟。", ok: false, why: "乱拍不下来。这是贴标签，已经滑到观点层。" },
+        { text: "被子没有折，电脑放在床上，鞋子在房子中间。", ok: true, line: "被子没有折，电脑放在床上，鞋子在房子中间。" },
+        { text: "孩子很懒，不会收拾。", ok: false, why: "懒、不会收拾，是在评价人，不是五感接收到的事实。" }
+      ]},
+      { key: "feel", name: "感受", tag: "丰富", ask: "当我看见被子没折、电脑在床上、鞋子在中间，当下第一个情绪是？", okLine: "先命名情绪。感受没有对错，先别往上找原因。", options: [
+        { text: "生气。", ok: true, line: "第一个情绪：生气。" },
+        { text: "因为房间太乱，所以我才生气。", ok: false, why: "这是把感受归因到房间。先记下情绪，原因往下找观点。" },
+        { text: "失望。", ok: true, line: "第一个情绪：失望。" }
+      ]},
+      { key: "view", name: "观点", tag: "三赢", ask: "我很生气，是因为当时在想什么？", okLine: "看法在这里。看法一换，感受就会换。", options: [
+        { text: "被子没有折，电脑放在床上。", ok: false, why: "这句还在描述房间，是行为层。这一层要的是当时相信了什么。" },
+        { text: "他又不会自己收拾，房间整洁是我的责任。", ok: true, line: "他又不会自己收拾，房间整洁是我的责任。" },
+        { text: "我希望衣服放进衣柜，鞋子放进鞋柜。", ok: false, why: "这句已经是具体做法，留到期待层。这一层先说看法。" }
+      ]},
+      { key: "hope", name: "期待", tag: "合理", ask: "我希望他具体怎么做？", okLine: "这是对孩子的期待，具体到能做。对自己、猜对方，也要落到一个动作上。", options: [
+        { text: "把房间收拾干净。", ok: false, why: "收拾干净还太空，拍不出一个动作。要问到衣服和鞋子放去哪里。" },
+        { text: "衣服放进衣柜，鞋子放进鞋柜。", ok: true, line: "我对孩子：衣服放进衣柜，鞋子放进鞋柜。" },
+        { text: "他应该懂事一点。", ok: false, why: "懂事是标签。期待要写成可以做到的行为。" }
+      ]},
+      { key: "need", name: "渴望", tag: "满足", ask: "读这些罐子词：被爱、被认可、被尊重、安全感、独立自主、联结。这座山里最贴的是？", okLine: "被尊重、被认可。缺什么，就容易去控制对方。", options: [
+        { text: "衣服放进衣柜，鞋子放进鞋柜。", ok: false, why: "这句是做法，留在期待层。渴望用罐子词，不把做法再说一遍。" },
+        { text: "被尊重、被认可。", ok: true, line: "被尊重、被认可。" },
+        { text: "乱七八糟。", ok: false, why: "这是贴标签，不是罐子里的需要。" }
+      ]},
+      { key: "self", name: "自我", tag: "绽放", ask: "这件事发生时，能量往哪走？哪一句把人和事分开了？", okLine: "能量向下，也可以转出来。人和事分开。", options: [
+        { text: "我是一个失败的妈妈。", ok: false, why: "不要写成我是一个失败的妈妈。发生这件事，不代表你是一个怎样的人。" },
+        { text: "能量向下。虽然今天没达到期待，同时我看到自己在学着协助他。", ok: true, line: "能量向下。虽然今天没达到期待，同时我看到自己在学着协助他。" },
+        { text: "能量向上，我一点感觉都没有。", ok: false, why: "推开门这一下，能量是往下的。先承认向下，再用转折把人和事分开。" }
+      ]}
+    ]
+  };
+
+  var bank = FALLBACK;
+  var reviewMode = new URLSearchParams(location.search).get("review") === "1";
+  var teachAt = 0;
+  var digAt = 0;
+  var lives = 3;
+  var locked = false;
+  var cleared = false;
+  var endOk = true;
+  var lines = [];
+  var tickLen = 0;
+
+  function $(id) { return document.getElementById(id); }
+
+  function setTick(n) {
+    var tick = $("tick");
+    if (!tickLen) tickLen = tick.getTotalLength();
+    tick.style.strokeDasharray = String(tickLen);
+    tick.style.strokeDashoffset = String(tickLen * (1 - Math.max(0, Math.min(6, n)) / 6));
+  }
+
+  function paint(active, lit, stepOn, lotusOn) {
+    document.querySelectorAll(".lv").forEach(function (g) {
+      var i = +g.getAttribute("data-i");
+      g.classList.toggle("lit", i < lit || active === 6);
+      g.classList.toggle("hot", i === active);
+    });
+    setTick(active === 6 ? 6 : lit);
+    $("steps").querySelector("b").classList.toggle("on", !!stepOn);
+    $("lotus").classList.toggle("on", !!lotusOn);
+  }
+
+  function shake(i) {
+    var g = document.querySelector('.lv[data-i="' + i + '"]');
+    if (!g) return;
+    g.classList.remove("shake");
+    void g.offsetWidth;
+    g.classList.add("shake");
+  }
+
+  function paintHearts() {
+    var hearts = $("hearts");
+    hearts.innerHTML = "";
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement("span");
+      s.className = "heart" + (i < lives ? "" : " lost");
+      s.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#ff8a3d" d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg>';
+      hearts.appendChild(s);
+    }
+    hearts.setAttribute("aria-label", "还可错 " + lives + " 次");
+  }
+
+  function paintHud(doneCount) {
+    var total = bank.layers.length;
+    $("count").textContent = Math.min(doneCount + 1, total) + "/" + total;
+    $("bar").style.width = (doneCount / total * 100) + "%";
+    paintHearts();
+  }
+
+  function mode(name) {
+    $("phone").classList.toggle("dig", name === "dig");
+    $("panel-teach").hidden = name !== "teach";
+    $("panel-dig").hidden = name !== "dig";
+    $("panel-done").hidden = name !== "done";
+    $("hud").hidden = name === "teach";
+    $("mt-card").hidden = name === "done";
+  }
+
+  function renderTeach() {
+    var step = TEACH[teachAt];
+    $("tk").textContent = step.kicker;
+    $("tt").textContent = step.title;
+    $("tc").textContent = step.text;
+    $("dots").innerHTML = TEACH.map(function (_, i) {
+      return '<i class="' + (i === teachAt ? "on" : "") + '"></i>';
+    }).join("");
+    $("teach-go").textContent = teachAt === TEACH.length - 1
+      ? (reviewMode ? "回顾完成，返回复习本" : "开始挖这座山")
+      : "下一句";
+    var lit = step.layer < 0 ? 0 : Math.min(step.layer + 1, 6);
+    paint(step.layer, step.layer === 6 ? 6 : lit, step.layer === 6, step.layer === 4);
+  }
+
+  function showTeach() {
+    teachAt = 0;
+    mode("teach");
+    renderTeach();
+  }
+
+  function renderDig(showHandoff) {
+    var layer = bank.layers[digAt];
+    locked = false;
+    cleared = false;
+    paintHud(digAt);
+    $("scene-line").textContent = bank.scene;
+    $("habit").textContent = bank.habit;
+    $("handoff").hidden = !showHandoff;
+    $("ask").textContent = layer.ask;
+    $("fb").hidden = true;
+    $("okline").hidden = true;
+    $("dig-go").hidden = true;
+    $("opts").innerHTML = layer.options.map(function (o, i) {
+      return '<button class="opt" type="button" data-i="' + i + '">' + o.text + "</button>";
+    }).join("");
+    paint(digAt, digAt, true, layer.key === "need");
+  }
+
+  function showDig(fromTeach) {
+    digAt = 0;
+    lives = 3;
+    lines = [];
+    mode("dig");
+    renderDig(!!fromTeach);
+  }
+
+  function fillBook() {
+    $("book-title").textContent = bank.title;
+    $("book-lines").innerHTML = bank.layers.map(function (layer, i) {
+      return "<li><em>" + layer.name + " · " + layer.tag + "</em><span>" + (lines[i] || "") + "</span></li>";
+    }).join("");
+  }
+
+  function showEnd(ok) {
+    endOk = ok;
+    mode("done");
+    var face = $("end-face");
+    face.src = ok ? "assets/sifang/pass.gif" : "assets/sifang/fail.png";
+    face.classList.toggle("fail-face", !ok);
+    $("end-title").textContent = ok ? "这座山进得去了" : "三次都用完了";
+    $("end-lead").textContent = ok
+      ? "黑笔把六层写进挖宝笔记。同一座山以后还可以用别的颜色再挖。"
+      : "可以先把这座山再看一遍，然后再挖。";
+    $("book").hidden = !ok;
+    $("home-go").textContent = ok ? "回到首页" : "再看讲解";
+    $("review").hidden = !ok;
+    if (ok) {
+      paint(6, 6, true, false);
+      paintHud(bank.layers.length);
+      fillBook();
+    }
+  }
+
+  $("teach-go").onclick = function () {
+    if (teachAt < TEACH.length - 1) {
+      teachAt += 1;
+      renderTeach();
+      return;
+    }
+    sessionStorage.setItem("tutor-baoshan-intro", "1");
+    if (window.TutorGuides) TutorGuides.markDone("baoshan");
+    if (reviewMode) {
+      if (window.TutorEmbed && TutorEmbed.go("proto.html?from=practice&review=1")) return;
+      location.href = "proto.html?from=practice&review=1"; return;
+    }
+    showDig(true);
+  };
+
+  $("opts").onclick = function (ev) {
+    var btn = ev.target.closest(".opt");
+    if (!btn || locked) return;
+    var layer = bank.layers[digAt];
+    var opt = layer.options[+btn.getAttribute("data-i")];
+    if (opt.ok) {
+      locked = true;
+      cleared = true;
+      btn.classList.add("ok");
+      Array.prototype.forEach.call($("opts").children, function (el) { el.disabled = true; });
+      $("fb").hidden = true;
+      $("okline").hidden = false;
+      $("okline").textContent = layer.okLine;
+      lines[digAt] = opt.line;
+      paint(digAt, digAt + 1, true, layer.key === "need");
+      paintHud(digAt + 1);
+      $("count").textContent = (digAt + 1) + "/" + bank.layers.length;
+      $("dig-go").hidden = false;
+      $("dig-go").textContent = digAt === bank.layers.length - 1 ? "看挖宝笔记" : "继续挖";
+      return;
+    }
+    locked = true;
+    lives -= 1;
+    paintHearts();
+    btn.classList.add("bad");
+    Array.prototype.forEach.call($("opts").children, function (el) { el.disabled = true; });
+    $("fb").hidden = false;
+    $("fb-text").textContent = opt.why;
+    shake(digAt);
+    $("dig-go").hidden = false;
+    $("dig-go").textContent = lives === 0 ? "知道了" : "继续";
+  };
+
+  $("dig-go").onclick = function () {
+    if (lives === 0) { showEnd(false); return; }
+    if (!cleared) { renderDig(false); return; }
+    if (digAt >= bank.layers.length - 1) { showEnd(true); return; }
+    digAt += 1;
+    renderDig(false);
+  };
+
+  $("home-go").onclick = function () {
+    if (endOk) {
+      if (window.TutorEmbed && TutorEmbed.go("proto.html?from=practice")) return;
+      location.href = "proto.html?from=practice";
+    } else showTeach();
+  };
+  $("again").onclick = function () { showDig(false); };
+  $("review").onclick = function () { showTeach(); };
+
+  function enter() {
+    if (reviewMode) { showTeach(); return; }
+    var seen = (window.TutorGuides && TutorGuides.isDone("baoshan")) ||
+      sessionStorage.getItem("tutor-baoshan-intro") === "1";
+    if (seen) showDig(false);
+    else showTeach();
+  }
+
+  var MOUNTAIN_FILES = {
+    room: "assets/baoshan/room.json",
+    wiggle: "assets/baoshan/wiggle.json",
+    door: "assets/baoshan/door.json"
+  };
+  var mountainKey = new URLSearchParams(location.search).get("mountain") || "room";
+  if (!MOUNTAIN_FILES[mountainKey]) mountainKey = "room";
+
+  fetch(MOUNTAIN_FILES[mountainKey]).then(function (res) {
+    if (!res.ok) throw new Error(mountainKey);
+    return res.json();
+  }).then(function (data) {
+    if (data && data.layers && data.layers.length === 6) bank = data;
+    enter();
+  }).catch(function () { enter(); });
+})();
+</script>
+</body>
+</html>

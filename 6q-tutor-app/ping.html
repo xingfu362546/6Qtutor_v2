@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>评 · 循环测评</title>
+<style>
+  :root {
+    --ink: #3c322c;
+    --muted: #8a7568;
+    --orange: #f08a2a;
+    --peach: #f4a261;
+    --gold: #ffc247;
+    --star-off: #ded5cb;
+    --green: #3fae6a;
+    --red: #e45a5f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(720px 460px at 12% 0%, #f7e3cf 0%, transparent 58%), #ece3d8;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+  }
+  .ios {
+    width: 390px; height: 844px; padding: 10px; border-radius: 46px;
+    background: linear-gradient(165deg, #3a3a3c, #111);
+    box-shadow: 0 28px 60px -24px rgba(0,0,0,.45);
+  }
+  .phone {
+    height: 100%; border-radius: 36px; overflow: hidden;
+    background:
+      radial-gradient(160px 110px at 100% 0%, rgba(255, 196, 120, .35), transparent 70%),
+      radial-gradient(160px 110px at 0% 100%, rgba(255, 168, 168, .25), transparent 70%),
+      #fff8f0;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .island {
+    position: absolute; z-index: 9; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 32px; border-radius: 16px; background: #000;
+  }
+  .top {
+    position: relative; z-index: 3;
+    display: flex; align-items: center; gap: 8px;
+    padding: 50px 14px 0;
+  }
+  .home {
+    flex: none; height: 32px; padding: 0 11px; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: 2px;
+    background: #fff; color: var(--ink); text-decoration: none; border: 1px solid #eadfd3;
+    font-size: 13px; font-weight: 800; line-height: 1;
+    cursor: pointer;
+  }
+  .top-label {
+    flex: 1; min-width: 0; text-align: center;
+    font-size: 13px; font-weight: 800; color: #a0816c; letter-spacing: .04em;
+  }
+  .account {
+    flex: none; height: 32px; padding: 0 11px 0 7px; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #fff; border: 1px solid #f3dfcd;
+    box-shadow: 0 6px 14px -12px rgba(190, 110, 40, .55);
+    font-size: 14px; font-weight: 800; color: #d6537a;
+    transition: transform .2s ease;
+  }
+  .account svg { width: 19px; height: 19px; display: block; filter: drop-shadow(0 1.5px 0 rgba(178, 108, 16, .32)); }
+  .account.bump { animation: accBump .6s cubic-bezier(.34, 1.56, .64, 1); }
+  @keyframes accBump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.22); box-shadow: 0 0 0 6px rgba(255, 194, 71, .28); }
+    100% { transform: scale(1); }
+  }
+
+  /* ---------------- quiz ---------------- */
+  .quiz {
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+    padding: 12px 18px 26px; overflow: hidden;
+  }
+  .quiz[hidden] { display: none !important; }
+  .hud { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 0; }
+  .count { font-size: 14px; font-weight: 800; color: #c57532; }
+  .hud-stars { display: flex; align-items: center; gap: 5px; }
+  .hud-star { width: 26px; height: 26px; display: block; }
+  .hud-star svg { width: 100%; height: 100%; display: block; }
+  .hud-star path { fill: var(--star-off); transition: fill .3s ease; }
+  .hud-star.on path { fill: var(--gold); filter: drop-shadow(0 3px 4px rgba(240, 150, 30, .35)); }
+  .hud-star.break { animation: starBreak .62s cubic-bezier(.34, 1.4, .64, 1); }
+  @keyframes starBreak {
+    0% { transform: scale(1.25) rotate(-12deg); }
+    35% { transform: scale(.72) rotate(14deg); }
+    70% { transform: scale(1.08) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .q-card {
+    flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+    padding: 22px 4px 6px; scrollbar-width: none;
+  }
+  .q-card::-webkit-scrollbar { display: none; }
+  .q-kicker {
+    margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #d48a50;
+  }
+  .q-card h2 {
+    margin: 0 0 22px; font-size: 20px; line-height: 1.5; font-weight: 800; color: #3a2d26;
+  }
+  .opts { display: flex; flex-direction: column; gap: 12px; padding-bottom: 10px; }
+  .opt {
+    position: relative; width: 100%; display: flex; align-items: center; gap: 10px;
+    padding: 16px 16px; border: 1.5px solid #f2e1d1; border-radius: 16px;
+    background: #fff; color: #46352c; font: inherit; font-size: 15px; font-weight: 650;
+    line-height: 1.45; text-align: left; cursor: pointer;
+    box-shadow: 0 10px 22px -18px rgba(120, 70, 30, .55);
+    transition: transform .16s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    animation: optIn .34s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: calc(var(--i, 0) * 42ms);
+  }
+  @keyframes optIn {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .opt__key {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center; background: #fff2e3; color: #c57532;
+    font-size: 12px; font-weight: 800;
+  }
+  .opt:not(:disabled):active { transform: scale(.985); }
+  .opt:disabled { cursor: default; }
+  .opt.good {
+    border-color: #6fce95; background: #eefbf2;
+    box-shadow: 0 0 0 3px rgba(111, 206, 149, .22), 0 12px 24px -18px rgba(40, 140, 80, .55);
+    animation: optGood .42s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .opt.good .opt__key { background: #4bbd7c; color: #fff; }
+  .opt.good::after {
+    content: "✓"; margin-left: auto; flex: none; width: 22px; height: 22px;
+    border-radius: 50%; background: #4bbd7c; color: #fff; font-size: 13px; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .opt.bad {
+    border-color: #f09a9d; background: #fff0f0;
+    animation: optBad .42s ease;
+  }
+  .opt.bad .opt__key { background: #e45a5f; color: #fff; }
+  .opt.bad::after {
+    content: "×"; margin-left: auto; flex: none; width: 22px; height: 22px;
+    border-radius: 50%; background: #e45a5f; color: #fff; font-size: 14px; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .opt.dim { opacity: .48; }
+  @keyframes optGood { 45% { transform: scale(1.025); } }
+  @keyframes optBad {
+    20% { transform: translateX(-5px); }
+    45% { transform: translateX(5px); }
+    70% { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* ---------------- result ---------------- */
+  .result {
+    flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center;
+    padding: 10px 18px 22px; overflow-y: auto; scrollbar-width: none;
+  }
+  .result[hidden] { display: none !important; }
+  .result::-webkit-scrollbar { display: none; }
+  .res-stars { display: flex; gap: 10px; margin-top: 4px; }
+  .res-stars .big-star { width: 42px; height: 42px; animation: bigStarIn .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+  .res-stars .big-star:nth-child(2) { animation-delay: .1s; }
+  .res-stars .big-star:nth-child(3) { animation-delay: .2s; }
+  .res-stars .big-star path { fill: var(--star-off); transition: fill .3s ease; }
+  .res-stars .big-star.on path { fill: var(--gold); filter: drop-shadow(0 5px 8px rgba(240, 150, 30, .4)); }
+  @keyframes bigStarIn {
+    from { opacity: 0; transform: scale(.4) rotate(-24deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  .result h2 { margin: 12px 0 0; font-size: 23px; font-weight: 800; color: #3a2d26; }
+  .res-sub { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: #927a69; text-align: center; }
+  .res-acc {
+    margin: 10px 0 0; padding: 4px 12px; border-radius: 99px;
+    background: #fff3e4; color: #b97436; font-size: 12px; font-weight: 800;
+  }
+
+  .chest-zone {
+    position: relative; flex: none; width: 100%; height: 252px; margin-top: 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .chest-glow {
+    position: absolute; left: 50%; top: 46%; width: 240px; height: 240px;
+    transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(255, 208, 110, .55), rgba(255, 184, 92, .16) 48%, transparent 72%);
+    opacity: 0; transition: opacity .35s ease;
+  }
+  .chest-zone.is-open .chest-glow,
+  .chest-zone.is-ready .chest-glow { opacity: 1; animation: chestGlow 2.1s ease-in-out infinite; }
+  @keyframes chestGlow { 50% { opacity: .72; transform: translate(-50%, -50%) scale(1.08); } }
+  .chest-btn {
+    position: relative; z-index: 1; padding: 0; border: 0; background: transparent;
+    width: 190px; height: 176px; display: grid; place-items: center; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chest-btn img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+  @keyframes chestDrop {
+    0% { opacity: 0; transform: translateY(-300px) scale(.62) rotate(-9deg); }
+    52% { opacity: 1; transform: translateY(16px) scale(1.04) rotate(3deg); }
+    72% { transform: translateY(-8px) scale(.99) rotate(-1deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  }
+  .chest-zone.is-ready .chest-btn { animation: chestFloat 2.3s ease-in-out infinite; }
+  @keyframes chestFloat { 50% { transform: translateY(-6px); } }
+  .chest-zone.drop .chest-btn { animation: chestDrop .95s cubic-bezier(.22, 1.18, .36, 1) both; }
+  .chest-btn.opened img { animation: chestOpenPop .5s cubic-bezier(.34, 1.56, .64, 1); }
+  @keyframes chestOpenPop {
+    0% { transform: scale(.9); }
+    55% { transform: scale(1.1) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .chest-zone.is-locked .chest-btn { cursor: pointer; }
+  .chest-zone.is-locked .chest-btn img { filter: saturate(.55) brightness(.96); opacity: .88; }
+  .chest-zone.is-claimed .chest-btn { cursor: default; }
+  .chest-zone.is-claimed .chest-btn img { opacity: .96; }
+  .chest-btn:disabled { cursor: default; }
+  .chest-pop {
+    position: absolute; z-index: 3; left: 50%; top: 4px; transform: translateX(-50%) translateY(8px);
+    padding: 5px 14px; border-radius: 99px; white-space: nowrap;
+    background: linear-gradient(180deg, #ffd978, #ffab3c); color: #7a3f06;
+    font-size: 16px; font-weight: 900; letter-spacing: .02em;
+    box-shadow: 0 8px 18px -8px rgba(224, 130, 24, .7), inset 0 1px 0 rgba(255,255,255,.6);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+  }
+  .chest-pop.show { opacity: 1; transform: translateX(-50%) translateY(0); animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .chest-pop.claimed { background: #f3ede5; color: #8a7568; box-shadow: none; }
+  @keyframes popIn {
+    0% { opacity: 0; transform: translateX(-50%) translateY(12px) scale(.6); }
+    100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  }
+  .chest-tag {
+    position: relative; z-index: 1; margin-top: 2px; min-height: 20px;
+    font-size: 12px; font-weight: 700; color: #a58b77; text-align: center;
+  }
+  .chest-zone.is-ready .chest-tag { color: #c57532; }
+  .chest-tag b { color: #e0711e; }
+
+  .res-actions { width: 100%; margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .primary-btn {
+    width: 100%; padding: 14px; border: 0; border-radius: 16px; cursor: pointer;
+    background: linear-gradient(180deg, #ffb25a, #f08a2a); color: #fff;
+    font: inherit; font-size: 16px; font-weight: 800;
+    box-shadow: 0 4px 0 #cf6f18;
+  }
+  .primary-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #cf6f18; }
+  .ghost-btn {
+    width: 100%; padding: 12px; border: 0; border-radius: 16px; cursor: pointer;
+    background: #f7efe6; color: #8a7568; font: inherit; font-size: 14px; font-weight: 800;
+  }
+
+  /* ---------------- modal ---------------- */
+  .modal-mask {
+    position: absolute; inset: 0; z-index: 30; display: grid; place-items: center;
+    padding: 0 28px; background: rgba(38, 28, 20, .42);
+    animation: maskIn .2s ease both;
+  }
+  .modal-mask[hidden] { display: none !important; }
+  @keyframes maskIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    width: 100%; padding: 24px 20px 18px; border-radius: 22px; background: #fff;
+    box-shadow: 0 24px 50px -18px rgba(30, 18, 8, .4);
+    animation: modalIn .3s cubic-bezier(.34, 1.4, .64, 1) both;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: scale(.88) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .modal p { margin: 0 0 18px; font-size: 16px; line-height: 1.55; font-weight: 700; color: #3c322c; text-align: center; }
+  .modal-actions { display: grid; gap: 8px; }
+
+  /* flying coins layer */
+  .fly-layer { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; }
+  .coin {
+    position: fixed; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #fff6cf 0%, #ffd257 42%, #f29b22 100%);
+    box-shadow: 0 0 10px 2px rgba(255, 200, 90, .75), inset 0 -2px 2px rgba(190, 110, 20, .35);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .opt, .res-stars .big-star, .chest-zone.drop .chest-btn, .chest-zone.is-ready .chest-btn,
+    .hud-star.break, .chest-zone.is-ready .chest-glow, .chest-glow { animation: none !important; }
+    .coin { display: none; }
+  }
+</style>
+<script>
+(function () {
+  if (window.self === window.top) {
+    var q = new URLSearchParams(location.search);
+    var p = new URLSearchParams();
+    ["ci", "li", "ki", "role"].forEach(function (k) { if (q.get(k)) p.set(k, q.get(k)); });
+    var qs = p.toString();
+    document.documentElement.style.visibility = "hidden";
+    location.replace("home-app.html#/tutor/ping" + (qs ? "?" + qs : ""));
+  } else {
+    document.documentElement.classList.add("embed-root");
+  }
+})();
+</script>
+<link rel="stylesheet" href="css/tutor-embed.css?v=1" />
+</head>
+<body>
+  <div class="ios">
+    <div class="phone" id="phone">
+      <i class="island"></i>
+      <header class="top">
+        <button class="home" id="home-btn" type="button">‹ 首页</button>
+        <span class="top-label" id="top-label">循环测评</span>
+        <div class="account" id="account-pill" aria-label="当前可用积分">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="q6-coin-g" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFE98F"/>
+                <stop offset=".52" stop-color="#FFC23F"/>
+                <stop offset="1" stop-color="#F0981A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="12" cy="13.2" r="9.8" fill="#D67A0E"/>
+            <circle cx="12" cy="11.8" r="9.8" fill="url(#q6-coin-g)"/>
+            <circle cx="12" cy="11.8" r="7.6" fill="none" stroke="#FFF3C4" stroke-width="1.2" opacity=".9"/>
+            <circle cx="11.7" cy="11.5" r="3.4" fill="none" stroke="#A85D0A" stroke-width="1.9"/>
+            <path d="M13.9 13.8 16.1 16" fill="none" stroke="#A85D0A" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M7.8 9.4a5.4 5.4 0 0 1 3.9-2.9" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <b id="account-num">25</b>
+        </div>
+      </header>
+
+      <section class="quiz" id="quiz-view">
+        <div class="hud">
+          <b class="count" id="count">第 1/5 题</b>
+          <div class="hud-stars" id="hud-stars" role="img" aria-label="当前血量 3 颗星"></div>
+        </div>
+        <div class="q-card">
+          <p class="q-kicker">评 · 本循环测评</p>
+          <h2 id="stem"></h2>
+          <div class="opts" id="opts"></div>
+        </div>
+      </section>
+
+      <section class="result" id="result-view" hidden>
+        <div class="res-stars" id="res-stars" role="img" aria-label="本次获得星数"></div>
+        <h2 id="res-title"></h2>
+        <p class="res-sub" id="res-sub"></p>
+        <p class="res-acc" id="res-acc"></p>
+        <div class="chest-zone" id="chest-zone">
+          <div class="chest-glow" aria-hidden="true"></div>
+          <div class="chest-pop" id="chest-pop"></div>
+          <button class="chest-btn" id="chest-btn" type="button" aria-label="宝箱">
+            <img id="chest-img" src="assets/ping/chest-closed.gif" alt="宝箱">
+          </button>
+          <div class="chest-tag" id="chest-tag"></div>
+        </div>
+        <div class="res-actions">
+          <button class="primary-btn" id="res-back" type="button">继续学习</button>
+          <button class="ghost-btn" id="res-again" type="button">再测一次</button>
+        </div>
+      </section>
+
+      <div class="modal-mask" id="retry-mask" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="retry-text">
+          <p id="retry-text">只有满血通关才可打开哦，是否要再测一次</p>
+          <div class="modal-actions">
+            <button class="primary-btn" id="retry-yes" type="button">再测一次</button>
+            <button class="ghost-btn" id="retry-no" type="button">继续学习</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fly-layer" id="fly-layer" aria-hidden="true"></div>
+
+<script src="js/tutor-embed.js?v=1"></script>
+<script src="ping-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var qs = new URLSearchParams(location.search);
+  var ci = parseInt(qs.get("ci") || "0", 10) || 0;
+  var li = parseInt(qs.get("li") || "0", 10) || 0;
+  var ki = parseInt(qs.get("ki") || "7", 10);
+  if (isNaN(ki)) ki = 7;
+  var role = qs.get("role") || sessionStorage.getItem("tutor-role") || "student";
+  var nodeKey = role + ":" + ci + "-" + li + "-" + ki;
+  var STORE_KEY = "tutor-ping";
+  var POINTS_KEY = "tutor-points";
+
+  var cfg = window.PingData.configFor(role, ci, li, ki);
+  var questions = cfg.questions;
+  var totalQ = questions.length;
+  var rewardAmount = cfg.reward;
+
+  var state = {
+    qi: 0,
+    stars: 3,
+    correct: 0,
+    locked: false,
+    phase: "quiz", // quiz | result
+    finished: false,
+    reward: null,
+    bestStars: 0
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  /* ---------- storage ---------- */
+  function readStore() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (e) { return {}; }
+  }
+  function writeStore(store) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* ignore */ }
+  }
+  function readRecord() {
+    var store = readStore();
+    return store[nodeKey] || null;
+  }
+  function saveRecord(rec) {
+    var store = readStore();
+    store[nodeKey] = rec;
+    writeStore(store);
+  }
+  function getPoints() {
+    var raw = sessionStorage.getItem(POINTS_KEY);
+    var n = raw == null ? 25 : parseInt(raw, 10);
+    return isNaN(n) ? 25 : n;
+  }
+  function setPoints(n) {
+    sessionStorage.setItem(POINTS_KEY, String(n));
+  }
+
+  /* ---------- dom helpers ---------- */
+  var STAR_PATH = "M12 2.4l2.95 6.02 6.63.92-4.82 4.66 1.17 6.6L12 17.48 6.07 20.6l1.17-6.6L2.42 9.34l6.63-.92L12 2.4z";
+  function starSvg(cls) {
+    return '<span class="' + cls + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg></span>';
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  var hudStars = null;
+  function initHudStars() {
+    var box = $("hud-stars");
+    box.innerHTML = starSvg("hud-star on") + starSvg("hud-star on") + starSvg("hud-star on");
+    hudStars = box.querySelectorAll(".hud-star");
+  }
+  function paintHudStars(lostIndex) {
+    if (!hudStars) initHudStars();
+    hudStars.forEach(function (el, i) {
+      el.classList.toggle("on", i < state.stars);
+    });
+    if (lostIndex != null && hudStars[lostIndex]) {
+      var el = hudStars[lostIndex];
+      el.classList.remove("break");
+      void el.offsetWidth;
+      el.classList.add("break");
+      later(function () { el.classList.remove("break"); }, 700);
+    }
+    $("hud-stars").setAttribute("aria-label", "当前血量 " + state.stars + " 颗星");
+  }
+
+  function paintAccount() {
+    $("account-num").textContent = String(getPoints());
+  }
+
+  /* ---------- quiz ---------- */
+  function resetQuiz() {
+    clearTimers();
+    closeModal();
+    state.qi = 0;
+    state.stars = 3;
+    state.correct = 0;
+    state.locked = false;
+    state.phase = "quiz";
+    state.finished = false;
+    $("result-view").hidden = true;
+    $("quiz-view").hidden = false;
+    initHudStars();
+    paintHudStars(null);
+    paintQuestion();
+  }
+
+  function paintQuestion() {
+    state.locked = false;
+    var q = questions[state.qi];
+    if (!q) return;
+    $("count").textContent = "第 " + (state.qi + 1) + "/" + totalQ + " 题";
+    var stem = $("stem");
+    stem.textContent = q.stem;
+    var box = $("opts");
+    box.innerHTML = "";
+    box.parentNode.scrollTop = 0;
+    var keys = ["A", "B", "C", "D", "E", "F"];
+    q.options.forEach(function (text, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.style.setProperty("--i", String(i));
+      btn.innerHTML = '<span class="opt__key">' + keys[i] + '</span><span>' + esc(text) + "</span>";
+      btn.onclick = function () { pick(i, btn); };
+      box.appendChild(btn);
+    });
+  }
+
+  function pick(index, btn) {
+    if (state.locked || state.phase !== "quiz") return;
+    state.locked = true;
+    var q = questions[state.qi];
+    var ok = index === q.answer;
+    var optEls = Array.prototype.slice.call(document.querySelectorAll("#opts .opt"));
+    optEls.forEach(function (el) { el.disabled = true; });
+    if (ok) {
+      state.correct += 1;
+      btn.classList.add("good");
+      advanceLater(560);
+    } else {
+      btn.classList.add("bad");
+      var rightEl = optEls[q.answer];
+      if (rightEl) rightEl.classList.add("good");
+      optEls.forEach(function (el) { if (el !== btn && el !== rightEl) el.classList.add("dim"); });
+      state.stars = Math.max(0, state.stars - 1);
+      var lostIdx = state.stars;
+      later(function () { paintHudStars(lostIdx); }, 140);
+      if (state.stars <= 0) {
+        advanceLater(1150);
+      } else {
+        advanceLater(980);
+      }
+    }
+  }
+
+  function advanceLater(ms) {
+    later(function () {
+      if (state.phase !== "quiz") return;
+      if (state.stars <= 0) { finish(); return; }
+      if (state.qi + 1 >= totalQ) { finish(); return; }
+      state.qi += 1;
+      paintQuestion();
+    }, ms);
+  }
+
+  /* ---------- finish & result ---------- */
+  function finish() {
+    if (state.phase === "result") return;
+    state.phase = "result";
+    state.finished = true;
+    clearTimers();
+    var passedNow = state.stars > 0;
+    var prev = readRecord() || {};
+    var now = Date.now();
+    var prevReward = prev.reward || null;
+    var reward = prevReward ? JSON.parse(JSON.stringify(prevReward)) : null;
+    if (state.stars === 3 && !(reward && reward.issued)) {
+      reward = {
+        issued: true, issuedAt: now, opened: false, openedAt: null,
+        claimed: false, claimedAt: null, amount: rewardAmount
+      };
+    }
+    var lastTotal = totalQ;
+    var rec = {
+      ci: ci, li: li, ki: ki,
+      bestStars: Math.max(prev.bestStars || 0, passedNow ? state.stars : 0),
+      passed: Math.max(prev.bestStars || 0, passedNow ? state.stars : 0) > 0,
+      attempts: (prev.attempts || 0) + 1,
+      lastCorrect: state.correct,
+      lastTotal: lastTotal,
+      accuracy: lastTotal ? state.correct / lastTotal : 0,
+      lastStars: state.stars,
+      startedAt: prev.startedAt || now,
+      lastCompletedAt: now,
+      reward: reward
+    };
+    saveRecord(rec);
+    state.reward = reward;
+    state.bestStars = rec.bestStars;
+    renderResult(passedNow, rec);
+  }
+
+  function renderResult(passedNow, rec) {
+    state.phase = "result";
+    $("quiz-view").hidden = true;
+    $("result-view").hidden = false;
+    closeModal();
+
+    /* stars */
+    var resStars = $("res-stars");
+    resStars.innerHTML = starSvg("big-star") + starSvg("big-star") + starSvg("big-star");
+    var big = resStars.querySelectorAll(".big-star");
+    big.forEach(function (el, i) { el.classList.toggle("on", i < state.stars); });
+    resStars.setAttribute("aria-label", "本次获得 " + state.stars + " 颗星");
+
+    /* texts */
+    var reward = state.reward;
+    var claimed = !!(reward && reward.claimed);
+    var title = $("res-title"), sub = $("res-sub");
+    if (state.stars === 3) {
+      title.textContent = claimed ? "再次满血通关" : "满血通关！";
+      sub.textContent = claimed
+        ? "历史最佳仍是 3 颗星，这个节点的奖励已经领过了。"
+        : (reward && reward.opened
+          ? "宝箱已经打开啦，再点一下，把积分收进账户。"
+          : "一颗星都没掉，宝箱已经落到你面前，点开看看。");
+    } else if (state.stars > 0) {
+      title.textContent = "通过啦！";
+      sub.textContent = "扣了 " + (3 - state.stars) + " 颗星，节点已点亮。只有满血通关才可打开宝箱哦。";
+    } else {
+      title.textContent = "本次未通过";
+      sub.textContent = "三颗星都扣光了，这次节点还没亮。再测一次，恢复 3 颗星重新开始。";
+    }
+    $("res-acc").textContent = "答对 " + state.correct + " / " + totalQ + " 题 · 正确率 " + Math.round((rec.accuracy || 0) * 100) + "%";
+
+    /* chest */
+    var zone = $("chest-zone");
+    var img = $("chest-img");
+    var pop = $("chest-pop");
+    var tag = $("chest-tag");
+    zone.className = "chest-zone drop";
+    pop.className = "chest-pop";
+    img.src = "assets/ping/chest-closed.gif";
+    img.alt = "宝箱";
+    var btn = $("chest-btn");
+    btn.classList.remove("opened");
+    btn.disabled = false;
+    btn.setAttribute("aria-label", "宝箱");
+
+    if (reward && reward.issued) {
+      if (reward.opened) {
+        img.src = "assets/ping/chest-open.gif";
+        btn.classList.add("opened");
+        if (claiming) {
+          /* keep animation state */
+          btn.disabled = true;
+        } else if (reward.claimed) {
+          zone.classList.add("is-claimed");
+          img.alt = "已开启的宝箱";
+          pop.textContent = "已入账 +" + reward.amount + " 积分";
+          pop.classList.add("show", "claimed");
+          tag.textContent = "奖励已领取 · 无法重复领取";
+          btn.disabled = true;
+          btn.setAttribute("aria-label", "宝箱已领取");
+        } else {
+          zone.classList.add("is-open");
+          pop.textContent = "+" + reward.amount + " 积分";
+          pop.classList.add("show");
+          tag.innerHTML = "再点一下宝箱，把积分收进账户";
+          btn.setAttribute("aria-label", "点击领取宝箱积分");
+        }
+      } else {
+        zone.classList.add("is-ready");
+        tag.innerHTML = "点击宝箱打开，里面有 <b>" + reward.amount + " 积分</b>";
+        btn.setAttribute("aria-label", "点击打开宝箱");
+      }
+    } else {
+      zone.classList.add("is-locked");
+      tag.textContent = "满血通关才可打开";
+      btn.setAttribute("aria-label", "宝箱未解锁");
+    }
+
+    /* reset drop animation */
+    zone.classList.remove("drop");
+    void zone.offsetWidth;
+    zone.classList.add("drop");
+    later(function () { zone.classList.remove("drop"); }, 1050);
+    paintAccount();
+  }
+
+  var claiming = false;
+  function openChest() {
+    var reward = state.reward;
+    if (!reward || !reward.issued) return;
+    if (reward.claimed || claiming) return;
+    if (!reward.opened) {
+      var now = Date.now();
+      reward.opened = true;
+      reward.openedAt = now;
+      var rec = readRecord() || {};
+      rec.reward = reward;
+      saveRecord(rec);
+      var zone = $("chest-zone");
+      zone.classList.remove("is-ready");
+      zone.classList.add("is-open");
+      var img = $("chest-img");
+      img.src = "assets/ping/chest-open.gif";
+      img.alt = "已开启的宝箱";
+      var btn = $("chest-btn");
+      btn.classList.add("opened");
+      btn.setAttribute("aria-label", "点击领取宝箱积分");
+      var pop = $("chest-pop");
+      pop.textContent = "+" + reward.amount + " 积分";
+      pop.classList.add("show");
+      $("chest-tag").innerHTML = "再点一下宝箱，把积分收进账户";
+    } else {
+      claimReward();
+    }
+  }
+
+  function claimReward() {
+    var reward = state.reward;
+    if (!reward || reward.claimed || claiming) return;
+    claiming = true;
+    $("chest-btn").disabled = true;
+    var before = getPoints();
+    var after = before + reward.amount;
+    var pill = $("account-pill");
+    var numEl = $("account-num");
+    var chestBtn = $("chest-btn");
+    var fromRect = chestBtn.getBoundingClientRect();
+    var toRect = pill.getBoundingClientRect();
+    var from = { x: fromRect.left + fromRect.width / 2, y: fromRect.top + fromRect.height * 0.46 };
+    var to = { x: toRect.left + toRect.width / 2, y: toRect.top + toRect.height / 2 };
+    flyCoins(from, to, 12);
+
+    /* counter roll */
+    var start = performance.now();
+    var dur = 860;
+    function tick(t) {
+      var p = Math.min(1, (t - start) / dur);
+      var ease = 1 - Math.pow(1 - p, 3);
+      numEl.textContent = String(Math.round(before + (after - before) * ease));
+      if (p < 1) requestAnimationFrame(tick);
+      else {
+        numEl.textContent = String(after);
+        pill.classList.remove("bump");
+        void pill.offsetWidth;
+        pill.classList.add("bump");
+      }
+    }
+    requestAnimationFrame(tick);
+    setPoints(after);
+
+    var now = Date.now();
+    reward.claimed = true;
+    reward.claimedAt = now;
+    var rec = readRecord() || {};
+    rec.reward = reward;
+    saveRecord(rec);
+    state.reward = reward;
+
+    later(function () {
+      claiming = false;
+      var zone = $("chest-zone");
+      zone.classList.remove("is-open");
+      zone.classList.add("is-claimed");
+      var pop = $("chest-pop");
+      pop.textContent = "已入账 +" + reward.amount + " 积分";
+      pop.classList.remove("show");
+      void pop.offsetWidth;
+      pop.classList.add("show", "claimed");
+      $("chest-tag").textContent = "奖励已领取 · 无法重复领取";
+      var btn = $("chest-btn");
+      btn.disabled = true;
+      btn.setAttribute("aria-label", "宝箱已领取");
+      if (state.stars === 3) {
+        $("res-title").textContent = "满血通关！";
+        $("res-sub").textContent = "宝箱里的积分已经收进账户，继续往前走吧。";
+      }
+    }, 820);
+  }
+
+  function flyCoins(from, to, count) {
+    var layer = $("fly-layer");
+    if (!layer) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cx = (from.x + to.x) / 2 + (to.y - from.y) * 0.18;
+    var cy = Math.min(from.y, to.y) - Math.abs(to.x - from.x) * 0.22 - 30;
+    for (var i = 0; i < count; i++) {
+      (function (i) {
+        var coin = document.createElement("i");
+        coin.className = "coin";
+        var jx = (Math.random() - 0.5) * 26;
+        var jy = (Math.random() - 0.5) * 18;
+        var sx = from.x + jx, sy = from.y + jy;
+        coin.style.left = sx + "px";
+        coin.style.top = sy + "px";
+        coin.style.width = coin.style.height = (12 + Math.random() * 7).toFixed(0) + "px";
+        layer.appendChild(coin);
+        var dur = 620 + Math.random() * 220;
+        var delay = i * 36;
+        var frames = [];
+        for (var s = 0; s <= 10; s++) {
+          var t = s / 10;
+          var mt = 1 - t;
+          var px = mt * mt * sx + 2 * mt * t * cx + t * t * to.x;
+          var py = mt * mt * sy + 2 * mt * t * cy + t * t * to.y;
+          frames.push({
+            transform: "translate(" + (px - sx).toFixed(1) + "px," + (py - sy).toFixed(1) + "px) scale(" + (0.75 + Math.sin(t * Math.PI) * 0.45).toFixed(2) + ")",
+            opacity: s === 0 ? 0 : (s === 10 ? 0.35 : 1)
+          });
+        }
+        var anim = coin.animate(frames, {
+          duration: dur, delay: delay, easing: "cubic-bezier(.35,.05,.3,1)", fill: "both"
+        });
+        anim.onfinish = function () { if (coin.parentNode) coin.parentNode.removeChild(coin); };
+        later(function () { if (coin.parentNode) coin.parentNode.removeChild(coin); }, dur + delay + 120);
+      })(i);
+    }
+  }
+
+  /* ---------- modal ---------- */
+  function openModal() {
+    clearTimers();
+    $("retry-mask").hidden = false;
+  }
+  function closeModal() {
+    $("retry-mask").hidden = true;
+  }
+
+  /* ---------- leaving ---------- */
+  /* 继续学习 = 回到导学师首页（学习地图）。若本次是直接打开的节点页、
+     还没有 tutor-map 落点，补一份地图落点，避免返回时被当成第一次进入而跳到前置测评。 */
+  function ensureTutorMapForReturn() {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem("tutor-map") || "null");
+      if (saved && saved.seen) return;
+      var to = parseInt(sessionStorage.getItem("tutor-demo-to") || "0", 10) || 0;
+      if (ci > to) to = ci;
+      sessionStorage.setItem("tutor-map", JSON.stringify({
+        seen: true, to: to, ci: ci, li: li, ni: ki, role: role
+      }));
+      sessionStorage.setItem("tutor-role", role);
+    } catch (e) { /* ignore */ }
+  }
+  function leave(passedNow) {
+    try {
+      sessionStorage.setItem("tutor-ping-return", JSON.stringify({
+        role: role, ci: ci, li: li, ki: ki,
+        passed: !!passedNow, stars: state.stars, finished: state.finished
+      }));
+    } catch (e) { /* ignore */ }
+    ensureTutorMapForReturn();
+    if (window.TutorEmbed && TutorEmbed.go("proto.html?from=practice")) return;
+    location.href = "proto.html?from=practice";
+  }
+
+  /* ---------- wiring ---------- */
+  $("home-btn").onclick = function () {
+    leave(state.phase === "result" && state.stars > 0);
+  };
+  $("chest-btn").onclick = function () {
+    var reward = state.reward;
+    if (reward && reward.issued && reward.opened && !reward.claimed) {
+      claimReward();
+      return;
+    }
+    if (reward && reward.issued && !reward.opened) {
+      openChest();
+      return;
+    }
+    if (reward && reward.claimed) return;
+    openModal();
+  };
+  $("retry-yes").onclick = function () {
+    closeModal();
+    resetQuiz();
+  };
+  $("retry-no").onclick = function () {
+    closeModal();
+    var passedNow = state.phase === "result" && state.stars > 0;
+    leave(passedNow);
+  };
+  $("retry-mask").onclick = function (ev) {
+    if (ev.target === $("retry-mask")) closeModal();
+  };
+  $("res-back").onclick = function () {
+    leave(state.phase === "result" && state.stars > 0);
+  };
+  $("res-again").onclick = function () { resetQuiz(); };
+
+  /* ---------- boot ---------- */
+  paintAccount();
+  var prevRec = readRecord();
+  if (prevRec) state.bestStars = prevRec.bestStars || 0;
+  if (!questions.length) {
+    $("stem").textContent = "这套测评还没有配置题目。";
+    $("count").textContent = "第 0/0 题";
+  } else {
+    resetQuiz();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* 超级爸妈 APP 固定外壳：视图切换与导学师嵌入
+   固定外壳（iPhone 外框 + 状态栏 + 底部 Tab）位置不变；
+   - 课程页：按源码复刻，隐藏首页品牌栏；
+   - 导学师：作为新页面在壳内打开，隐藏品牌栏与底部固定 Tab，直到退回到超级爸妈首页。 */
+.q6-course-view[hidden],
+.q6-scroll[hidden],
+.q6-tutor-view[hidden] {
+  display: none !important;
+}
+
+.q6-frame.view-course .q6-top {
+  display: none;
+}
+
+.q6-frame.view-tutor .q6-top {
+  display: none;
+}
+
+.q6-frame.view-tutor .q6-tabs {
+  display: none !important;
+}
+
+.q6-screen.is-course .q6-statusbar,
+.q6-screen.is-tutor .q6-statusbar {
+  background: #fff;
+}
+
+.q6-tutor-view {
+  flex: 1;
+  min-height: 0;
+  background: #fbf6ee;
+}
+
+.q6-tutor-view iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fbf6ee;
+}
+
+.q6-tab--hero.is-on .q6-tab__hero-ico {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 9px rgba(255, 164, 74, 0.22),
+    0 14px 26px -10px rgba(233, 110, 18, 0.85), inset 0 -3px 0 rgba(196, 84, 8, 0.28);
+}

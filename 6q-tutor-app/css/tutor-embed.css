@@ -1,0 +1,102 @@
+/* 导学师工具页在超级爸妈固定壳 iframe 中的通用嵌入样式：
+   去掉工具页自己的手机外框、灵动岛/状态栏，让内容填满固定壳的内容区。 */
+html.embed-root,
+html.embed-root body {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+html.embed-root body {
+  display: block !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+
+/* 工具页使用 .ios / .phone 外框（四方格、宝山探索、评、情绪词引导） */
+html.embed-root .ios {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.embed-root .phone {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+
+html.embed-root .island,
+html.embed-root .homebar,
+html.embed-root .ios-side {
+  display: none !important;
+}
+
+/* 去掉原为灵动岛预留的顶部 50px，改成固定壳内的普通顶部间距 */
+html.embed-root .top {
+  padding-top: 16px !important;
+}
+
+/* 工具页使用 .ios-device（情绪词抽卡、陪练、接待） */
+html.embed-root body.app-body {
+  display: block !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #fff8f4 !important;
+}
+
+html.embed-root .ios-device {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex-shrink: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+html.embed-root .ios-device__shell {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.embed-root .ios-device__btn,
+html.embed-root .ios-status-bar,
+html.embed-root .ios-status-bar__island,
+html.embed-root .ios-home-indicator {
+  display: none !important;
+}
+
+html.embed-root .ios-device__screen {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html.embed-root .ios-device__screen > .phone-frame,
+html.embed-root .ios-device__screen > .app-scroll {
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+}
+
+html.embed-root .toast {
+  bottom: 64px !important;
+}

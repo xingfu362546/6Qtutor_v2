@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>导学师 2.0 · 功能清单</title>
+<style>
+  :root {
+    --ink: #2f2621;
+    --muted: #7a6a5e;
+    --line: #eadfd4;
+    --paper: #f7f2ea;
+    --card: #fffdf9;
+    --brand: #b45a2a;
+    --brand-soft: #fff2e5;
+    --green: #2f8f5b;
+    --blue: #1f6fb5;
+    --red: #b64a52;
+    --gray: #8a7b70;
+    --shadow: 0 18px 38px -26px rgba(72, 46, 26, 0.42);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 460px at 8% 0%, #f8e5cf 0%, transparent 58%),
+      radial-gradient(900px 480px at 96% 12%, #eef1e0 0%, transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .page { max-width: 1560px; margin: 0 auto; padding: 26px 18px 70px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 30px 24px;
+    border-radius: 22px;
+    background:
+      radial-gradient(520px 220px at 88% 0%, rgba(250, 162, 111, 0.35), transparent 62%),
+      linear-gradient(136deg, #3a2d25 0%, #6b422a 48%, #a85b2c 100%);
+    color: #fff7ef;
+    box-shadow: var(--shadow);
+  }
+  .hero::after {
+    content: "Q";
+    position: absolute;
+    right: 32px;
+    bottom: -60px;
+    font-size: 230px;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+  }
+  .hero__eye {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    opacity: 0.78;
+  }
+  .hero h1 { margin: 0; font-size: 28px; line-height: 1.25; letter-spacing: 0.01em; }
+  .hero__desc {
+    max-width: 1200px;
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(255, 247, 239, 0.9);
+  }
+  .hero__desc b { color: #ffe0ba; font-weight: 700; }
+  .hero__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; position: relative; z-index: 1; }
+  .hero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+  .hero__btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+  .hero__btn--primary { background: #ffb15a; border-color: #ffb15a; color: #4b2a10; }
+  .hero__btn--primary:hover { background: #ffc06f; }
+  .hero__meta { margin-top: 12px; font-size: 11px; color: rgba(255, 247, 239, 0.66); }
+
+  /* ---------- summary stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .stat {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 10px 26px -24px rgba(72, 46, 26, 0.4);
+  }
+  .stat small { display: block; color: var(--muted); font-size: 11px; }
+  .stat b { display: block; margin: 4px 0 2px; font-size: 24px; line-height: 1.15; font-weight: 800; }
+  .stat span { color: var(--muted); font-size: 11px; }
+  .stat--done b { color: var(--green); }
+  .stat--spec b { color: var(--blue); }
+  .stat--undesigned b { color: var(--red); }
+  .stat--later b { color: var(--gray); }
+
+  /* ---------- overview diagrams ---------- */
+  .overview {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .flow-card {
+    padding: 16px 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 10px 26px -24px rgba(72, 46, 26, 0.4);
+  }
+  .flow-card h2 { margin: 0 0 2px; font-size: 15px; font-weight: 800; }
+  .flow-card > p { margin: 0 0 12px; color: var(--muted); font-size: 11px; }
+  .flow-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .fl-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid #ecd8c5;
+    background: #fff8f1;
+    color: #513a2c;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .fl-box--map { background: #e8f5e3; border-color: #bfdcb4; color: #2c6a3a; }
+  .fl-box--ping { background: #fff0f1; border-color: #f4c5c9; color: #a63a44; }
+  .fl-box--admin { background: #e9f2fb; border-color: #bfd6ee; color: #205d96; }
+  .fl-box--spec { background: #f3effa; border-color: #d8c9ee; color: #5d3a8e; }
+  .fl-arrow { color: #c2a892; font-weight: 800; font-size: 12px; }
+  .flow-note { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #eadfd4; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .flow-note b { color: #5a3d2b; }
+
+  .data-grid { display: grid; gap: 8px; }
+  .data-row { display: grid; grid-template-columns: 116px 1fr; gap: 10px; align-items: start; padding: 8px 10px; border-radius: 10px; background: #fbf6ef; border: 1px solid #f1e6da; }
+  .data-row.set { background: #eef6fb; border-color: #d5e6f3; }
+  .data-row b { font-size: 11.5px; color: #5a4030; }
+  .data-row p { margin: 0; color: #6d5a4c; font-size: 11px; line-height: 1.65; word-break: break-word; }
+  .data-row code { padding: 0 3px; border-radius: 3px; background: rgba(255,255,255,.7); color: #8a4a1f; font-size: 10.5px; }
+
+  /* ---------- filter toolbar ---------- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin-top: 16px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 253, 249, 0.96);
+    box-shadow: 0 10px 22px -22px rgba(72, 46, 26, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .toolbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .toolbar__label { font-size: 11px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+  .chip {
+    padding: 4px 11px;
+    border: 1px solid #e4d5c5;
+    border-radius: 999px;
+    background: #fff;
+    color: #5c4535;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover { border-color: #d9a980; color: var(--brand); }
+  .chip.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .chip small { font-weight: 600; opacity: 0.75; margin-left: 3px; }
+  .toolbar__row--nav { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #eee2d6; }
+  .nav-chip {
+    padding: 3px 9px;
+    border: 0;
+    border-radius: 7px;
+    background: #f7f0e7;
+    color: #7c6553;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-chip:hover { background: var(--brand-soft); color: var(--brand); }
+  .toolbar__hint { margin-left: auto; color: #a08c7c; font-size: 11px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 12px 2px 0;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot--done { background: var(--green); }
+  .dot--spec { background: var(--blue); }
+  .dot--undesigned { background: var(--red); }
+  .dot--later { background: var(--gray); }
+
+  /* ---------- feature groups ---------- */
+  .groups { margin-top: 14px; display: grid; gap: 18px; }
+  .feature-group { border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 12px 30px -28px rgba(72, 46, 26, 0.5); overflow: hidden; scroll-margin-top: 118px; }
+  .fg-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(110deg, #fdf4e8, #fffbf4 62%);
+    border-bottom: 1px solid var(--line);
+  }
+  .fg-no {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #3a2d25;
+    color: #ffe3be;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .fg-title { min-width: 0; flex: 1; }
+  .fg-title h2 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .fg-title p { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; }
+  .fg-count { flex: none; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #ead7c2; color: #8a5a34; font-size: 11px; font-weight: 800; white-space: nowrap; }
+
+  .table-wrap { overflow-x: auto; }
+  .feature-table {
+    width: 100%;
+    min-width: 1480px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+  .feature-table th {
+    padding: 10px 10px;
+    text-align: left;
+    background: #f9f3eb;
+    color: #5e4432;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--line);
+  }
+  .feature-table td {
+    padding: 12px 10px;
+    vertical-align: top;
+    border-bottom: 1px solid #f3ebe2;
+    color: #41342a;
+    line-height: 1.65;
+    word-break: break-word;
+  }
+  .feature-table tr:last-child td { border-bottom: 0; }
+  .feature-table tbody tr:hover td { background: #fffaf4; }
+
+  .col-no { width: 54px; color: #a08b79; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .col-mod { width: 92px; color: #6d5747; font-weight: 700; }
+  .col-name { width: 152px; font-weight: 800; color: #2f2621; }
+  .col-name .name-sub { display: block; margin-top: 3px; color: #9a8575; font-size: 10.5px; font-weight: 500; }
+  .col-desc { width: 220px; }
+  .col-biz { width: 235px; }
+  .col-data { width: 245px; }
+  .col-plan { width: 245px; }
+  .col-status { width: 118px; white-space: normal; }
+  .col-entry { width: 150px; }
+  .col-refs { width: 170px; }
+  .col-no a { color: inherit; text-decoration: none; }
+  .col-no a:hover { color: var(--brand); text-decoration: underline; }
+
+  .cell-list { margin: 0; padding-left: 15px; }
+  .cell-list li { margin: 2px 0; }
+  .cell-list li::marker { color: #c6a88e; }
+
+  .status-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .status-pill--done { color: var(--green); border-color: #b9dfc8; background: #eff9f2; }
+  .status-pill--spec { color: var(--blue); border-color: #bdd4ea; background: #eff6fc; }
+  .status-pill--undesigned { color: var(--red); border-color: #f0c3c7; background: #fdf1f2; }
+  .status-pill--later { color: var(--gray); border-color: #ddd3ca; background: #f6f2ee; }
+
+  .entry-link {
+    display: inline-block;
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 11.5px;
+    text-decoration: none;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .entry-link:hover { text-decoration: underline; }
+  .entry-link--admin { color: #205d96; }
+  .entry-none { color: #a08b79; font-size: 11.5px; }
+  .ref-link {
+    display: block;
+    color: #8a5a34;
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1.6;
+    word-break: break-word;
+  }
+  .ref-link:hover { color: var(--brand); text-decoration: underline; }
+  .ref-link::before { content: "▸ "; color: #c6a88e; }
+
+  .muted { color: #a08b79; }
+  .empty { padding: 40px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; background: var(--card); }
+
+  .foot {
+    margin-top: 24px;
+    color: #8a7568;
+    font-size: 11.5px;
+    line-height: 1.8;
+    text-align: center;
+  }
+  .foot b { color: #5c4433; }
+
+  @media (max-width: 1100px) {
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .overview { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 16px 10px 50px; }
+    .hero { padding: 20px 18px; border-radius: 16px; }
+    .hero h1 { font-size: 22px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fg-head { flex-wrap: wrap; }
+    .feature-group { scroll-margin-top: 150px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="hero__eye">MENTOR 2.0 · FEATURE CATALOG · 6Q AI</p>
+      <h1>导学师 2.0 · 功能清单</h1>
+      <p class="hero__desc">
+        本清单覆盖 <b>学员端 APP</b>（超级爸妈固定壳 + 导学师全流程）、<b>全部练工具</b>（含 ABC 对练与未设计的影响论/资源环）、<b>后台</b>（6Q AI → 导学师：内容配置 / 练题库 / 评题库 / 学习记录）。
+        每个功能点写清：功能描述、<b>业务流程</b>、<b>数据流程</b>、<b>实施方案</b>、当前状态、对应入口与 Obsidian 文献；开发可直接按行实现与排期。
+        状态说明：<b>原型已实现</b> 表示当前原型可点验；<b>已定义待开发</b> 表示规格/文档已定但原型只做占位或未实现；<b>未设计待拍板</b> 表示仅列边界与建议草案；<b>本期不做</b> 为明确排除项。
+      </p>
+      <div class="hero__actions">
+        <a class="hero__btn hero__btn--primary" href="home-app.html" target="_blank" rel="noreferrer">打开 APP 原型 ↗</a>
+        <a class="hero__btn" href="http://127.0.0.1:8878/index.html?leaf=content" target="_blank" rel="noreferrer">打开后台 ↗</a>
+      </div>
+      <p class="hero__meta">版本 v2.0.0 · 更新日期 <span id="updated">—</span> · 入口仅提供 APP 原型与 6Q AI 管理端后台；文献列可点击打开 Obsidian 笔记 · 版本迭代规则：默认第三位递增（2.0.0 → 2.0.1），明确要求时才升次版本</p>
+    </header>
+
+    <section class="stats" aria-label="功能清单统计">
+      <div class="stat"><small>功能点</small><b id="stat-total">—</b><span>全部条目</span></div>
+      <div class="stat stat--done"><small>原型已实现</small><b id="stat-done">—</b><span>APP / 后台原型可点验</span></div>
+      <div class="stat stat--spec"><small>已定义待开发</small><b id="stat-spec">—</b><span>规格已定，原型占位/待补</span></div>
+      <div class="stat stat--undesigned"><small>未设计待拍板</small><b id="stat-undesigned">—</b><span>仅列边界与草案</span></div>
+      <div class="stat stat--later"><small>本期不做</small><b id="stat-later">—</b><span>明确排除项</span></div>
+    </section>
+
+    <section class="overview" aria-label="总览图">
+      <div class="flow-card">
+        <h2>业务流程总览</h2>
+        <p>学员从超级爸妈进入导学师后的主流程；实线为当前原型已走通，虚线/标注为已定义待开发。</p>
+        <div class="flow-line">
+          <span class="fl-box">超级爸妈 APP 固定壳</span><span class="fl-arrow">→</span>
+          <span class="fl-box">底部「导学师」</span><span class="fl-arrow">→</span>
+          <span class="fl-box">首次进入判断</span><span class="fl-arrow">→</span>
+          <span class="fl-box">前置测评 4 题</span><span class="fl-arrow">→</span>
+          <span class="fl-box">白光 · 答案回顾</span><span class="fl-arrow">→</span>
+          <span class="fl-box fl-box--spec">定级动画</span><span class="fl-arrow">→</span>
+          <span class="fl-box fl-box--map">学习地图</span>
+        </div>
+        <div class="flow-line">
+          <span class="fl-box fl-box--map">当前循环 9 节点</span><span class="fl-arrow">→</span>
+          <span class="fl-box">学（直播 / 短视频 / 线上课程）</span>
+          <span class="fl-box">练（四方格 / 宝山探索 / 情绪与情境 / ABC 对练 / 待设计工具）</span>
+          <span class="fl-box fl-box--ping">评（3 星测评 → 通过解锁下一循环）</span>
+          <span class="fl-arrow">→</span>
+          <span class="fl-box fl-box--map">光标推进 / 下一循环</span>
+        </div>
+        <div class="flow-line">
+          <span class="fl-box fl-box--ping">满血通关 → 宝箱 → 积分账户</span>
+          <span class="fl-arrow">↔</span>
+          <span class="fl-box">复习本（章节星 / 循环星 / 工具回顾）</span>
+          <span class="fl-arrow">↔</span>
+          <span class="fl-box">章节解锁落地页 → 课程 Tab → 核销开章<span>（待接）</span></span>
+          <span class="fl-arrow">↔</span>
+          <span class="fl-box fl-box--admin">后台内容配置 / 练题库 / 评题库 / 学习记录</span>
+        </div>
+        <div class="flow-note">
+          <b>壳层固定：</b>所有页面只在固定 iPhone 壳内换 hash 路由（<span class="fl-box" style="padding:1px 6px">#/home</span> → <span class="fl-box" style="padding:1px 6px">#/tutor/flow</span> → 工具 / 评）。<br>
+          <b>后台闭环：</b>内容配置（章节 / 循环 / 节点）与评题库发布 → 学员端地图与测评；学员学习行为 → 学习记录（当前后台为演示数据，待接上报）。
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <h2>数据流程总览</h2>
+        <p>当前原型全部是前端本地存储；右侧标注为已定义的外部依赖与正式接口方向。</p>
+        <div class="data-grid">
+          <div class="data-row">
+            <b>APP 会话状态<br><code>sessionStorage</code></b>
+            <p><code>tutor-map</code>（资格/光标） · <code>tutor-quiz</code>（本次答案） · <code>tutor-role(s)</code> · <code>tutor-points</code>（积分，默认 25） · <code>tutor-demo-to</code>（演示资格） · <code>tutor-ping-return</code> · <code>tutor-review</code> · <code>tutor-emotion-entry/mode/session</code></p>
+          </div>
+          <div class="data-row">
+            <b>APP 跨会话<br><code>localStorage</code></b>
+            <p><code>tutor-ping</code>（评节点星星/正确率/奖励） · <code>tutor-quiz-record</code>（前置测评档案） · <code>tutor-tool-guides</code>（工具引导收录）</p>
+          </div>
+          <div class="data-row set">
+            <b>壳 ↔ 内部页<br>postMessage</b>
+            <p><code>q6-view</code>（首页/课程） · <code>q6-tutor-route</code>（内部路由） · <code>q6-tutor-state</code>（资格同步） · <code>q6-tutor-qual</code>（改资格） · <code>q6-tutor-restart</code>（从头再走）</p>
+          </div>
+          <div class="data-row">
+            <b>后台原型数据</b>
+            <p>内容配置内存模型（chapters/parts/nodes/edges/versions） · <code>localStorage tutor-admin-ping-bank-v1</code>（评题库） · <code>tutor-admin-abc-cases-v1</code> / <code>tutor-admin-abc-groups-v1</code>（练题库） · 学习记录内置 4 位学员演示数据（含 5 页签）</p>
+          </div>
+          <div class="data-row set">
+            <b>定义的外部依赖<br>（正式实现）</b>
+            <p>学习档案 / 资格中心（最高章、核销） · 内容配置发布接口 · 评题库与评节点选题接口 · 直播间/线上课程/短视频列表接口 · 情绪词本体与智能体（<code>/api/emotion/deck</code>、<code>/api/emotion/ask</code>） · 6Q 积分账户与支付/订单 · 学员学习行为上报 → 导学档案</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="toolbar" aria-label="功能清单筛选与目录">
+      <div class="toolbar__row" id="filter-chips">
+        <span class="toolbar__label">筛选</span>
+      </div>
+      <div class="toolbar__row toolbar__row--nav" id="group-nav">
+        <span class="toolbar__label">板块</span>
+      </div>
+    </nav>
+
+    <div class="legend" aria-label="状态图例">
+      <span><i class="dot dot--done"></i>原型已实现：当前原型可操作验证</span>
+      <span><i class="dot dot--spec"></i>已定义待开发：规格/文档已定，原型占位或待补</span>
+      <span><i class="dot dot--undesigned"></i>未设计待拍板：仅列已知边界、建议草案与待拍板问题</span>
+      <span><i class="dot dot--later"></i>本期不做：明确排除</span>
+      <span>「对应入口」可直接跳到 APP hash 路由或后台 6Q AI 菜单；「关联文献」可点击打开 Obsidian 笔记</span>
+    </div>
+
+    <main class="groups" id="groups"></main>
+
+    <p class="foot">
+      维护说明：本页数据在 <code>6q-tutor-app/features-data.js</code>，结构与字段见 Obsidian <a class="ref-link" style="display:inline" href="obsidian://open?vault=Obsidian%20Vault&amp;file=%E5%AF%BC%E5%AD%A6%E5%B8%882.0%2F08%20%E5%8A%9F%E8%83%BD%E6%B8%85%E5%8D%95%E4%B8%8E%E8%B7%AF%E7%94%B1%E6%A0%87%E5%87%86">08 功能清单与路由标准</a>。<br>
+      <b>入口仅两处：</b>APP 原型（<code>home-app.html</code>，固定壳）与后台（<code>sixQEducation-admin-replica/index.html</code>，6Q AI → 导学师）。
+    </p>
+  </div>
+
+  <script src="features-data.js?v=1"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    var DATA = window.TUTOR_FEATURES;
+    if (!DATA) { document.getElementById("groups").innerHTML = '<div class="empty">功能清单数据未加载</div>'; return; }
+
+    var STATUS = {
+      done: "原型已实现",
+      spec: "已定义待开发",
+      undesigned: "未设计待拍板",
+      later: "本期不做"
+    };
+    var FILTERS = [
+      { id: "all", label: "全部" },
+      { id: "app", label: "学员端" },
+      { id: "tools", label: "练工具" },
+      { id: "admin", label: "后台" },
+      { id: "undesigned", label: "未设计" }
+    ];
+    var activeFilter = "all";
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function cell(v) {
+      if (v == null || v === "") return '<span class="muted">—</span>';
+      if (Array.isArray(v)) {
+        if (!v.length) return '<span class="muted">—</span>';
+        return '<ul class="cell-list">' + v.map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("") + "</ul>";
+      }
+      return esc(v);
+    }
+    function matches(f) {
+      if (activeFilter === "all") return true;
+      if (activeFilter === "undesigned") return f.status === "undesigned";
+      return f.category === activeFilter;
+    }
+    function statusPill(status) {
+      return '<span class="status-pill status-pill--' + status + '">' + STATUS[status] + "</span>";
+    }
+    function entryCell(f) {
+      if (!f.entry) return '<span class="entry-none">—</span>';
+      if (!f.entry.href) return '<span class="entry-none">' + esc(f.entry.label || "—") + "</span>";
+      var admin = String(f.entry.href).indexOf("http://127.0.0.1:8878") === 0;
+      return '<a class="entry-link' + (admin ? " entry-link--admin" : "") + '" href="' + esc(f.entry.href) + '" target="_blank" rel="noreferrer">' + esc(f.entry.label) + " ↗</a>";
+    }
+    function refsCell(refs) {
+      if (!refs || !refs.length) return '<span class="muted">—</span>';
+      return refs.map(function (ref) {
+        var url = "obsidian://open?vault=Obsidian%20Vault&file=" + encodeURIComponent("导学师2.0/" + ref);
+        return '<a class="ref-link" href="' + url + '">' + esc(ref) + "</a>";
+      }).join("");
+    }
+    function rowsFor(filterId) {
+      return DATA.features.filter(function (f) {
+        if (filterId === "all") return true;
+        if (filterId === "undesigned") return f.status === "undesigned";
+        return f.category === filterId;
+      });
+    }
+    function renderStats() {
+      var counts = { done: 0, spec: 0, undesigned: 0, later: 0 };
+      DATA.features.forEach(function (f) { counts[f.status] = (counts[f.status] || 0) + 1; });
+      document.getElementById("updated").textContent = DATA.updated;
+      document.getElementById("stat-total").textContent = DATA.features.length;
+      document.getElementById("stat-done").textContent = counts.done;
+      document.getElementById("stat-spec").textContent = counts.spec;
+      document.getElementById("stat-undesigned").textContent = counts.undesigned;
+      document.getElementById("stat-later").textContent = counts.later;
+    }
+    function renderChips() {
+      var box = document.getElementById("filter-chips");
+      box.innerHTML = '<span class="toolbar__label">筛选</span>' + FILTERS.map(function (item) {
+        var count = rowsFor(item.id).length;
+        return '<button type="button" class="chip' + (activeFilter === item.id ? " is-on" : "") + '" data-filter="' + item.id + '">'
+          + item.label + '<small>' + count + "</small></button>";
+      }).join("") + '<span class="toolbar__hint">无搜索；按端 / 工具 / 状态筛选，状态含义见下方图例</span>';
+      box.querySelectorAll("[data-filter]").forEach(function (btn) {
+        btn.onclick = function () {
+          activeFilter = btn.getAttribute("data-filter");
+          renderChips();
+          renderGroups();
+        };
+      });
+    }
+    function renderGroupNav() {
+      var box = document.getElementById("group-nav");
+      box.innerHTML = '<span class="toolbar__label">板块</span>' + DATA.groups.map(function (g) {
+        return '<button type="button" class="nav-chip" data-nav="g-' + g.id + '">' + g.no + " " + esc(g.title) + "</button>";
+      }).join("");
+      box.querySelectorAll("[data-nav]").forEach(function (btn) {
+        btn.onclick = function () {
+          var target = document.getElementById(btn.getAttribute("data-nav"));
+          if (target && target.offsetParent !== null) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      });
+    }
+    function renderGroups() {
+      var host = document.getElementById("groups");
+      var shown = 0;
+      var html = "";
+      DATA.groups.forEach(function (g) {
+        var rows = DATA.features.filter(function (f) { return f.group === g.id && matches(f); });
+        if (!rows.length) return;
+        shown += rows.length;
+        html += '<section class="feature-group" id="g-' + g.id + '">';
+        html += '<header class="fg-head"><span class="fg-no">' + g.no + '</span>'
+          + '<div class="fg-title"><h2>' + esc(g.title) + "</h2><p>" + esc(g.subtitle) + "</p></div>"
+          + '<span class="fg-count">' + rows.length + " 项</span></header>";
+        html += '<div class="table-wrap"><table class="feature-table"><colgroup>'
+          + '<col class="col-no" /><col class="col-mod" /><col class="col-name" /><col class="col-desc" />'
+          + '<col class="col-biz" /><col class="col-data" /><col class="col-plan" /><col class="col-status" />'
+          + '<col class="col-entry" /><col class="col-refs" /></colgroup><thead><tr>'
+          + "<th>编号</th><th>模块</th><th>功能点</th><th>功能描述</th><th>业务流程</th><th>数据流程</th><th>实施方案</th><th>状态</th><th>对应入口</th><th>关联文献</th>"
+          + "</tr></thead><tbody>";
+        rows.forEach(function (f) {
+          html += '<tr id="f-' + esc(f.id) + '">'
+            + '<td class="col-no"><a href="#f-' + esc(f.id) + '" title="定位到本行">' + esc(f.id) + "</a></td>"
+            + '<td class="col-mod">' + esc(f.module) + "</td>"
+            + '<td class="col-name">' + esc(f.name) + "</td>"
+            + '<td class="col-desc">' + cell(f.desc) + "</td>"
+            + '<td class="col-biz">' + cell(f.biz) + "</td>"
+            + '<td class="col-data">' + cell(f.data) + "</td>"
+            + '<td class="col-plan">' + cell(f.plan) + "</td>"
+            + '<td class="col-status">' + statusPill(f.status) + "</td>"
+            + '<td class="col-entry">' + entryCell(f) + "</td>"
+            + '<td class="col-refs">' + refsCell(f.refs) + "</td>"
+            + "</tr>";
+        });
+        html += "</tbody></table></div></section>";
+      });
+      host.innerHTML = html || '<div class="empty">当前筛选条件下没有功能点</div>';
+    }
+
+    renderStats();
+    renderChips();
+    renderGroupNav();
+    renderGroups();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "note": "四方格题库。选项固定为四个区，不在题目里另写选项文字。业务按 schema.sql 的字段补题、补图。",
+  "rules": {
+    "lives": 3,
+    "progress": "所选题目的数量",
+    "options": "每题都是同一张四方格，只换题干和场景图"
+  },
+  "zones": [
+    {
+      "code": "harmony",
+      "name": "亲子和谐区",
+      "kicker": "第一种",
+      "position": "右上",
+      "color": "#9abe50",
+      "axisParent": "父母接纳",
+      "axisChild": "子女接纳",
+      "feeling": "你也开心，他也开心",
+      "cellHint": "爱 · 欣赏 · 感恩",
+      "methods": ["肯定式我状况", "表白式我状况", "预防式我状况", "爱", "欣赏", "分享", "感恩"],
+      "intro": "你也开心，他也开心。这一区要存款：爱、欣赏、分享、感恩，格子才会变大。"
+    },
+    {
+      "code": "child",
+      "name": "子女困惑区",
+      "kicker": "第二种",
+      "position": "左上",
+      "color": "#65b8dd",
+      "axisParent": "父母接纳",
+      "axisChild": "子女不接纳",
+      "feeling": "孩子不爽，我是舒服的",
+      "cellHint": "聆听 · 同理",
+      "methods": ["积极聆听", "同情同理"],
+      "intro": "孩子不爽，我是舒服的。比如他和别人闹了矛盾，他难受，我觉得正常。先听，再同理。"
+    },
+    {
+      "code": "parent",
+      "name": "父母困惑区",
+      "kicker": "第三种",
+      "position": "右下",
+      "color": "#fad560",
+      "axisParent": "父母不接纳",
+      "axisChild": "子女接纳",
+      "feeling": "孩子很爽，我不爽",
+      "cellHint": "用「我」",
+      "methods": ["三步我状况", "12步双赢完整情绪表达法", "一声叹气法"],
+      "intro": "孩子很爽，我不爽。比如打游戏不起床、吃麻辣的不睡觉。不舒服的时候用「我」。"
+    },
+    {
+      "code": "conflict",
+      "name": "亲子冲突区",
+      "kicker": "第四种",
+      "position": "左下",
+      "color": "#da6569",
+      "axisParent": "父母不接纳",
+      "axisChild": "子女不接纳",
+      "feeling": "我也不爽，孩子也不爽",
+      "cellHint": "双赢",
+      "methods": ["尊重民主自由平等", "双赢法", "6Q思维法"],
+      "intro": "我也不爽，孩子也不爽。这一区要双赢，才能走回绿色。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "SF-Q001",
+      "code": "SF-Q001",
+      "stem": "孩子举着刚画好的画跑过来，你也跟着笑了。这一下，两个人都挺高兴。",
+      "image": "assets/sifang/harmony.jpg",
+      "answerZone": "harmony",
+      "feedbackRight": "你也开心，他也开心。这一幕在绿色的亲子和谐区。",
+      "feedbackWrong": "看谁不爽。这一幕两边都开心，不在蓝、黄、红里。",
+      "status": "启用",
+      "sort": 1
+    },
+    {
+      "id": "SF-Q002",
+      "code": "SF-Q002",
+      "stem": "孩子说朋友不和他玩了，低着头很委屈。你觉得这种事很正常，自己并不难受。",
+      "image": "assets/sifang/child.jpg",
+      "answerZone": "child",
+      "feedbackRight": "孩子不爽，你是舒服的。这是蓝色的子女困惑区，先积极聆听、同情同理。",
+      "feedbackWrong": "孩子在难受，你并没有不爽。这是子女困惑区，不是你的困惑，也不是两边冲突。",
+      "status": "启用",
+      "sort": 2
+    },
+    {
+      "id": "SF-Q003",
+      "code": "SF-Q003",
+      "stem": "孩子窝在被子里打游戏，玩得很起劲，还说晚上要吃麻辣的再睡。你看着就烦。",
+      "image": "assets/sifang/parent.jpg",
+      "answerZone": "parent",
+      "feedbackRight": "孩子很爽，你不爽。这是黄色的父母困惑区。用不舒服的「我」，不用「你」。",
+      "feedbackWrong": "孩子玩得开心，不爽的是你。这是父母困惑区。",
+      "status": "启用",
+      "sort": 3
+    }
+  ]
+}

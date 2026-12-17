@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>导学师 2.0 · UI 设计总览（UI 设计清单）</title>
+<style>
+  :root {
+    --ink: #23201d;
+    --muted: #776c62;
+    --line: #e9dfd3;
+    --paper: #f4efe7;
+    --card: #fffdf9;
+    --brand: #c0571f;
+    --brand-soft: #fff1e4;
+    --go: #d9772b;
+    --layer: #3b7dd8;
+    --back: #4f8a68;
+    --shadow: 0 22px 50px -34px rgba(72, 46, 26, .45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    background:
+      radial-gradient(1100px 460px at 6% 0%, #f8e4cb 0%, transparent 56%),
+      radial-gradient(900px 480px at 96% 6%, #e8eef1 0%, transparent 54%),
+      var(--paper);
+  }
+  a { color: inherit; }
+
+  /* ---------- sidebar ---------- */
+  .side {
+    position: fixed; z-index: 40; left: 0; top: 0; bottom: 0; width: 232px;
+    padding: 22px 14px 20px; overflow: auto;
+    background: rgba(255, 253, 249, .92); border-right: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .side__brand { display: flex; align-items: center; gap: 9px; padding: 0 6px; }
+  .side__logo {
+    width: 30px; height: 30px; border-radius: 10px; flex: none;
+    display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 15px;
+    background: linear-gradient(140deg, #5d3b27, #c0571f);
+  }
+  .side__brand b { display: block; font-size: 13px; line-height: 1.25; }
+  .side__brand span { display: block; font-size: 10px; color: var(--muted); }
+  .side__label { margin: 18px 6px 6px; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--muted); }
+  .side__nav a {
+    display: flex; align-items: baseline; gap: 8px; padding: 7px 9px; border-radius: 10px;
+    text-decoration: none; font-size: 12px; color: #4d4239; line-height: 1.4;
+  }
+  .side__nav a b { flex: none; width: 20px; color: var(--brand); font-size: 11px; }
+  .side__nav a small { margin-left: auto; color: #a09488; font-size: 10px; }
+  .side__nav a:hover, .side__nav a.on { background: var(--brand-soft); color: #8b3b10; }
+  .side__tools { margin-top: 16px; padding: 10px; border-radius: 12px; background: #f7f0e7; border: 1px solid var(--line); }
+  .side__tools label { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .side__tools input { accent-color: var(--brand); }
+  .side__tools p { margin: 5px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+  .side__links { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .side__links a {
+    display: block; text-align: center; padding: 7px 10px; border-radius: 9px;
+    border: 1px solid var(--line); background: #fffdf9; text-decoration: none;
+    font-size: 11.5px; font-weight: 700; color: #5c4c3f;
+  }
+  .side__links a.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .side__legend { margin-top: 14px; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+  .side__legend h4 { margin: 0 0 6px; font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+  .side__legend div { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: #5a4e44; margin-top: 4px; }
+  .side__legend i { width: 18px; height: 0; border-top: 2px solid; display: block; }
+  .side__legend i.go { border-color: var(--go); }
+  .side__legend i.layer { border-color: var(--layer); border-top-style: dashed; }
+  .side__legend i.back { border-color: var(--back); }
+
+  /* ---------- main ---------- */
+  .page { margin-left: 232px; padding: 22px 26px 90px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .hero {
+    position: relative; overflow: hidden; padding: 24px 28px 22px; border-radius: 22px; color: #fff7ef;
+    background:
+      radial-gradient(520px 220px at 88% 0%, rgba(250, 162, 111, .38), transparent 62%),
+      linear-gradient(136deg, #322720 0%, #623c26 48%, #a4572a 100%);
+    box-shadow: var(--shadow);
+  }
+  .hero::after {
+    content: "UI"; position: absolute; right: 26px; bottom: -56px; font-size: 190px; font-weight: 900;
+    line-height: 1; color: rgba(255, 255, 255, .06); pointer-events: none;
+  }
+  .hero__eye { margin: 0 0 6px; font-size: 11px; letter-spacing: .14em; font-weight: 700; opacity: .8; }
+  .hero h1 { margin: 0; font-size: 27px; line-height: 1.25; }
+  .hero__desc { max-width: 900px; margin: 9px 0 0; font-size: 12.5px; line-height: 1.75; color: rgba(255, 247, 239, .9); }
+  .hero__desc b { color: #ffe0ba; }
+  .hero__stats { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .hero__stat {
+    padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2); font-size: 11px; color: rgba(255, 247, 239, .86);
+  }
+  .hero__stat b { color: #fff; font-size: 14px; margin-right: 3px; }
+  .toolbar {
+    position: sticky; top: 10px; z-index: 35; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 14px 0 16px; padding: 9px 12px; border-radius: 14px;
+    background: rgba(255, 253, 249, .92); border: 1px solid var(--line); box-shadow: 0 10px 24px -22px rgba(72, 46, 26, .45);
+    backdrop-filter: blur(10px);
+  }
+  .toolbar__hint { font-size: 11.5px; color: var(--muted); }
+  .toolbar__hint b { color: #8b3b10; }
+  .toolbar label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #5c4c3f; cursor: pointer; margin-left: auto; }
+  .toolbar input { accent-color: var(--brand); }
+
+  .board { position: relative; padding-right: 58px; }
+  .wire-layer { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 25; overflow: visible; }
+  .wire-layer .wire { fill: none; stroke-width: 1.25; opacity: .16; transition: opacity .2s ease; }
+  .wire-layer .wire.go { stroke: var(--go); }
+  .wire-layer .wire.layer { stroke: var(--layer); stroke-dasharray: 5 4; }
+  .wire-layer .wire.back { stroke: var(--back); }
+  .wire-layer.off .wire:not(.hot) { opacity: 0; }
+  .wire-layer .wire.hot { opacity: 1; stroke-width: 2.6; stroke-dasharray: 7 5; animation: wireFlow 1.1s linear infinite; }
+  @keyframes wireFlow { to { stroke-dashoffset: -24; } }
+
+  .sec { margin-top: 26px; scroll-margin-top: 70px; }
+  .sec:first-child { margin-top: 4px; }
+  .sec__head { display: flex; align-items: flex-end; gap: 12px; margin: 0 0 12px; padding: 0 2px; }
+  .sec__no {
+    flex: none; width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
+    background: #ffead7; color: #8b3b10; font-weight: 900; font-size: 15px;
+  }
+  .sec__head h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .sec__head p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+  .sec__count { margin-left: auto; flex: none; font-size: 11px; color: var(--muted); }
+
+  .card {
+    position: relative; z-index: 2; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px;
+    margin-top: 14px; padding: 16px; border-radius: 20px; background: var(--card);
+    border: 1px solid var(--line); box-shadow: 0 16px 36px -32px rgba(72, 46, 26, .45);
+    scroll-margin-top: 78px; transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .card.selected { border-color: #e0a46f; box-shadow: 0 0 0 3px rgba(217, 119, 43, .16), var(--shadow); }
+  .card.flash { animation: cardFlash 1.4s ease; }
+  @keyframes cardFlash {
+    0% { box-shadow: 0 0 0 0 rgba(217, 119, 43, .45), var(--shadow); }
+    40% { box-shadow: 0 0 0 6px rgba(217, 119, 43, .16), var(--shadow); }
+    100% { box-shadow: 0 0 0 0 rgba(217, 119, 43, 0), 0 16px 36px -32px rgba(72, 46, 26, .45); }
+  }
+  .card__head { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .card__no {
+    flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 9px;
+    background: #3a2d25; color: #ffe0ba; font-size: 13px; font-weight: 900; letter-spacing: .02em;
+  }
+  .card__title { margin: 0; font-size: 16px; line-height: 1.3; }
+  .card__route {
+    margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px; color: #7b6a5c; background: #f6efe6; border: 1px solid var(--line);
+    border-radius: 7px; padding: 3px 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .card__tags { grid-column: 1 / -1; display: flex; gap: 5px; flex-wrap: wrap; margin-top: -8px; }
+  .tag {
+    font-size: 10px; font-weight: 700; color: #7a6656; background: #f7f0e6;
+    border: 1px solid #eadfd4; border-radius: 999px; padding: 1px 8px;
+  }
+  .shotbox { position: relative; align-self: start; }
+  .shot {
+    display: block; width: 100%; border: 1px solid #e8dfd5; border-radius: 14px; overflow: hidden;
+    background: #1a1f2e; cursor: zoom-in; padding: 0; position: relative;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot::after {
+    content: "点击放大 ⤢"; position: absolute; right: 8px; bottom: 8px;
+    font-size: 10px; font-weight: 700; color: #fff; background: rgba(28, 22, 18, .66);
+    padding: 3px 8px; border-radius: 999px; opacity: 0; transition: opacity .16s ease;
+  }
+  .shot:hover::after { opacity: 1; }
+  .shot__cap { margin: 7px 0 0; font-size: 10.5px; color: var(--muted); text-align: center; }
+
+  .spec { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .spec__block h4 {
+    margin: 0 0 5px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #a0826b;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .spec__block h4::before { content: ""; width: 3px; height: 12px; border-radius: 2px; background: var(--brand); }
+  .spec__block.flow h4::before { background: var(--layer); }
+  .needs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .needs li {
+    position: relative; padding-left: 13px; font-size: 12px; line-height: 1.55; color: #4a4038;
+  }
+  .needs li::before {
+    content: ""; position: absolute; left: 1px; top: 8px; width: 5px; height: 5px; border-radius: 50%;
+    background: #d9a26c;
+  }
+  .links { display: flex; flex-direction: column; gap: 5px; }
+  .link-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .link-act { font-size: 11px; color: #8a7a6c; }
+  .link-chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+    text-decoration: none; font-size: 11px; font-weight: 800; line-height: 1.5;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .link-chip:hover { transform: translateY(-1px); }
+  .link-chip .arr { font-weight: 900; }
+  .link-chip.go { color: #9b4e12; background: #fff2e2; border-color: #f1c693; }
+  .link-chip.layer { color: #2459a8; background: #eaf2ff; border-color: #bcd4f5; }
+  .link-chip.back { color: #2f6749; background: #e9f5ee; border-color: #b8dcc7; }
+  .link-chip.on { box-shadow: 0 0 0 3px rgba(217, 119, 43, .18); }
+
+  .note {
+    margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #f8f3ec;
+    font-size: 11px; color: #7a6a5d; line-height: 1.6;
+  }
+  .note b { color: #5b4638; }
+
+  /* ---------- lightbox ---------- */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(16, 12, 10, .86); display: none; align-items: center; justify-content: center; padding: 26px; }
+  .lb.on { display: flex; }
+  .lb__inner { max-width: min(92vw, 520px); max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .lb__img { max-height: calc(100vh - 120px); max-width: 100%; border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); background: #111; }
+  .lb__bar { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 12px; }
+  .lb__bar b { color: #ffd39d; }
+  .lb__btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .32);
+    background: rgba(255, 255, 255, .12); color: #fff; font-size: 17px; cursor: pointer;
+  }
+  .lb__close {
+    position: fixed; right: 22px; top: 18px; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .14); color: #fff; font-size: 20px; cursor: pointer;
+  }
+  .foot { margin-top: 34px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--muted); }
+
+  @media (max-width: 1100px) {
+    .side { display: none; }
+    .page { margin-left: 0; padding: 16px 14px 70px; }
+    .board { padding-right: 0; }
+    .wire-layer { display: none; }
+  }
+  @media (max-width: 760px) {
+    .card { grid-template-columns: 1fr; }
+    .shotbox { max-width: 340px; }
+    .card__route { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="side__brand">
+    <span class="side__logo">Q</span>
+    <div><b>UI 设计总览</b><span>导学师 2.0 · 前端全览</span></div>
+  </div>
+  <div class="side__label">页面目录</div>
+  <nav class="side__nav" id="toc"></nav>
+  <div class="side__tools">
+    <label><input type="checkbox" id="toggle-wires" checked /> 显示全部交互连线</label>
+    <p>点击任意「交互去向」标签：页面会滚到目标截图，并高亮这条连线。</p>
+  </div>
+  <div class="side__legend">
+    <h4>连线图例</h4>
+    <div><i class="go"></i>跳转页面</div>
+    <div><i class="layer"></i>打开弹层 / 浮层</div>
+    <div><i class="back"></i>返回 / 重开</div>
+  </div>
+  <div class="side__links">
+    <a class="primary" href="home-app.html" target="_blank" rel="noreferrer">打开 APP 原型 ↗</a>
+    <a href="features.html">← 返回功能清单</a>
+  </div>
+</aside>
+
+<main class="page">
+  <div class="wrap">
+    <header class="hero">
+      <p class="hero__eye">UI DESIGN OVERVIEW · 交互线路总览</p>
+      <h1>导学师 2.0 · UI 设计总览</h1>
+      <p class="hero__desc">
+        按前端交互线路，把 <b>超级爸妈 APP 固定壳 + 导学师全流程 + 学 / 练 / 评节点 + 复习本与积分</b> 的全部页面统一铺开在本页：
+        每张截图顶部标注 <b>「编号 + 页面名称」</b>，截图右侧列出 <b>需要画的内容</b>；每幕之间的
+        <b>交互去向</b> 单独抽出，并用连线指向目标页面截图。本页是独立的只读总览，<b>不修改原型页面</b>。
+      </p>
+      <div class="hero__stats">
+        <span class="hero__stat"><b id="stat-screens">—</b>个页面截图</span>
+        <span class="hero__stat"><b id="stat-sections">—</b>条交互线路</span>
+        <span class="hero__stat"><b id="stat-links">—</b>条交互连线</span>
+        <span class="hero__stat"><b>390×844</b>iPhone 视口实机截图</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="toolbar__hint">查看方式：<b>从上到下按编号看全部页面</b>；点击截图可放大；点击右侧「交互去向」会跳到目标截图并高亮连线。</span>
+      <label><input type="checkbox" id="toggle-wires-2" checked /> 显示全部交互连线</label>
+    </div>
+
+    <div class="board" id="board">
+      <svg class="wire-layer" id="wire-layer" aria-hidden="true"></svg>
+      <div id="sections"></div>
+    </div>
+
+    <p class="foot">说明：所有截图来自当前原型（390×844 移动视口、无状态注入），仅用于 UI 设计前对稿；不修改原型页面与路由。若原型更新，重新截图后覆盖 <code>assets/ui-design/</code> 下同名文件即可。</p>
+  </div>
+</main>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大">
+  <button class="lb__close" id="lb-close" type="button" aria-label="关闭">×</button>
+  <div class="lb__inner">
+    <img class="lb__img" id="lb-img" src="" alt="" />
+    <div class="lb__bar">
+      <button class="lb__btn" id="lb-prev" type="button" aria-label="上一张">‹</button>
+      <span><b id="lb-no"></b> <span id="lb-title"></span> · <span id="lb-route"></span></span>
+      <button class="lb__btn" id="lb-next" type="button" aria-label="下一张">›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const SECTIONS = [
+    { id: "s1", no: "1", title: "固定壳与首页", desc: "超级爸妈 APP 固定外壳、首页、课程页（含解锁直达课程）" },
+    { id: "s2", no: "2", title: "导学师进入流程", desc: "首次进入引导、前置测评 4 题、答案回顾（完成定级后落到学习地图）" },
+    { id: "s3", no: "3", title: "学习地图", desc: "学习地图主界面、节点内容卡、章节解锁落地页、角色切换弹层" },
+    { id: "s4", no: "4", title: "学节点", desc: "直播间 / 短视频 / 线上课程三种学节点页面" },
+    { id: "s5", no: "5", title: "练节点与工具", desc: "情绪与情境、四方格、宝山探索、ABC 对练" },
+    { id: "s6", no: "6", title: "评节点与宝箱", desc: "评测评作答页、结算页、宝箱打开与积分入账" },
+    { id: "s7", no: "7", title: "复习本与积分账户", desc: "知识星图、学习工具复习目录、积分浮层、补给包浮层" }
+  ];
+
+  const SCREENS = [
+    {
+      id: "1-1", sec: "s1", title: "超级爸妈首页", route: "#/home", img: "assets/ui-design/1-1-home.png",
+      tags: ["固定壳", "首页", "底部 Tab"],
+      needs: [
+        "顶部品牌栏：「直播 / 首页」切换、6Q 品牌标识与搜索/消息占位",
+        "首页内容区：学习入口 banner、推荐卡片与模块入口（沿用 AI 专区首页样式）",
+        "底部固定 5 Tab：首页 / 课程 / 中间凸起圆形「导学师」/ 学习 / 我的",
+        "导学师凸起入口的默认态、高亮态与点击按压反馈"
+      ],
+      links: [
+        { to: "1-2", act: "点底部「课程」Tab", kind: "go" },
+        { to: "2-1", act: "点中间「导学师」（首次进入）", kind: "go" },
+        { to: "3-1", act: "点中间「导学师」（已做过测评）", kind: "go" }
+      ]
+    },
+    {
+      id: "1-2", sec: "s1", title: "课程页", route: "#/course", img: "assets/ui-design/1-2-course.png",
+      tags: ["固定壳", "课程页", "三 Tab"],
+      needs: [
+        "顶部三 Tab：线下课程 / 线上课程 / 6Q 领袖营（选中橙色文字 + 短下划线）",
+        "左侧一级分类栏（全部 / 高EQ智慧父母 / 亲密关系 / 亲子沟通 / 个人成长）",
+        "右侧二级分类 chips、筛选入口与筛选预览胶囊",
+        "课程卡片：封面、标题、标签、价格、已学人数；期数列表与「展开更多期数」",
+        "右侧筛选抽屉（开课地区 / 主讲导师 / 开课时间 / 是否报读课程 / 重置·确定）"
+      ],
+      links: [
+        { to: "1-1", act: "点底部「首页」Tab", kind: "back" },
+        { to: "3-1", act: "点底部「导学师」Tab", kind: "go" }
+      ]
+    },
+    {
+      id: "1-3", sec: "s1", title: "课程页 · 解锁直达", route: "#/course?unlock=2", img: "assets/ui-design/1-3-course-unlock.png",
+      tags: ["课程页", "解锁直达", "高亮态"],
+      needs: [
+        "顶部提示条：「正在为「章节」准备解锁 … 回到导学师 ›」",
+        "自动切到对应分类 + 定位目标课程卡片 + 橙色高亮描边与「推荐」角标",
+        "高亮态卡片与普通课程卡片的视觉区分"
+      ],
+      links: [
+        { to: "3-1", act: "点「回到导学师 ›」", kind: "back" }
+      ]
+    },
+    {
+      id: "2-1", sec: "s2", title: "导学师引导页", route: "#/tutor/flow?screen=hello", img: "assets/ui-design/2-1-hello.png",
+      tags: ["导学师", "首次进入", "引导页"],
+      needs: [
+        "Q仔问候动画（Lottie + 静态兜底图）",
+        "标题「先慢慢开始」与 2 行说明文案",
+        "主按钮「开始」；轻量步骤暗示（4 题前置测评）"
+      ],
+      links: [
+        { to: "2-2", act: "点「开始」", kind: "go" },
+        { to: "1-1", act: "左上角返回", kind: "back" }
+      ]
+    },
+    {
+      id: "2-2", sec: "s2", title: "前置测评（4 题）", route: "#/tutor/flow?screen=quiz", img: "assets/ui-design/2-2-quiz.png",
+      tags: ["前置测评", "星空深底", "4 题"],
+      needs: [
+        "深空星空背景：星点闪烁 + 光束 + 底部星云光晕",
+        "题目区：题标、题干、说明；单选卡片（左图标牌 + 文字 + 选中态）",
+        "第 1 题输入框样式（一句话目标，选填）与「下一步」按钮",
+        "底部 Q仔 动图 + 4 颗光球进度（答完一题点亮一颗）"
+      ],
+      links: [
+        { to: "2-3", act: "答完 4 题（白光过渡后）", kind: "go" },
+        { to: "1-1", act: "左上角「×」离开测评", kind: "back" }
+      ]
+    },
+    {
+      id: "2-3", sec: "s2", title: "答案回顾", route: "#/tutor/flow?screen=summary", img: "assets/ui-design/2-3-summary.png",
+      tags: ["答案回顾", "暖白纸底", "回顾卡"],
+      needs: [
+        "暖白纸底 + 标题「这就是你这次想先理清的事」+ 说明文案",
+        "4 张回顾卡（左侧暖黄竖条）：目标 / 提升方面 / 投资意愿 / 投入时间",
+        "主按钮「进入导学师」与下方小字「接下来为你打开学习地图」",
+        "左上角「×」离开态"
+      ],
+      links: [
+        { to: "3-1", act: "点「进入导学师」（定级动画后）", kind: "go" }
+      ]
+    },
+    {
+      id: "3-1", sec: "s3", title: "学习地图（导学师首页）", route: "#/tutor/flow", img: "assets/ui-design/3-1-map.png",
+      tags: ["学习地图", "章节/循环/节点", "迷雾", "固定分页壳"],
+      needs: [
+        "地图顶栏：左侧头像；右侧角色胶囊（数量 + 三元态 Q仔）与积分胶囊（6Q 金币 + 余额）",
+        "章节横幅：「第 x 章，第 y 循环」+ 当前循环名称 + 右侧复习本入口",
+        "章节背景与路线：卡片沿路径串联，学 / 练 / 评三类节点图标；当前节点呼吸、已学可回看、未解锁置灰",
+        "未解锁章节：蓝白迷雾 + 立体云朵；云雾上的「解锁」按钮",
+        "左下角独立演示状态机（本次资格下拉 + 从头再走），贴在浏览器视口左下角，不进入手机壳"
+      ],
+      links: [
+        { to: "3-2", act: "点任意节点", kind: "go" },
+        { to: "3-3", act: "点迷雾上的「解锁」", kind: "layer" },
+        { to: "3-4", act: "点右侧角色胶囊", kind: "layer" },
+        { to: "7-1", act: "点横幅右侧复习本图标", kind: "layer" },
+        { to: "7-3", act: "点顶部积分胶囊", kind: "layer" }
+      ]
+    },
+    {
+      id: "3-2", sec: "s3", title: "节点内容卡", route: "#/tutor/flow · 点击节点", img: "assets/ui-design/3-2-card.png",
+      tags: ["内容卡", "节点状态", "按钮"],
+      needs: [
+        "贴在节点下方的内容卡：节点说明文案 + 主按钮（开始学习 / 开始练习 / 开始测评 / 再测一次 / 未解锁）",
+        "三种节点状态对应的卡片与按钮样式：已学过、当前未学过、还没解锁（整体置灰）",
+        "评节点已通过后按钮文案为「再测一次」；评节点常驻 3 颗小星（灰/金）",
+        "一次只开一张卡片；点空白处关闭；进入后卡片收起"
+      ],
+      links: [
+        { to: "4-1", act: "学节点「开始学习」· 直播", kind: "go" },
+        { to: "4-2", act: "学节点「开始学习」· 短视频", kind: "go" },
+        { to: "4-3", act: "学节点「开始学习」· 线上课程", kind: "go" },
+        { to: "5-1", act: "练节点「开始练习」· 情绪词", kind: "go" },
+        { to: "5-3", act: "练节点「开始练习」· 四方格", kind: "go" },
+        { to: "5-4", act: "练节点「开始练习」· 宝山探索", kind: "go" },
+        { to: "5-5", act: "练节点「开始练习」· ABC 对练", kind: "go" },
+        { to: "6-1", act: "评节点「开始测评」", kind: "go" }
+      ]
+    },
+    {
+      id: "3-3", sec: "s3", title: "章节解锁落地页", route: "#/tutor/flow · 点「解锁」", img: "assets/ui-design/3-3-unlock-sheet.png",
+      tags: ["解锁说明", "底部上浮", "落地页"],
+      needs: [
+        "半透明遮罩 + 从底部上浮的说明落地页",
+        "小标「本章还没在导学师打开」+ 章节名称 + 解锁说明 lead",
+        "3 条会务核销步骤列表（圆角浅底编号列表）",
+        "询问文案 + 主按钮「前往学习」+ 次按钮「下次再说」+ 关闭按钮"
+      ],
+      links: [
+        { to: "1-3", act: "点「前往学习」", kind: "go" },
+        { to: "3-1", act: "点「下次再说」/ 关闭", kind: "back" }
+      ]
+    },
+    {
+      id: "3-4", sec: "s3", title: "角色切换弹层", route: "#/tutor/flow · 点角色胶囊", img: "assets/ui-design/3-4-role-pop.png",
+      tags: ["角色切换", "学员/导师/天使"],
+      needs: [
+        "三张角色卡片：Q仔 三元态头像（学员 / 导师 / 传播天使）+ 角色名称",
+        "当前角色选中态高亮；切换后地图内容与角色胶囊数量同步",
+        "展开/收起过渡与点外关闭"
+      ],
+      links: [
+        { to: "3-1", act: "选择角色后回到地图", kind: "back" }
+      ]
+    },
+    {
+      id: "4-1", sec: "s4", title: "直播间", route: "#/tutor/live?id=10021", img: "assets/ui-design/4-1-live.png",
+      tags: ["学节点", "直播", "播放页"],
+      needs: [
+        "直播间顶部：主播头像 / 名称 / 直播状态与在线人数",
+        "播放器画面占位或真实直播流容器（16:9 / 竖屏适配）",
+        "互动区：聊天消息、礼物/点赞、底部输入框",
+        "返回学习地图的导航与离开后的光标推进"
+      ],
+      links: [
+        { to: "3-1", act: "返回学习地图", kind: "back" }
+      ]
+    },
+    {
+      id: "4-2", sec: "s4", title: "短视频播放页", route: "#/tutor/short-video?id=SV-1001", img: "assets/ui-design/4-2-short-video.png",
+      tags: ["学节点", "短视频", "竖屏"],
+      needs: [
+        "全屏竖屏播放器容器与视频占位",
+        "右侧竖排互动按钮：点赞、评论、分享、更多",
+        "底部：作者头像/名称、标题文案、话题标签与进度条",
+        "返回与继续学习入口"
+      ],
+      links: [
+        { to: "3-1", act: "返回学习地图", kind: "back" }
+      ]
+    },
+    {
+      id: "4-3", sec: "s4", title: "线上课程（专栏详情）", route: "#/tutor/column?id=88001", img: "assets/ui-design/4-3-column.png",
+      tags: ["学节点", "线上课程", "专栏"],
+      needs: [
+        "顶部课程封面、课程标题、讲师/所属人、标签与学习人数",
+        "课程介绍 / 更新进度 / 学习人数等信息区",
+        "章节目录列表：小节序号、名称、时长、已学/试看/锁定状态",
+        "底部或浮动「继续学习 / 开始学习」主按钮与返回"
+      ],
+      links: [
+        { to: "3-1", act: "返回学习地图", kind: "back" }
+      ]
+    },
+    {
+      id: "5-1", sec: "s5", title: "情绪与情境 · 引导页", route: "#/tutor/emotion-guide?mode=word", img: "assets/ui-design/5-1-emotion-guide.png",
+      tags: ["练节点", "情绪与情境", "3 步引导"],
+      needs: [
+        "3 步引导步骤指示 + 插画 / Q仔 引导形象",
+        "每步说明文字、当前步骤高亮",
+        "底部「上一步 / 下一步」按钮；首次看引导时带「跳过」",
+        "回顾模式（review=1）：结尾按钮变为「回顾完成，返回复习本」"
+      ],
+      links: [
+        { to: "5-2", act: "完成后进入抽卡", kind: "go" },
+        { to: "3-1", act: "退出回学习地图", kind: "back" },
+        { to: "7-1", act: "回顾完成（review=1）", kind: "back" }
+      ]
+    },
+    {
+      id: "5-2", sec: "s5", title: "情绪词抽卡", route: "#/tutor/emotion-draw?mode=word", img: "assets/ui-design/5-2-emotion-draw.png",
+      tags: ["练节点", "情绪与情境", "抽卡"],
+      needs: [
+        "抽卡区：卡牌背面 / 翻开动画 / 当前情绪词展示卡",
+        "情绪词说明、场景例句或引导文案",
+        "「重新抽一张」「去练一练 / 开始陪练」等操作按钮",
+        "返回学习地图入口与已学会记录"
+      ],
+      links: [
+        { to: "5-2b", act: "进入陪练", kind: "go" },
+        { to: "3-1", act: "返回学习地图", kind: "back" }
+      ]
+    },
+    {
+      id: "5-2b", sec: "s5", title: "情绪陪练页", route: "#/tutor/emotion-study", img: "assets/ui-design/5-2b-emotion-study.png",
+      tags: ["练节点", "情绪与情境", "陪练"],
+      needs: [
+        "陪练情境卡 / 对话展示区（角色与示范句）",
+        "作答区：输入或选项 + 提交按钮",
+        "结果反馈、重练或结束按钮",
+        "返回学习地图入口"
+      ],
+      links: [
+        { to: "3-1", act: "返回学习地图", kind: "back" }
+      ]
+    },
+    {
+      id: "5-3", sec: "s5", title: "四方格", route: "#/tutor/sifang", img: "assets/ui-design/5-3-sifang.png",
+      tags: ["练节点", "四方格", "讲解 + 练习"],
+      needs: [
+        "引导讲解：带教鞭 Q仔 动图 + 气泡逐区讲解，对应格子亮起",
+        "四方格主体：四区配色与「谁爽 / 谁不爽 / 这一区怎么做」",
+        "练习区：情境题、选项、对错色条反馈",
+        "通关 / 失败结算：Q仔 动图、评语与「继续」「再练一次」"
+      ],
+      links: [
+        { to: "3-1", act: "结算「继续」/ 返回", kind: "back" }
+      ]
+    },
+    {
+      id: "5-4", sec: "s5", title: "宝山探索", route: "#/tutor/baoshan?mountain=room", img: "assets/ui-design/5-4-baoshan.png",
+      tags: ["练节点", "宝山探索", "六层问答"],
+      needs: [
+        "山体线稿与三座山切换（乱房间 / 抖动 / 门）",
+        "逐层六问：问题、选项、答题反馈；六层进度 / 对勾",
+        "答对散雾亮点；答错 Q仔气泡指出差在哪",
+        "讲解与结算页：黑笔挖宝笔记、再挖一次 / 回首页"
+      ],
+      links: [
+        { to: "3-1", act: "回首页 / 结算继续", kind: "back" }
+      ]
+    },
+    {
+      id: "5-5", sec: "s5", title: "ABC 对练 · 说明页", route: "#/tutor/abc", img: "assets/ui-design/5-5-abc-intro.png",
+      tags: ["练节点", "ABC 对练", "说明页"],
+      needs: [
+        "练习组名称 + 定位文案；案例原话与 Q仔 形象",
+        "规则卡片：3 颗心 / A→B→C 三角色接力 / 对 Q仔 说话 / 先思考再扣心",
+        "本组判定维度列表：维度名 + 合格标准 + 不合格表现",
+        "主按钮「开始对练」与底部关闭入口"
+      ],
+      links: [
+        { to: "5-6", act: "点「开始对练」", kind: "go" },
+        { to: "3-1", act: "关闭返回学习地图", kind: "back" }
+      ]
+    },
+    {
+      id: "5-6", sec: "s5", title: "ABC 对练 · 沉浸式语音舞台", route: "#/tutor/abc · 第 1/2/3 幕", img: "assets/ui-design/5-6-abc-stage.png",
+      tags: ["ABC 对练", "语音舞台", "Q仔 居中"],
+      needs: [
+        "深青夜色小院背景：暖灯、窗影、星点、飘叶与柔和光晕",
+        "顶部：返回圆钮、计时胶囊、右侧 3 颗心胶囊；标题「ABC 对练 · 组名」与 A/B/C 接力胶囊",
+        "舞台中央 Q仔 哭脸 GIF（带暖色光晕、漂浮泪滴、名牌）；下方案例原话字幕与补充说明",
+        "底部字幕式记录区（非聊天气泡）：每幕只显示当幕系统行与当幕用户发言",
+        "本幕角色提示行 + 声波条 + 三个大按钮：键盘 / 语音作答（主）/ 踩雷",
+        "C 幕观察面板：点选 B 最关键的一句（引句青色小条）"
+      ],
+      links: [
+        { to: "5-7", act: "点「语音作答」/「踩雷」", kind: "layer" },
+        { to: "5-8", act: "第 3 幕完成或扣光心", kind: "go" },
+        { to: "3-1", act: "左上角返回 / 结算「继续学习」", kind: "back" }
+      ]
+    },
+    {
+      id: "5-7", sec: "s5", title: "ABC 对练 · 独立判定弹窗", route: "#/tutor/abc · 判定弹窗", img: "assets/ui-design/5-7-abc-verdict.png",
+      tags: ["ABC 对练", "判定弹窗", "扣心"],
+      needs: [
+        "居中遮罩 + 模态卡片：思考态 spinner +「正在思考你的话…」+ 对照标准说明",
+        "准确态（绿色 ✓）/ 不准确态（红色 ✕）：标题「判断：准确 / 不准确」+ 原因 + 命中维度 chips",
+        "脚注说明 + 主按钮「继续下一幕 / 查看结果 / 知道了，继续」",
+        "不准确：先展示原因，约 1.15s 后扣除 1 颗心（顶栏心碎动画 + 脚注更新）",
+        "弹窗期间 Q仔 仅轻摆倾听，不放大；准确点头 / 不准确垂头"
+      ],
+      links: [
+        { to: "5-6", act: "点「继续下一幕」/「知道了，继续」", kind: "back" },
+        { to: "5-8", act: "第三幕判定后 / 心扣到 0", kind: "go" }
+      ]
+    },
+    {
+      id: "5-8", sec: "s5", title: "ABC 对练 · 结算页", route: "#/tutor/abc · 结算", img: "assets/ui-design/5-8-abc-result.png",
+      tags: ["ABC 对练", "结算", "通过/未通过"],
+      needs: [
+        "剩余心数 3 颗心图标（已扣灰显）",
+        "标题（通过「全部角色完成，通过啦！」/ 失败「本次未通过」）+ 副标题",
+        "案例信息条（Q仔 图 + 练习组 + 案例 + 原话）",
+        "三幕评语列表：A/B/C 各自 ✓/✕、角色名、原因；未进行态",
+        "底部按钮「继续学习」与「再测一次」"
+      ],
+      links: [
+        { to: "3-1", act: "点「继续学习」", kind: "back" },
+        { to: "5-6", act: "点「再测一次」", kind: "go" }
+      ]
+    },
+    {
+      id: "6-1", sec: "s6", title: "评测评 · 作答页", route: "#/tutor/ping", img: "assets/ui-design/6-1-ping-quiz.png",
+      tags: ["评节点", "3 颗星", "单选"],
+      needs: [
+        "顶栏：左侧「‹ 首页」圆角按钮、中间「循环测评」小字、右侧积分账户胶囊（金币 + 余额）",
+        "进度行：第 N/M 题 + 右侧 3 颗星 HUD（金 / 灰，扣星破碎动画）",
+        "题目区：小标「评 · 本循环测评」+ 题干",
+        "选项卡片：白卡 + 圆形字母键（A–F）+ 选中 / 选对绿框 ✓ / 选错红框 × + 正确项高亮 + 其余变暗 + 错峰入场"
+      ],
+      links: [
+        { to: "6-2", act: "答完全部题目 / 3 颗星扣光", kind: "go" },
+        { to: "3-1", act: "左上角「‹ 首页」返回", kind: "back" }
+      ]
+    },
+    {
+      id: "6-2", sec: "s6", title: "评测评 · 结算页（宝箱落下）", route: "#/tutor/ping · 结算", img: "assets/ui-design/6-2-ping-result.png",
+      tags: ["评节点", "结算", "宝箱", "满血/失败"],
+      needs: [
+        "顶部积分胶囊 + 三颗大星（金 / 灰）弹入动画",
+        "结算标题与副文案的 4 种状态：3 星首次 / 3 星已领过 / 1–2 星通过 / 0 星未通过",
+        "正确率胶囊：答对 x / y 题 · 正确率 z%",
+        "宝箱区：从上方弹落动画；可开启（浮动 + 金光呼吸 + 点击提示）/ 已锁定 / 已开过 / 已领取态",
+        "底部按钮「继续学习」与「再测一次」"
+      ],
+      links: [
+        { to: "6-3", act: "点宝箱（满血且未领）", kind: "layer" },
+        { to: "3-1", act: "点「继续学习」", kind: "back" },
+        { to: "6-1", act: "点「再测一次」", kind: "go" }
+      ]
+    },
+    {
+      id: "6-3", sec: "s6", title: "宝箱打开 · 积分入账", route: "#/tutor/ping · 宝箱打开", img: "assets/ui-design/6-3-ping-chest-open.png",
+      tags: ["评节点", "宝箱打开", "积分流向"],
+      needs: [
+        "宝箱打开态图片 + 弹出「+N 积分」胶囊",
+        "提示文案「再点一下宝箱，把积分收进账户」",
+        "12 枚金币从宝箱飞向顶部积分胶囊的贝塞尔弧线 + 余额滚动增加 + 胶囊弹跳确认",
+        "入账完成后：宝箱锁定、小胶囊「已入账 +N 积分」、「奖励已领取 · 无法重复领取」"
+      ],
+      links: [
+        { to: "6-2", act: "入账完成后停在本页已领取态", kind: "back" }
+      ]
+    },
+    {
+      id: "7-1", sec: "s7", title: "复习本 · 知识星图", route: "#/tutor/flow?review=1", img: "assets/ui-design/7-1-review-map.png",
+      tags: ["复习本", "知识星图", "完整展开"],
+      needs: [
+        "深蓝星空底 + 星云光晕 + 闪烁星点",
+        "顶栏：返回圆钮、标题「复习本 · 知识星图」、右上角「学习工具复习 n/4」按钮",
+        "章节主星（光晕 / 十字闪光 / 当前脉冲 / 未解锁虚线环）+ 下方「第 x 章 / 章名 / 状态胶囊」",
+        "循环星左右错落排布成星座路径 + 相邻星座曲线 + 星线亮度区分状态",
+        "每个循环星外圈 9 颗节点小星（学 / 练 / 评 状态着色）；顶部图例与统计副标题",
+        "打开自动定位到当前循环；点击循环星可回到地图对应循环"
+      ],
+      links: [
+        { to: "7-2", act: "点右上角「学习工具复习」", kind: "layer" },
+        { to: "3-1", act: "点返回 / 点循环星", kind: "back" }
+      ]
+    },
+    {
+      id: "7-2", sec: "s7", title: "学习工具复习目录", route: "#/tutor/flow?review=1 · 工具目录", img: "assets/ui-design/7-2-tool-book.png",
+      tags: ["复习本", "工具复习", "底部弹层"],
+      needs: [
+        "底部弹出目录卡片：标题「学习工具复习」+ 副说明 + 关闭按钮",
+        "4 个工具条目：图标、工具名称、已学过（可回顾）/ 未学过（置灰 + 未学习）",
+        "点击已学过工具进入对应教学引导回顾页（review=1），看完回到复习本"
+      ],
+      links: [
+        { to: "5-3", act: "点「四方格 · 回顾」", kind: "go" },
+        { to: "5-4", act: "点「宝山探索 · 回顾」", kind: "go" },
+        { to: "5-1", act: "点「情绪词 / 情绪场景 · 回顾」", kind: "go" },
+        { to: "7-1", act: "点关闭 × / 遮罩", kind: "back" }
+      ]
+    },
+    {
+      id: "7-3", sec: "s7", title: "积分浮层与获取方式", route: "#/tutor/flow · 点积分胶囊", img: "assets/ui-design/7-3-points-lift.png",
+      tags: ["积分", "底部浮层", "补给包 / 任务"],
+      needs: [
+        "从底部上浮的整页白色浮层：顶部「积分」标题与返回按钮",
+        "当前可用积分大数字 + 与 AI 专区共用说明",
+        "「可以获取积分的方式」两项卡片：积分补给包、做积分任务",
+        "积分任务浮层（我的 6Q 积分 + 每日签到 / 每日一答 / 邀请好友，敬请期待占位）"
+      ],
+      links: [
+        { to: "7-4", act: "点「积分补给包」", kind: "layer" },
+        { to: "3-1", act: "点返回关闭浮层", kind: "back" }
+      ]
+    },
+    {
+      id: "7-4", sec: "s7", title: "补给包浮层", route: "#/tutor/flow · 补给包", img: "assets/ui-design/7-4-pack.png",
+      tags: ["积分", "补给包", "支付演示"],
+      needs: [
+        "顶部标题「补给包 只赠积分」+ 当前可用积分 + 提示条",
+        "三档套餐卡片（60 / 20 / 6 积分）：积分、价格、角标「最划算 / 最多人选」、选中态",
+        "「确认并支付」主按钮 + 演示到账说明与合法说明小字",
+        "关闭按钮与遮罩"
+      ],
+      links: [
+        { to: "7-3", act: "点「确认并支付」到账后", kind: "back" },
+        { to: "3-1", act: "关闭回到学习地图", kind: "back" }
+      ]
+    }
+  ];
+
+  const byId = {};
+  SCREENS.forEach(function (s) { byId[s.id] = s; });
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function kindLabel(k) {
+    return k === "layer" ? "弹层" : k === "back" ? "返回" : "跳转";
+  }
+
+  function renderToc() {
+    const box = document.getElementById("toc");
+    box.innerHTML = SECTIONS.map(function (sec) {
+      const n = SCREENS.filter(function (s) { return s.sec === sec.id; }).length;
+      return '<a href="#' + sec.id + '" data-sec="' + sec.id + '"><b>' + sec.no + '</b><span>' + esc(sec.title) + '</span><small>' + n + '</small></a>';
+    }).join("");
+    box.querySelectorAll("a").forEach(function (a) {
+      a.onclick = function (ev) {
+        ev.preventDefault();
+        const el = document.getElementById(a.getAttribute("data-sec"));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        box.querySelectorAll("a").forEach(function (x) { x.classList.remove("on"); });
+        a.classList.add("on");
+      };
+    });
+  }
+
+  function renderSections() {
+    let html = "";
+    SECTIONS.forEach(function (sec) {
+      const list = SCREENS.filter(function (s) { return s.sec === sec.id; });
+      html += '<section class="sec" id="' + sec.id + '">';
+      html += '<header class="sec__head"><span class="sec__no">' + sec.no + '</span><div><h2>' + esc(sec.title) + '</h2><p>' + esc(sec.desc) + '</p></div><span class="sec__count">' + list.length + ' 个页面</span></header>';
+      list.forEach(function (s) {
+        html += '<article class="card" id="s-' + s.id + '" data-id="' + s.id + '">';
+        html += '<header class="card__head"><span class="card__no">' + esc(s.id) + '</span><h3 class="card__title">' + esc(s.title) + '</h3><span class="card__route" title="' + esc(s.route) + '">' + esc(s.route) + '</span></header>';
+        html += '<div class="card__tags">' + s.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>';
+        html += '<div class="shotbox"><button class="shot" type="button" data-shot="' + s.id + '" aria-label="放大 ' + esc(s.id + " " + s.title) + '"><img src="' + s.img + '" alt="' + esc(s.id + " " + s.title) + '" /></button><p class="shot__cap">截图 ' + esc(s.id) + ' · ' + esc(s.title) + '（390×844）</p></div>';
+        html += '<div class="spec">';
+        html += '<div class="spec__block"><h4>需要画的内容</h4><ul class="needs">' + s.needs.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul></div>';
+        if (s.links && s.links.length) {
+          html += '<div class="spec__block flow"><h4>交互去向（点击跳到目标截图并高亮连线）</h4><div class="links">';
+          s.links.forEach(function (l) {
+            const t = byId[l.to];
+            const title = t ? l.to + " " + t.title : l.to;
+            html += '<div class="link-row"><span class="link-act">' + esc(l.act) + '</span>'
+              + '<a class="link-chip ' + l.kind + '" href="#s-' + l.to + '" data-from="' + s.id + '" data-to="' + l.to + '" data-kind="' + l.kind + '" title="' + esc(kindLabel(l.kind) + " → " + title) + '">'
+              + '<span>' + esc(kindLabel(l.kind)) + '</span><span class="arr">→</span><span>' + esc(title) + '</span></a></div>';
+          });
+          html += '</div></div>';
+        } else {
+          html += '<div class="spec__block flow"><h4>交互去向</h4><p class="note">本屏是当前线路的终点页，无进一步跳转。</p></div>';
+        }
+        html += '</div></article>';
+      });
+      html += '</section>';
+    });
+    document.getElementById("sections").innerHTML = html;
+
+    document.querySelectorAll(".link-chip").forEach(function (chip) {
+      chip.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        const from = chip.getAttribute("data-from");
+        const to = chip.getAttribute("data-to");
+        focusLink(from, to, true);
+      });
+    });
+    document.querySelectorAll(".shot").forEach(function (btn) {
+      btn.addEventListener("click", function () { openLightbox(btn.getAttribute("data-shot")); });
+    });
+  }
+
+  function drawWires(hotKey) {
+    const board = document.getElementById("board");
+    const svg = document.getElementById("wire-layer");
+    const br = board.getBoundingClientRect();
+    const W = board.scrollWidth;
+    const H = board.scrollHeight;
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    const gutter = W - 32;
+    const defs = '<defs>'
+      + ['go', 'layer', 'back'].map(function (k) {
+        return '<marker id="arrow-' + k + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="' + (k === "go" ? "#d9772b" : k === "layer" ? "#3b7dd8" : "#4f8a68") + '"/></marker>';
+      }).join("") + '</defs>';
+    let paths = "";
+    SCREENS.forEach(function (s) {
+      (s.links || []).forEach(function (l, idx) {
+        const chip = document.querySelector('.link-chip[data-from="' + s.id + '"][data-to="' + l.to + '"]');
+        const target = document.getElementById("s-" + l.to);
+        if (!chip || !target) return;
+        const fr = chip.getBoundingClientRect();
+        const tr = target.getBoundingClientRect();
+        const x1 = fr.right - br.left + 3;
+        const y1 = fr.top - br.top + fr.height / 2;
+        const x2 = tr.right - br.left - 3;
+        const y2 = tr.top - br.top + 36;
+        const key = s.id + ">" + l.to;
+        const isHot = hotKey === key;
+        const d = "M" + x1.toFixed(1) + " " + y1.toFixed(1)
+          + " C" + gutter.toFixed(1) + " " + y1.toFixed(1) + " " + gutter.toFixed(1) + " " + y2.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+        paths += '<path class="wire ' + (l.kind || "go") + (isHot ? " hot" : "") + '" data-key="' + esc(key) + '" d="' + d + '" marker-end="url(#arrow-' + (l.kind || "go") + ')"/>';
+      });
+    });
+    svg.innerHTML = defs + paths;
+    svg.classList.toggle("off", !document.getElementById("toggle-wires").checked);
+  }
+
+  function focusLink(from, to, doScroll) {
+    document.querySelectorAll(".link-chip.on").forEach(function (x) { x.classList.remove("on"); });
+    document.querySelectorAll(".card.selected").forEach(function (x) { x.classList.remove("selected"); });
+    const chip = document.querySelector('.link-chip[data-from="' + from + '"][data-to="' + to + '"]');
+    const target = document.getElementById("s-" + to);
+    if (chip) chip.classList.add("on");
+    if (target) {
+      target.classList.add("selected");
+      target.classList.remove("flash");
+      void target.offsetWidth;
+      target.classList.add("flash");
+    }
+    drawWires(from + ">" + to);
+    if (doScroll && target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  /* ---------- lightbox ---------- */
+  let lbIndex = 0;
+  function openLightbox(id) {
+    lbIndex = Math.max(0, SCREENS.findIndex(function (s) { return s.id === id; }));
+    paintLightbox();
+    document.getElementById("lightbox").classList.add("on");
+  }
+  function paintLightbox() {
+    const s = SCREENS[lbIndex];
+    if (!s) return;
+    document.getElementById("lb-img").src = s.img;
+    document.getElementById("lb-img").alt = s.id + " " + s.title;
+    document.getElementById("lb-no").textContent = s.id;
+    document.getElementById("lb-title").textContent = s.title;
+    document.getElementById("lb-route").textContent = s.route;
+  }
+  function closeLightbox() { document.getElementById("lightbox").classList.remove("on"); }
+  function stepLightbox(d) {
+    lbIndex = (lbIndex + d + SCREENS.length) % SCREENS.length;
+    paintLightbox();
+  }
+
+  /* ---------- init ---------- */
+  renderToc();
+  renderSections();
+  const totalLinks = SCREENS.reduce(function (n, s) { return n + (s.links ? s.links.length : 0); }, 0);
+  document.getElementById("stat-screens").textContent = String(SCREENS.length);
+  document.getElementById("stat-sections").textContent = String(SECTIONS.length);
+  document.getElementById("stat-links").textContent = String(totalLinks);
+
+  const toggle1 = document.getElementById("toggle-wires");
+  const toggle2 = document.getElementById("toggle-wires-2");
+  function syncToggle(val) {
+    toggle1.checked = val;
+    toggle2.checked = val;
+    document.getElementById("wire-layer").classList.toggle("off", !val);
+  }
+  toggle1.addEventListener("change", function () { syncToggle(toggle1.checked); });
+  toggle2.addEventListener("change", function () { syncToggle(toggle2.checked); });
+
+  function redraw() { drawWires(null); }
+  requestAnimationFrame(function () { requestAnimationFrame(redraw); });
+  window.addEventListener("load", function () { redraw(); setTimeout(redraw, 400); setTimeout(redraw, 1200); });
+  let resizeTimer = null;
+  window.addEventListener("resize", function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(redraw, 180);
+  });
+  document.querySelectorAll(".card img").forEach(function (img) {
+    if (!img.complete) img.addEventListener("load", function () { redraw(); });
+  });
+
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("mouseenter", function () {
+      if (!card.querySelector(".link-chip.on")) return;
+    });
+  });
+
+  document.getElementById("lb-close").onclick = closeLightbox;
+  document.getElementById("lb-prev").onclick = function () { stepLightbox(-1); };
+  document.getElementById("lb-next").onclick = function () { stepLightbox(1); };
+  document.getElementById("lightbox").addEventListener("click", function (ev) {
+    if (ev.target === this) closeLightbox();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (!document.getElementById("lightbox").classList.contains("on")) return;
+    if (ev.key === "Escape") closeLightbox();
+    if (ev.key === "ArrowLeft") stepLightbox(-1);
+    if (ev.key === "ArrowRight") stepLightbox(1);
+  });
+})();
+</script>
+</body>
+</html>

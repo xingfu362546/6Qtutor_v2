@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>抽一张情绪词</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/ios-device.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/emotion.css?v=63" />
+  <script>
+(function () {
+  if (window.self === window.top) {
+    var q = new URLSearchParams(location.search);
+    var p = new URLSearchParams();
+    ["mode"].forEach(function (k) { if (q.get(k)) p.set(k, q.get(k)); });
+    var qs = p.toString();
+    document.documentElement.style.visibility = "hidden";
+    location.replace("../home-app.html#/tutor/emotion-draw" + (qs ? "?" + qs : ""));
+  } else {
+    document.documentElement.classList.add("embed-root");
+  }
+})();
+</script>
+<link rel="stylesheet" href="../css/tutor-embed.css?v=1" />
+</head>
+  <body class="app-body" data-page="draw">
+    <div class="ios-device">
+      <div class="ios-device__shell">
+        <i class="ios-device__btn ios-device__btn--silent"></i>
+        <i class="ios-device__btn ios-device__btn--vol-up"></i>
+        <i class="ios-device__btn ios-device__btn--vol-down"></i>
+        <i class="ios-device__btn ios-device__btn--power"></i>
+        <div class="ios-device__screen">
+          <div class="ios-status-bar">
+            <span class="ios-status-bar__time">9:41</span>
+            <span class="ios-status-bar__island"></span>
+            <span class="ios-status-bar__icons" aria-hidden="true"></span>
+          </div>
+          <div class="phone-frame">
+            <main class="draw-page">
+              <nav class="emo-nav">
+                <a href="../proto.html?from=practice" aria-label="返回学习地图">‹</a>
+                <div class="emo-who">
+                  <img src="assets/q-zai.png" alt="" />
+                  <strong id="draw-title">抽选情绪词</strong>
+                </div>
+              </nav>
+              <div class="suit-bar" id="suit-bar">
+                <button type="button" data-suit="喜" class="suit suit-xi">喜</button>
+                <button type="button" data-suit="怒" class="suit suit-nu">怒</button>
+                <button type="button" data-suit="哀" class="suit suit-ai">哀</button>
+                <button type="button" data-suit="惧" class="suit suit-ju">惧</button>
+              </div>
+              <div class="rel-bar" id="rel-bar" hidden></div>
+              <div class="draw-stage">
+                <div class="slot" id="slot">先选一套牌</div>
+              </div>
+              <p class="draw-hint" id="draw-hint">选喜、怒、哀、惧。选中后牌会洗进底部。</p>
+              <div class="fan-row">
+                <div class="deck fan" id="deck"></div>
+                <button class="eye" id="eye" type="button" aria-pressed="false" aria-label="牌面不可见">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+                </button>
+              </div>
+              <button class="emo-go" id="go" type="button" hidden><b>开始学习</b><small></small></button>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/tutor-embed.js?v=1"></script>
+<script src="js/tutor-stub.js"></script>
+    <script src="js/emotion.js?v=66"></script>
+  </body>
+</html>

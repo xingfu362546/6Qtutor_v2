@@ -1,0 +1,876 @@
+/* 超级爸妈 APP · 课程页
+   按源码 sixQEducation-mp/pages/tabBar/course 复刻：
+   顶部「线下课程 / 线上课程 / 6Q领袖营」三 tab；左侧分类栏；右侧分类/筛选与课程卡片、期数列表。
+   源码单位 rpx（750rpx = 375px），此处按 1rpx = 0.5px 折算。 */
+
+.q6-course-view {
+  padding: 0 !important;
+  overflow: hidden !important;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8f8f8;
+}
+
+.course-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8f8f8;
+  color: #030305;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ---------- 顶部三 tab ---------- */
+.course-top {
+  flex-shrink: 0;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.course-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+  padding: 0 40px 0 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.course-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.course-tab {
+  position: relative;
+  flex: none;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #030305;
+  font: inherit;
+  font-size: 16px;
+  line-height: 44px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.course-tab.is-on {
+  color: #ffac4d;
+  font-weight: 700;
+}
+
+.course-tab.is-on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffac4d;
+  transform: translateX(-50%);
+}
+
+/* ---------- 左侧分类 + 右侧列表 ---------- */
+.course-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.course-side {
+  flex-shrink: 0;
+  width: 90px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #fff;
+  scrollbar-width: none;
+}
+
+.course-side::-webkit-scrollbar {
+  display: none;
+}
+
+.course-side-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: #fff;
+}
+
+.course-side-item {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 12px 10px 12px 16px;
+  border: 0;
+  background: #fff;
+  color: #6c6c6c;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.course-side-item.is-prev {
+  border-bottom-right-radius: 6px;
+}
+
+.course-side-item.is-next {
+  border-top-right-radius: 6px;
+}
+
+.course-side-item.is-active {
+  background: #f8f8f8;
+  color: #030305;
+  font-weight: 700;
+}
+
+.course-side-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 12px;
+  background: #ffac4d;
+  border-radius: 0 2px 2px 0;
+  transform: translateY(-50%);
+}
+
+.course-side-empty {
+  flex: 1;
+  min-height: 8px;
+  background: #fff;
+}
+
+.course-side-empty.is-active {
+  border-top-right-radius: 6px;
+}
+
+.course-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 线下课程：二级分类 chips + 筛选 ---------- */
+.course-filter-row {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-left: 10px;
+}
+
+.course-subchips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.course-subchips::-webkit-scrollbar {
+  display: none;
+}
+
+.course-subchip {
+  flex: none;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #6c6c6c;
+  font: inherit;
+  font-size: 12px;
+  line-height: 27px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.course-subchip.is-on {
+  background: #ffac4d;
+  color: #fff;
+  font-weight: 600;
+}
+
+.course-filter-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 35px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #6c6c6c;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.course-filter-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.course-filter-btn.is-on svg {
+  color: #ffac4d;
+}
+
+.course-preview-row {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 4px 10px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.course-preview-row::-webkit-scrollbar {
+  display: none;
+}
+
+.course-preview-chip {
+  flex: none;
+  padding: 0 10px;
+  border-radius: 20px;
+  background: #f9f1e7;
+  color: #ffac4d;
+  font-size: 10px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+/* ---------- 锁定章节直达时的小提示 ---------- */
+.course-unlock-tip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 12px 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff3e2;
+  color: #8a5a24;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.course-unlock-tip span {
+  min-width: 0;
+}
+
+.course-unlock-tip b {
+  color: #c85f1d;
+}
+
+.course-unlock-tip a {
+  flex: none;
+  color: #e06a1c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- 列表滚动区 ---------- */
+.course-list-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.course-list-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.course-list {
+  padding: 0 12px 12px;
+}
+
+.course-item {
+  position: relative;
+  padding: 0 12px;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.course-item + .course-item {
+  margin-top: 10px;
+}
+
+.course-item.is-pick {
+  box-shadow: 0 0 0 2px #ffb357, 0 10px 20px -16px rgba(224, 130, 30, 0.6);
+}
+
+.course-pick-flag {
+  position: absolute;
+  top: -7px;
+  right: 10px;
+  z-index: 3;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #ff7a3c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 17px;
+  box-shadow: 0 4px 10px -4px rgba(224, 101, 28, 0.6);
+}
+
+.course-empty {
+  padding: 40px 20px;
+  color: #a7a7a7;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- 课程卡片 box-1 ---------- */
+.course-card {
+  display: block;
+  padding-top: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+
+.course-thumb {
+  position: relative;
+  height: 136px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff6eb;
+}
+
+.course-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 16px;
+  overflow: hidden;
+}
+
+.course-cover img {
+  position: absolute;
+  right: -4px;
+  bottom: -8px;
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  opacity: 0.96;
+  filter: drop-shadow(0 6px 10px rgba(60, 40, 24, 0.16));
+  pointer-events: none;
+}
+
+.course-cover b {
+  position: relative;
+  z-index: 1;
+  max-width: 72%;
+  color: #4a2c18;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.course-cover small {
+  position: relative;
+  z-index: 1;
+  max-width: 72%;
+  margin-top: 4px;
+  color: rgba(74, 44, 24, 0.72);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.course-cover--a { background: linear-gradient(135deg, #fff1dc 0%, #ffd4a6 52%, #ffb77d 100%); }
+.course-cover--b { background: linear-gradient(135deg, #ffe9dd 0%, #ffc6b4 52%, #f4a08f 100%); }
+.course-cover--c { background: linear-gradient(135deg, #eef7e3 0%, #cfe8bd 54%, #a8d496 100%); }
+.course-cover--c b { color: #274a1f; }
+.course-cover--c small { color: rgba(39, 74, 31, 0.7); }
+.course-cover--d { background: linear-gradient(135deg, #f1ecff 0%, #d7cbf7 54%, #b9a5ee 100%); }
+.course-cover--d b { color: #33255c; }
+.course-cover--d small { color: rgba(51, 37, 92, 0.7); }
+.course-cover--e { background: linear-gradient(135deg, #e8f4ff 0%, #c3ddf5 54%, #9cc4ea 100%); }
+.course-cover--e b { color: #1f3d5c; }
+.course-cover--e small { color: rgba(31, 61, 92, 0.7); }
+.course-cover--f { background: linear-gradient(135deg, #fff6d9 0%, #ffe4a3 54%, #f8c96f 100%); }
+.course-cover--f b { color: #5c3c12; }
+.course-cover--f small { color: rgba(92, 60, 18, 0.7); }
+
+.course-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 56px;
+  height: 20px;
+  border-radius: 4px 0 4px 0;
+  background: #ffac4d;
+  color: #fff;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.course-type-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.course-info {
+  padding: 10px 0 12px;
+}
+
+.course-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+.course-activity-icon {
+  flex: none;
+  display: inline-block;
+  margin-right: 4px;
+  margin-bottom: -1px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #ffe5e0;
+  color: #ea595e;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.course-title {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  color: #030305;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -3px;
+}
+
+.course-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin: 0 3px 6px;
+  padding: 0 5px;
+  border-radius: 2px;
+  background: #fff;
+  color: #6c6c6c;
+  font-size: 11px;
+}
+
+.course-tag.default {
+  border: 1px solid #e0e0e0;
+}
+
+.course-tag.red {
+  background-image: linear-gradient(95deg, #ffefdc 0%, #ffdad8 100%);
+  color: #d66236;
+}
+
+.course-tag.green {
+  background-image: linear-gradient(92deg, #e4ffeb 0%, #d7f1ed 100%);
+  color: #288d5a;
+}
+
+.course-tag.orange {
+  background-image: linear-gradient(92deg, #fdf4e7 0%, #ffd398 100%);
+  color: #f28000;
+}
+
+.course-bottom {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.course-price {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  color: #ea595e;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.course-price .unit {
+  font-size: 10px;
+}
+
+.course-price .big {
+  font-size: 16px;
+}
+
+.course-price .del {
+  margin-left: 4px;
+  color: #d3d3d3;
+  font-size: 11px;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.course-learners {
+  flex-shrink: 0;
+  color: #a7a7a7;
+}
+
+/* ---------- 线下课程 box-2：期数列表 PlanItem ---------- */
+.course-plans {
+  padding-bottom: 2px;
+}
+
+.plan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.plan-item:not(:last-child) {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.plan-thumb {
+  position: relative;
+  flex: none;
+  width: 88px;
+  height: 66px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff6eb;
+}
+
+.plan-thumb .course-cover {
+  padding: 0 8px;
+}
+
+.plan-thumb .course-cover b {
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.plan-thumb .course-cover small {
+  display: none;
+}
+
+.plan-thumb .course-cover img {
+  right: -4px;
+  bottom: -4px;
+  width: 44px;
+  height: 44px;
+}
+
+.plan-city-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 11px;
+  line-height: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.plan-city-tag svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+
+.plan-city-tag span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.plan-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #030305;
+  font-size: 14px;
+  line-height: 18px;
+  max-height: 40px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.plan-bottom {
+  margin-top: 6px;
+}
+
+.plan-txt {
+  color: #a7a7a7;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.plan-txt + .plan-txt {
+  margin-top: 2px;
+}
+
+.course-plans-bottom {
+  padding: 10px 0;
+  color: #a7a7a7;
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.course-plans-bottom.is-more {
+  cursor: pointer;
+}
+
+/* ---------- 右侧筛选抽屉（RightFilter） ---------- */
+.course-filter-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.course-filter-mask[hidden] {
+  display: none !important;
+}
+
+.course-filter-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  width: 352px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -10px 0 26px rgba(0, 0, 0, 0.12);
+  transform: translateX(100%);
+  transition: transform 0.24s ease;
+}
+
+.course-filter-panel.is-open {
+  transform: translateX(0);
+}
+
+.course-filter-panel[hidden] {
+  display: none !important;
+}
+
+.course-filter-head {
+  position: relative;
+  flex-shrink: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 3px 10px 1px rgba(0, 0, 0, 0.04);
+}
+
+.course-filter-head b {
+  font-size: 15px;
+  font-weight: 700;
+  color: #030305;
+}
+
+.course-filter-head button {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: #030305;
+  font-size: 22px;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.course-filter-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 16px 20px;
+}
+
+.cf-section + .cf-section {
+  margin-top: 22px;
+}
+
+.cf-section h4 {
+  margin: 0 0 10px;
+  color: #a7a7a7;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.cf-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cf-opt {
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 19px;
+  background: #f8f8f8;
+  color: #6c6c6c;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.cf-opt.is-on {
+  background: rgba(255, 172, 77, 0.1);
+  color: #ffac4d;
+  font-weight: 600;
+}
+
+.cf-city-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 19px;
+  background: #f8f8f8;
+  color: #6c6c6c;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cf-city-row b {
+  font-weight: 600;
+  color: #030305;
+}
+
+.cf-city-row.is-on b {
+  color: #ffac4d;
+}
+
+.cf-city-row svg {
+  width: 16px;
+  height: 16px;
+  color: #a7a7a7;
+}
+
+.cf-date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cf-date-row input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #f8f8f8;
+  color: #6c6c6c;
+  font: inherit;
+  font-size: 12px;
+}
+
+.cf-date-row span {
+  flex: none;
+  color: #a7a7a7;
+  font-size: 12px;
+}
+
+.course-filter-foot {
+  flex-shrink: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+
+.course-filter-foot button {
+  flex: 1;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cf-reset {
+  background: #f8f8f8;
+  color: #6c6c6c;
+}
+
+.cf-confirm {
+  background: #ffac4d;
+  color: #fff;
+  font-weight: 700;
+}

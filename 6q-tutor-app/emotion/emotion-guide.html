@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>情绪词 · 教学引导</title>
+<style>
+  :root {
+    --ink: #3c322c;
+    --muted: #8a7568;
+    --paper: #f6f1ea;
+    --line: #e6dfd6;
+    --coral: #f07a5a;
+    --blue: #4f93d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: #e7eef2;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+  }
+  button, a { font-family: inherit; }
+  .ios {
+    width: 390px; height: 844px; padding: 10px; border-radius: 46px;
+    background: linear-gradient(165deg, #3a3a3c, #111);
+    box-shadow: 0 28px 60px -24px rgba(0,0,0,.45);
+  }
+  .phone {
+    height: 100%; border-radius: 36px; overflow: hidden; position: relative;
+    background:
+      radial-gradient(140px 90px at 100% 0%, rgba(240,122,90,.20), transparent 70%),
+      radial-gradient(160px 100px at 0% 100%, rgba(79,147,214,.18), transparent 72%),
+      var(--paper);
+    display: flex; flex-direction: column;
+  }
+  .island {
+    position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 32px; border-radius: 16px; background: #000;
+  }
+  .top {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    padding: 50px 14px 0;
+  }
+  .home {
+    height: 32px; padding: 0 10px; border-radius: 99px;
+    display: flex; align-items: center;
+    background: #fff; color: var(--ink); text-decoration: none;
+    border: 1px solid var(--line); font-size: 13px; font-weight: 800;
+  }
+  .step-count { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--muted); }
+  .stage { flex: 1; min-height: 0; overflow: auto; padding: 10px 18px 20px; }
+  .kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--coral); }
+  h1 { margin: 6px 0 0; font-size: 22px; line-height: 1.3; }
+  h1[data-mode="scene"] { color: #2f7eab; }
+  .copy { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #5c4a40; }
+  .art {
+    position: relative; height: 224px; margin-top: 14px;
+    border-radius: 22px; background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 16px 30px -24px rgba(60,40,24,.5);
+    overflow: hidden; display: grid; place-items: center;
+  }
+  .art::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120px 80px at 20% 12%, rgba(255,213,190,.5), transparent 70%),
+      radial-gradient(120px 90px at 86% 90%, rgba(198,225,250,.5), transparent 70%);
+  }
+  .art > * { position: relative; z-index: 1; }
+  .cards { display: flex; align-items: flex-end; gap: 4px; }
+  .cards i {
+    display: grid; place-items: center; width: 54px; height: 78px; border-radius: 12px;
+    background: #fff; border: 2px solid #f1e6db; box-shadow: 0 6px 12px -8px rgba(60,40,24,.4);
+    font-style: normal; font-size: 24px; font-weight: 800; transform: rotate(-8deg);
+  }
+  .cards i:nth-child(2) { transform: rotate(2deg) translateY(-8px); border-color: #f4a37f; color: #e2643f; }
+  .cards i:nth-child(3) { transform: rotate(7deg); color: #4f93d6; }
+  .cards i:nth-child(4) { transform: rotate(12deg) translateY(6px); color: #7b61cf; }
+  .cards i:nth-child(1) { color: #e8894a; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0 18px; }
+  .chips span {
+    padding: 8px 13px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line);
+    font-size: 14px; font-weight: 750; color: #5c4a40;
+  }
+  .chips span.on { background: #ffe9df; border-color: #f4a37f; color: #c95535; }
+  .foot-row { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+  .foot-row img { width: 98px; height: 98px; object-fit: contain; flex: none; }
+  .bubble {
+    position: relative; flex: 1; margin: 0; padding: 12px 14px;
+    border: 2px solid #eadfce; border-radius: 18px; background: #fff;
+    font-size: 14px; line-height: 1.5; color: #3c322c;
+  }
+  .bubble::before, .bubble::after {
+    content: ""; position: absolute; top: 38px; border: 9px solid transparent;
+  }
+  .bubble::before { left: -18px; border-right-color: #eadfce; }
+  .bubble::after { left: -14px; border-right-color: #fff; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin: 11px 0 2px; }
+  .dots i { width: 7px; height: 7px; border-radius: 99px; background: #e6dfd6; }
+  .dots i.on { width: 18px; background: var(--coral); }
+  .go {
+    width: 100%; height: 48px; margin-top: 10px; border: 0; border-radius: 16px;
+    background: var(--ink); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .go:active { transform: scale(.985); }
+  .note { margin: 8px 4px 0; text-align: center; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .paper-cards { display: flex; gap: 8px; }
+  .paper-cards div {
+    width: 92px; padding: 10px 8px; border-radius: 14px; background: #fff;
+    border: 1px solid var(--line); box-shadow: 0 8px 16px -14px rgba(60,40,24,.4);
+  }
+  .paper-cards div b { display: block; font-size: 13px; }
+  .paper-cards div small { display: block; margin-top: 4px; font-size: 11px; line-height: 1.4; color: var(--muted); }
+  .paper-cards .scene-mini {
+    background: linear-gradient(180deg, #bfe3fb, #e8f6ff 54%, #9fd4a8 54%, #6fb886);
+    border-radius: 14px; width: 92px; height: 76px; position: relative; padding: 0;
+  }
+  .scene-mini em {
+    position: absolute; left: 8px; bottom: 8px; padding: 2px 6px; border-radius: 99px;
+    background: rgba(255,255,255,.92); color: #2f7eab; font-style: normal; font-size: 11px; font-weight: 800;
+  }
+</style>
+<script>
+(function () {
+  if (window.self === window.top) {
+    var q = new URLSearchParams(location.search);
+    var p = new URLSearchParams();
+    ["mode", "review"].forEach(function (k) { if (q.get(k)) p.set(k, q.get(k)); });
+    var qs = p.toString();
+    document.documentElement.style.visibility = "hidden";
+    location.replace("../home-app.html#/tutor/emotion-guide" + (qs ? "?" + qs : ""));
+  } else {
+    document.documentElement.classList.add("embed-root");
+  }
+})();
+</script>
+<link rel="stylesheet" href="../css/tutor-embed.css?v=1" />
+</head>
+<body>
+  <div class="ios">
+    <div class="phone">
+      <div class="island"></div>
+      <div class="top">
+        <a class="home" href="../proto.html?from=practice">‹ 首页</a>
+        <span class="step-count" id="step-count">1 / 3</span>
+      </div>
+      <div class="stage">
+        <div class="art" id="art"></div>
+        <p class="kicker" id="kicker"></p>
+        <h1 id="title"></h1>
+        <p class="copy" id="copy"></p>
+        <div class="foot-row">
+          <img src="assets/q-zai.png" alt="Q仔">
+          <p class="bubble" id="say"></p>
+        </div>
+        <div class="dots" id="dots"></div>
+        <button class="go" id="go" type="button">下一张</button>
+        <p class="note" id="note">看完这一遍，会收进这一章的复习本。</p>
+      </div>
+    </div>
+  </div>
+<script src="../js/tutor-embed.js?v=1"></script>
+<script src="../tool-guides.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var mode = params.get("mode") === "scene" ? "scene" : "word";
+  var review = params.get("review") === "1";
+  var toolId = mode === "scene" ? "scene" : "word";
+  var steps = mode === "scene" ? [
+    {
+      kicker: "情绪场景 · 第 1 步",
+      title: "先抽一个情绪场景",
+      copy: "场景里有人、有对话、有那一刻。先别急着回答，在里面站一会儿。",
+      say: "这一次抽到的是一段场景。先看清画面，再回到自己。",
+      art: '<div class="paper-cards"><div class="scene-mini"><em>傍晚</em></div><div class="scene-mini"><em>放学</em></div><div class="scene-mini"><em>写作业</em></div></div>'
+    },
+    {
+      kicker: "情绪场景 · 第 2 步",
+      title: "连到身体，再选一个词",
+      copy: "听到那句话、看到那一幕的时候，身体哪里紧了？从心里挑一个最贴的词。",
+      say: "说不出来也没关系，照情绪词表读，读到哪个觉得「对了」，就是它。",
+      art: '<div class="chips"><span>委屈</span><span class="on">生气</span><span>担心</span><span>失望</span><span>烦躁</span></div>'
+    },
+    {
+      kicker: "情绪场景 · 第 3 步",
+      title: "选词不是考试",
+      copy: "没有唯一正确的词。先命名情绪，再往下看看是什么想法带来了它。",
+      say: "先记下第一个情绪。感受没有对错，往下找观点。",
+      art: '<div class="chips"><span class="on">先命名</span><span>再找想法</span><span>不急着归因</span></div>'
+    }
+  ] : [
+    {
+      kicker: "情绪词 · 第 1 步",
+      title: "先抽一张情绪卡",
+      copy: "点一张牌，抽到一个情绪词。先不急着解题，看看它是什么意思。",
+      say: "喜、怒、哀、惧都可以选。抽到哪一个，就先认识哪一个。",
+      art: '<div class="cards"><i>喜</i><i>怒</i><i>哀</i><i>惧</i></div>'
+    },
+    {
+      kicker: "情绪词 · 第 2 步",
+      title: "连到身体，读出这个名字",
+      copy: "生气时哪里紧？肩膀、胸口还是胃？情绪是在感觉上加了一点主观意识。",
+      say: "说不出来就照情绪词表读，读到哪个觉得「对了」，就是它。",
+      art: '<div class="chips"><span>生气</span><span class="on">烦躁</span><span>失望</span><span>担心</span><span>委屈</span></div>'
+    },
+    {
+      kicker: "情绪词 · 第 3 步",
+      title: "情绪没有对错",
+      copy: "先记下第一个情绪，再往下找观点。情绪不是对方造成的，是你怎么看这件事。",
+      say: "选一个最贴的词就好。接下来，我们把它放回场景里。",
+      art: '<div class="chips"><span class="on">先命名</span><span>连身体</span><span>再找想法</span></div>'
+    }
+  ];
+  var at = 0;
+  function render() {
+    var step = steps[at];
+    document.getElementById("art").innerHTML = step.art;
+    document.getElementById("kicker").textContent = step.kicker;
+    var title = document.getElementById("title");
+    title.textContent = step.title;
+    title.setAttribute("data-mode", mode);
+    document.getElementById("copy").textContent = step.copy;
+    document.getElementById("say").textContent = step.say;
+    document.getElementById("step-count").textContent = (at + 1) + " / " + steps.length;
+    document.getElementById("dots").innerHTML = steps.map(function (_, i) {
+      return '<i class="' + (i === at ? "on" : "") + '"></i>';
+    }).join("");
+    var go = document.getElementById("go");
+    if (at === steps.length - 1) {
+      go.textContent = review ? "回顾完成，返回复习本" : (mode === "scene" ? "开始抽场景卡" : "开始抽词");
+    } else {
+      go.textContent = "下一张";
+    }
+    document.getElementById("note").textContent = review
+      ? "这是复习回顾。看完不会重复记录，只把收录时间刷新一次。"
+      : "看完这一遍，会收进这一章的复习本。";
+    document.title = (mode === "scene" ? "情绪场景" : "情绪词") + " · 教学引导";
+  }
+  document.getElementById("go").onclick = function () {
+    if (at < steps.length - 1) {
+      at += 1;
+      render();
+      return;
+    }
+    if (window.TutorGuides) TutorGuides.markDone(toolId);
+    if (review) {
+      if (window.TutorEmbed && TutorEmbed.go("../proto.html?from=practice&review=1")) return;
+      location.href = "../proto.html?from=practice&review=1";
+      return;
+    }
+    sessionStorage.setItem("tutor-emotion-entry", "1");
+    sessionStorage.setItem("tutor-emotion-mode", mode);
+    if (window.TutorEmbed && TutorEmbed.go("emotion-draw.html?mode=" + mode)) return;
+    location.href = "emotion-draw.html?mode=" + mode;
+  };
+  render();
+})();
+</script>
+</body>
+</html>

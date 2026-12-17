@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>四方格</title>
+<style>
+  :root {
+    --green: #9abe50;
+    --blue: #65b8dd;
+    --yellow: #fad560;
+    --red: #da6569;
+    --ink: #3c322c;
+    --muted: #8a7568;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: #e7eef2;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+  }
+  .ios {
+    width: 390px; height: 844px; padding: 10px; border-radius: 46px;
+    background: linear-gradient(165deg, #3a3a3c, #111);
+    box-shadow: 0 28px 60px -24px rgba(0,0,0,.45);
+  }
+  .phone {
+    height: 100%; border-radius: 36px; overflow: hidden;
+    background:
+      radial-gradient(120px 80px at 100% 0%, rgba(250,213,96,.35), transparent 70%),
+      radial-gradient(140px 90px at 0% 100%, rgba(101,184,221,.28), transparent 70%),
+      #f6f1ea;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .island {
+    position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 32px; border-radius: 16px; background: #000;
+  }
+  .hud, .stage, .go { position: relative; z-index: 1; }
+  .top {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    padding: 50px 14px 0;
+  }
+  .home {
+    flex: none; height: 32px; padding: 0 10px; border-radius: 99px;
+    display: flex; align-items: center; gap: 2px;
+    background: #fff; color: var(--ink); text-decoration: none; border: 1px solid #e6e0d8;
+    font-size: 13px; font-weight: 800; line-height: 1;
+  }
+  .hud {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hud[hidden] { display: none !important; }
+  .count { font-size: 14px; color: #3d8f45; }
+  .bar { flex: 1; height: 14px; border-radius: 99px; background: #ddd4c8; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: #58c05a; transition: width .35s ease; }
+  .hearts { display: flex; gap: 4px; }
+  .heart { width: 22px; height: 22px; transition: transform .2s ease; }
+  .heart svg { width: 100%; height: 100%; display: block; }
+  .heart.lost { transform: scale(.82); }
+  .heart.lost svg path { fill: #e4ddd4; }
+  .stage {
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+    justify-content: center; padding: 8px 18px 0;
+  }
+  .phone.quiz .stage { justify-content: flex-start; padding-top: 8px; }
+  .talk { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+  .talk[hidden] { display: none !important; }
+  .talk-qzai { width: 132px; height: 132px; object-fit: contain; flex: none; }
+  .talk-bubble {
+    position: relative; flex: 1; margin: 0; padding: 12px 14px;
+    border: 2px solid #d7e3ea; border-radius: 18px; background: #fff;
+    color: #3c322c;
+  }
+  .talk-bubble::before, .talk-bubble::after {
+    content: ""; position: absolute; top: 42px; border: 9px solid transparent;
+  }
+  .talk-bubble::before { left: -18px; border-right-color: #d7e3ea; }
+  .talk-bubble::after { left: -14px; border-right-color: #fff; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+  .talk-bubble strong { display: block; margin-top: 2px; font-size: 16px; }
+  .caption { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #5c4a40; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+  .dots i { width: 8px; height: 8px; border-radius: 99px; background: #e6dfd6; }
+  .dots i.on { width: 18px; background: var(--tone, #9abe50); }
+  .talk[data-tone="harmony"] { --tone: var(--green); }
+  .talk[data-tone="child"] { --tone: var(--blue); }
+  .talk[data-tone="parent"] { --tone: #e2b43a; }
+  .talk[data-tone="conflict"] { --tone: var(--red); }
+  .talk[data-tone="harmony"] .kicker, .talk[data-tone="harmony"] strong { color: #5f8a28; }
+  .talk[data-tone="child"] .kicker, .talk[data-tone="child"] strong { color: #2f7eab; }
+  .talk[data-tone="parent"] .kicker, .talk[data-tone="parent"] strong { color: #9a7420; }
+  .talk[data-tone="conflict"] .kicker, .talk[data-tone="conflict"] strong { color: #c4474c; }
+  .scene { margin-top: 4px; }
+  .scene[hidden] { display: none !important; }
+  .shot { position: relative; height: 176px; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 28px -20px rgba(60,40,24,.6); }
+  .shot img.pic { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pin {
+    position: absolute; left: 10px; bottom: -6px; width: 54px; height: 54px; object-fit: contain;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.25));
+  }
+  .scene p { margin: 14px 4px 0; font-size: 16px; font-weight: 750; line-height: 1.45; }
+  .note {
+    margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.5;
+  }
+  .note[hidden] { display: none !important; }
+  .note.ok { background: #e7f6df; color: #3d6b28; }
+  .note.bad { background: #fde8e6; color: #9a3d40; }
+  .board {
+    width: min(100%, 300px); height: 210px; margin: 18px auto 0; flex: none;
+    display: flex; flex-direction: column;
+  }
+  .phone.quiz .board { height: 188px; margin-top: 14px; }
+  .axis-top, .axis-bot {
+    display: flex; justify-content: space-around; font-size: 11px; font-weight: 800; color: #5c6b73;
+  }
+  .axis-top { padding: 0 28px 4px 22px; }
+  .axis-bot { padding: 4px 28px 0 22px; }
+  .mid { flex: 1; min-height: 0; display: flex; gap: 4px; }
+  .vline {
+    writing-mode: vertical-rl; display: grid; place-items: center;
+    font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #5c6b73;
+  }
+  .vline.split { writing-mode: horizontal-tb; display: flex; flex-direction: column; justify-content: space-around; width: 16px; }
+  .vline.split span { writing-mode: vertical-rl; }
+  .cells {
+    flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 5px; position: relative;
+  }
+  .zone {
+    border: 0; border-radius: 12px; padding: 8px 6px; color: #fff; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font: inherit; text-align: center; line-height: 1.25;
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+  }
+  .zone b { font-size: 14px; letter-spacing: .2px; }
+  .zone small { font-size: 11px; font-weight: 700; line-height: 1.3; }
+  .zone.child { background: var(--blue); }
+  .zone.harmony { background: var(--green); }
+  .zone.conflict { background: var(--red); }
+  .zone.parent { background: var(--yellow); color: #6a4b12; }
+  .board.teach .zone { cursor: default; }
+  .board.teach .zone.dim { opacity: .38; transform: scale(.98); }
+  .board.teach .zone.hot { opacity: 1; transform: scale(1.03); box-shadow: 0 0 0 3px #fff, 0 0 0 7px #3c322c; }
+  .zone.picked { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #3c322c; }
+  .zone.good { animation: pop .45s ease; }
+  .zone.bad { animation: shake .4s ease; }
+  .zone.key { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #3c322c; }
+  @keyframes pop { 40% { transform: scale(1.06); } }
+  @keyframes shake {
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-3px); }
+  }
+  .go {
+    margin: 16px 18px 22px; border: 0; border-radius: 16px; padding: 14px;
+    background: #3c322c; color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .go:disabled { background: #e4ddd4; color: #a8988c; cursor: default; }
+  .phone.ended { background: #fff; }
+  .phone.ended .stage, .phone.ended > .go { display: none; }
+  .result { display: none; flex: 1; min-height: 0; flex-direction: column; padding: 8px 16px 0; }
+  .result[hidden] { display: none !important; }
+  .phone.ended .result { display: flex; }
+  .result-stage {
+    flex: 1; display: flex; align-items: center; gap: 8px; min-height: 0;
+  }
+  .result-qzai { width: 168px; height: 168px; object-fit: contain; }
+  .phone.fail .result-stage { justify-content: center; }
+  .phone.fail .result-qzai { width: min(100%, 320px); height: auto; }
+  .phone.fail .result-bubble { display: none; }
+  .result-bubble {
+    position: relative; flex: 1; margin: 0; padding: 14px 14px;
+    border: 2px solid #e5e5e5; border-radius: 16px;
+    color: #4b4b4b; font-size: 17px; font-weight: 750; line-height: 1.45;
+  }
+  .result-bubble::before, .result-bubble::after {
+    content: ""; position: absolute; top: 36px;
+    border: 9px solid transparent;
+  }
+  .result-bubble::before { left: -18px; border-right-color: #e5e5e5; }
+  .result-bubble::after { left: -14px; border-right-color: #fff; }
+  .result-bubble b { color: #ff9600; }
+  .result-go {
+    margin: 0 2px 22px; border: 0; border-radius: 16px; padding: 14px;
+    background: #58cc02; box-shadow: 0 4px 0 #58a700; color: #fff;
+    font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+  }
+  .result-go:active { transform: translateY(2px); box-shadow: 0 2px 0 #58a700; }
+  .result-again {
+    margin: -8px 2px 16px; border: 0; background: transparent; color: #8a7568;
+    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+</style>
+<script>
+(function () {
+  if (window.self === window.top) {
+    var q = new URLSearchParams(location.search);
+    var review = q.get("review") === "1";
+    document.documentElement.style.visibility = "hidden";
+    location.replace("home-app.html#/tutor/sifang" + (review ? "?review=1" : ""));
+  } else {
+    document.documentElement.classList.add("embed-root");
+  }
+})();
+</script>
+<link rel="stylesheet" href="css/tutor-embed.css?v=1" />
+</head>
+<body>
+  <div class="ios">
+    <div class="phone">
+      <i class="island"></i>
+      <div class="top">
+        <a class="home" href="proto.html?from=practice">‹ 首页</a>
+      <div class="hud" id="hud" hidden>
+        <b class="count" id="count">1/3</b>
+        <div class="bar" aria-label="练习进度"><i id="bar"></i></div>
+        <div class="hearts" id="hearts" aria-label="还可错 3 次"></div>
+      </div>
+      </div>
+      <div class="stage">
+        <div class="talk" id="coach" data-tone="harmony">
+          <img class="talk-qzai" src="assets/sifang/teach.gif" alt="Q仔">
+          <div class="talk-bubble">
+            <div class="kicker" id="kicker">第一种</div>
+            <strong id="zone-title">亲子和谐区</strong>
+            <p class="caption" id="say"></p>
+          </div>
+        </div>
+        <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+        <div class="scene" id="scene" hidden>
+          <div class="shot">
+            <img class="pic" id="pic" alt="">
+            <img class="pin" src="emotion/assets/q-zai.png" alt="">
+          </div>
+          <p id="ask"></p>
+          <p class="note" id="note" hidden></p>
+        </div>
+        <div class="board teach" id="board">
+          <div class="axis-top"><span>子女不接纳区</span><span>子女接纳区</span></div>
+          <div class="mid">
+            <div class="vline">父母行为接纳线</div>
+            <div class="cells" id="cells">
+              <button class="zone child" type="button" data-zone="child"><b>子女困惑区</b><small>聆听 · 同理</small></button>
+              <button class="zone harmony" type="button" data-zone="harmony"><b>亲子和谐区</b><small>爱 · 欣赏 · 感恩</small></button>
+              <button class="zone conflict" type="button" data-zone="conflict"><b>亲子冲突区</b><small>双赢</small></button>
+              <button class="zone parent" type="button" data-zone="parent"><b>父母困惑区</b><small>用「我」</small></button>
+            </div>
+            <div class="vline split"><span>父母接纳区</span><span>父母不接纳区</span></div>
+          </div>
+          <div class="axis-bot">子女行为接纳线</div>
+        </div>
+      </div>
+      <button class="go" id="go" type="button">下一区</button>
+      <section class="result" id="result" hidden>
+        <div class="result-stage">
+          <img class="result-qzai" id="result-qzai" src="emotion/assets/q-zai.png" alt="Q仔">
+          <p class="result-bubble" id="result-bubble"></p>
+        </div>
+        <button class="result-go" id="result-go" type="button">继续</button>
+        <button class="result-again" id="result-again" type="button">再练一次</button>
+      </section>
+    </div>
+  </div>
+<script src="js/tutor-embed.js?v=1"></script>
+<script src="tool-guides.js"></script>
+<script>
+  var LESSON = [
+    { zone: "harmony", kicker: "第一种", title: "亲子和谐区", say: "你也开心，他也开心。这一区要存款：爱、欣赏、分享、感恩，格子才会变大。" },
+    { zone: "child", kicker: "第二种", title: "子女困惑区", say: "孩子不爽，我是舒服的。比如他和别人闹了矛盾，他难受，我觉得正常。先听，再同理。" },
+    { zone: "parent", kicker: "第三种", title: "父母困惑区", say: "孩子很爽，我不爽。比如打游戏不起床、吃麻辣的不睡觉。不舒服的时候用「我」。" },
+    { zone: "conflict", kicker: "第四种", title: "亲子冲突区", say: "我也不爽，孩子也不爽。这一区要双赢，才能走回绿色。" }
+  ];
+  var QUIZ = [
+    {
+      zone: "harmony",
+      pic: "assets/sifang/harmony.jpg",
+      ask: "孩子举着刚画好的画跑过来，你也跟着笑了。这一下，两个人都挺高兴。",
+      right: "你也开心，他也开心。这一幕在绿色的亲子和谐区。",
+      wrong: "看谁不爽。这一幕两边都开心，不在蓝、黄、红里。"
+    },
+    {
+      zone: "child",
+      pic: "assets/sifang/child.jpg",
+      ask: "孩子说朋友不和他玩了，低着头很委屈。你觉得这种事很正常，自己并不难受。",
+      right: "孩子不爽，你是舒服的。这是蓝色的子女困惑区，先积极聆听、同情同理。",
+      wrong: "孩子在难受，你并没有不爽。这是子女困惑区，不是你的困惑，也不是两边冲突。"
+    },
+    {
+      zone: "parent",
+      pic: "assets/sifang/parent.jpg",
+      ask: "孩子窝在被子里打游戏，玩得很起劲，还说晚上要吃麻辣的再睡。你看着就烦。",
+      right: "孩子很爽，你不爽。这是黄色的父母困惑区。用不舒服的「我」，不用「你」。",
+      wrong: "孩子玩得开心，不爽的是你。这是父母困惑区。"
+    }
+  ];
+  var NAMES = { harmony: "亲子和谐区", child: "子女困惑区", parent: "父母困惑区", conflict: "亲子冲突区" };
+  var phase = "teach";
+  var step = 0;
+  var qi = 0;
+  var lives = 3;
+  var picked = "";
+  var locked = false;
+  var reviewMode = new URLSearchParams(location.search).get("review") === "1";
+  var say = document.getElementById("say");
+  var go = document.getElementById("go");
+  var board = document.getElementById("board");
+  var scene = document.getElementById("scene");
+  var hud = document.getElementById("hud");
+  var hearts = document.getElementById("hearts");
+
+  function zones() { return document.querySelectorAll(".zone"); }
+  function paintHearts() {
+    hearts.innerHTML = "";
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement("span");
+      s.className = "heart" + (i < lives ? "" : " lost");
+      s.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#ff8a3d" d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg>';
+      hearts.appendChild(s);
+    }
+    hearts.setAttribute("aria-label", "还可错 " + lives + " 次");
+  }
+  function focusZone(name) {
+    zones().forEach(function (z) {
+      var on = z.getAttribute("data-zone") === name;
+      z.classList.toggle("hot", on);
+      z.classList.toggle("dim", name && !on);
+      z.classList.remove("picked", "good", "bad", "key");
+    });
+  }
+  function clearMarks() {
+    zones().forEach(function (z) { z.classList.remove("hot", "dim", "picked", "good", "bad", "key"); });
+  }
+  function showTeach() {
+    phase = "teach";
+    document.querySelector(".phone").classList.remove("quiz");
+    board.classList.add("teach");
+    scene.hidden = true;
+    hud.hidden = true;
+    document.getElementById("coach").hidden = false;
+    document.getElementById("note").hidden = true;
+    var item = LESSON[step];
+    var poster = document.getElementById("coach");
+    poster.setAttribute("data-tone", item.zone);
+    document.getElementById("kicker").textContent = item.kicker;
+    document.getElementById("zone-title").textContent = item.title;
+    say.textContent = item.say;
+    document.querySelectorAll("#dots i").forEach(function (dot, i) {
+      dot.classList.toggle("on", i === step);
+    });
+    focusZone(item.zone);
+    go.disabled = false;
+    go.textContent = step === LESSON.length - 1
+      ? (reviewMode ? "回顾完成，返回复习本" : "开始练习")
+      : "下一区";
+  }
+  function showQuiz() {
+    phase = "quiz";
+    locked = false;
+    picked = "";
+    document.querySelector(".phone").classList.add("quiz");
+    board.classList.remove("teach");
+    hud.hidden = false;
+    scene.hidden = false;
+    document.getElementById("coach").hidden = true;
+    document.getElementById("note").hidden = true;
+    clearMarks();
+    var q = QUIZ[qi];
+    document.getElementById("pic").src = q.pic;
+    document.getElementById("ask").textContent = q.ask;
+    document.getElementById("count").textContent = (qi + 1) + "/" + QUIZ.length;
+    document.getElementById("bar").style.width = (qi / QUIZ.length * 100) + "%";
+    paintHearts();
+    go.disabled = true;
+    go.textContent = "确认";
+  }
+  function startQuiz() {
+    qi = 0;
+    lives = 3;
+    showQuiz();
+  }
+  document.getElementById("cells").addEventListener("click", function (ev) {
+    var zone = ev.target.closest(".zone");
+    if (!zone || phase !== "quiz" || locked) return;
+    picked = zone.getAttribute("data-zone");
+    zones().forEach(function (z) {
+      z.classList.toggle("picked", z === zone);
+      z.classList.remove("good", "bad", "key");
+    });
+    go.disabled = false;
+    go.textContent = "确认";
+  });
+  function feedback(ok, text) {
+    locked = true;
+    var note = document.getElementById("note");
+    note.hidden = false;
+    note.className = "note " + (ok ? "ok" : "bad");
+    note.textContent = text;
+    go.disabled = false;
+    go.textContent = lives === 0 ? "知道了" : (qi === QUIZ.length - 1 && ok ? "完成" : "继续");
+  }
+  function finish(ok) {
+    var phone = document.querySelector(".phone");
+    phone.classList.add("ended");
+    phone.classList.toggle("pass", ok);
+    phone.classList.toggle("fail", !ok);
+    var face = document.getElementById("result-qzai");
+    face.src = ok ? "assets/sifang/pass.gif?v=1" : "assets/sifang/fail.png";
+    document.getElementById("result-bubble").innerHTML = ok
+      ? "三道都分清了。你能按谁开心、谁不爽，把场景放进对应的区。"
+      : "";
+    document.getElementById("result").hidden = false;
+  }
+  function leaveEnd() {
+    document.querySelector(".phone").classList.remove("ended", "pass", "fail");
+    document.getElementById("result").hidden = true;
+  }
+  go.addEventListener("click", function () {
+    if (phase === "teach") {
+      if (step < LESSON.length - 1) { step += 1; showTeach(); return; }
+      step = 0;
+      sessionStorage.setItem("tutor-sifang-intro", "1");
+      if (window.TutorGuides) TutorGuides.markDone("sifang");
+      if (reviewMode) {
+        if (window.TutorEmbed && TutorEmbed.go("proto.html?from=practice&review=1")) return;
+        location.href = "proto.html?from=practice&review=1"; return;
+      }
+      startQuiz();
+      return;
+    }
+    if (locked) {
+      if (lives === 0) { finish(false); return; }
+      if (qi >= QUIZ.length) { finish(true); return; }
+      showQuiz();
+      return;
+    }
+    if (!picked) return;
+    var q = QUIZ[qi];
+    var node = document.querySelector('.zone[data-zone="' + picked + '"]');
+    if (picked === q.zone) {
+      node.classList.add("good");
+      document.getElementById("bar").style.width = ((qi + 1) / QUIZ.length * 100) + "%";
+      qi += 1;
+      feedback(true, q.right);
+      if (qi >= QUIZ.length) go.textContent = "完成";
+      return;
+    }
+    node.classList.add("bad");
+    document.querySelector('.zone[data-zone="' + q.zone + '"]').classList.add("key");
+    lives -= 1;
+    paintHearts();
+    feedback(false, "选成了" + NAMES[picked] + "。" + q.wrong);
+  });
+  document.getElementById("result-go").onclick = function () {
+    var passed = document.querySelector(".phone").classList.contains("pass");
+    if (passed) {
+      if (window.TutorEmbed && TutorEmbed.go("proto.html?from=practice")) return;
+      location.href = "proto.html?from=practice";
+      return;
+    }
+    leaveEnd();
+    step = 0;
+    showTeach();
+  };
+  document.getElementById("result-again").onclick = function () {
+    leaveEnd();
+    startQuiz();
+  };
+  function applyBank(data) {
+    var by = {};
+    (data.zones || []).forEach(function (z) { by[z.code] = z; });
+    if (data.zones && data.zones.length === 4) {
+      LESSON = ["harmony", "child", "parent", "conflict"].map(function (code) {
+        var z = by[code];
+        return { zone: code, kicker: z.kicker, title: z.name, say: z.intro };
+      });
+      document.querySelectorAll(".zone").forEach(function (el) {
+        var z = by[el.getAttribute("data-zone")];
+        if (!z) return;
+        el.querySelector("b").textContent = z.name;
+        el.querySelector("small").textContent = z.cellHint;
+      });
+    }
+    if (data.questions && data.questions.length) {
+      QUIZ = data.questions.filter(function (q) { return q.status === "启用"; }).sort(function (a, b) {
+        return a.sort - b.sort;
+      }).map(function (q) {
+        return { zone: q.answerZone, pic: q.image, ask: q.stem, right: q.feedbackRight, wrong: q.feedbackWrong };
+      });
+    }
+  }
+  function enterTool() {
+    if (reviewMode) { showTeach(); return; }
+    var seen = (window.TutorGuides && TutorGuides.isDone("sifang")) ||
+      sessionStorage.getItem("tutor-sifang-intro") === "1";
+    if (seen) startQuiz();
+    else showTeach();
+  }
+  fetch("assets/sifang/questions.json").then(function (res) { return res.json(); }).then(function (data) {
+    applyBank(data);
+    enterTool();
+  }).catch(function () { enterTool(); });
+</script>
+</body>
+</html>

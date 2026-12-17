@@ -1,0 +1,8476 @@
+{
+  "note": "学习牌来自凯敏处理版。夫妻场景词表中没有关系字段，DEMO 两条只为把抽场景跑通。",
+  "items": [
+    {
+      "id": "W001",
+      "word": "喜悦",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "心里轻快发亮，忍不住想笑、想跟人分享好事的愉快",
+      "example": "孩子举着奖状跑进门，眼睛亮亮的，话都说不利索了，全家都感染了那份喜悦。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W001-scene",
+        "relation": "亲子",
+        "prompt": "孩子参加完合唱比赛回来，书包还没放下就冲到厨房，一边比划一边讲台上的事，整张脸都在发光。家长该怎样描述孩子此刻的情绪？",
+        "options": [
+          {
+            "text": "被尊重",
+            "correct": false
+          },
+          {
+            "text": "孤单",
+            "correct": false
+          },
+          {
+            "text": "喜悦",
+            "correct": true
+          },
+          {
+            "text": "酸酸的",
+            "correct": false
+          }
+        ],
+        "hint": "轻快发亮，想分享"
+      }
+    },
+    {
+      "id": "W002",
+      "word": "难过",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里往下沉，想哭、想被抱，酸酸的说不出的难受",
+      "example": "心爱的小狗走丢了，他翻遍了小区每一个角落，最后蹲在路边哭，嘴里一直说我好难过。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W002-scene",
+        "relation": "亲子",
+        "prompt": "养了好几个月的蚕宝宝突然死了一条，孩子把僵掉的蚕放在手心里哭了很久，晚饭一口都没吃。",
+        "options": [
+          {
+            "text": "空虚",
+            "correct": false
+          },
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "难过",
+            "correct": true
+          },
+          {
+            "text": "好奇",
+            "correct": false
+          }
+        ],
+        "hint": "心里往下沉，想哭"
+      }
+    },
+    {
+      "id": "W003",
+      "word": "生气",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "边界被侵犯时冒上来的火气，想让对方立刻停下",
+      "example": "辛苦搭了一下午的积木被表弟一把推倒，他攥紧拳头满脸通红，谁都能看出他在生气。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W003-scene",
+        "relation": "亲子",
+        "prompt": "姐姐趁他不在偷偷穿了他新买的限量款球鞋还踩了一脚泥，他进门看到阳台上的鞋整个人像被点着了一样。",
+        "options": [
+          {
+            "text": "焦躁",
+            "correct": false
+          },
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          },
+          {
+            "text": "暖洋洋",
+            "correct": false
+          },
+          {
+            "text": "生气",
+            "correct": true
+          }
+        ],
+        "hint": "边界被碰，火气上冒"
+      }
+    },
+    {
+      "id": "W004",
+      "word": "害怕",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "面对不确定或威胁时的本能退缩和警觉",
+      "example": "打雷闪电的夜晚他蒙着被子不敢伸头，小声喊妈妈，声音里全是害怕。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W004-scene",
+        "relation": "亲子",
+        "prompt": "学校组织打预防针，队伍越排越短离医务室越来越近，他开始往后躲，手心里全是冷汗。",
+        "options": [
+          {
+            "text": "害怕",
+            "correct": true
+          },
+          {
+            "text": "被轻视",
+            "correct": false
+          },
+          {
+            "text": "宽慰",
+            "correct": false
+          },
+          {
+            "text": "轻快",
+            "correct": false
+          }
+        ],
+        "hint": "面对威胁想退缩警觉"
+      }
+    },
+    {
+      "id": "W005",
+      "word": "惊讶",
+      "tendency": "中性",
+      "strength": "1",
+      "meaning": "预期突然被打断时的愣住，可能是好事也可能是坏事",
+      "example": "爸爸剃掉了留了十年的胡子从浴室走出来，全家人同时张开嘴停下了手里的动作，客厅里安静了三秒然后爆发出笑声，惊讶变成了全家共同的快乐。",
+      "body": [
+        "呼吸放慢",
+        "发愣"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W005-scene",
+        "relation": "亲子",
+        "prompt": "一向严肃的爷爷突然在家庭聚会上唱起了年轻时的民谣，声音里带着陌生的温柔，全桌人都停下了筷子。",
+        "options": [
+          {
+            "text": "惊讶",
+            "correct": true
+          },
+          {
+            "text": "悔恨",
+            "correct": false
+          },
+          {
+            "text": "期待",
+            "correct": false
+          },
+          {
+            "text": "羡慕",
+            "correct": false
+          }
+        ],
+        "hint": "预期突然被打断的愣住"
+      }
+    },
+    {
+      "id": "W006",
+      "word": "厌恶",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "强烈不想靠近、想推开的反感和排斥",
+      "example": "食堂里有人浪费粮食把半个馒头扔进垃圾桶，她路过皱起眉头，心里涌上说不出的厌恶。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W006-scene",
+        "relation": "亲子",
+        "prompt": "食堂里有人把吃剩的饭菜随手倒在洗手池里，满池子的油花和米粒堵住了下水口，路过的女生皱紧了眉头快步走开。",
+        "options": [
+          {
+            "text": "感动",
+            "correct": false
+          },
+          {
+            "text": "厌恶",
+            "correct": true
+          },
+          {
+            "text": "暖暖的",
+            "correct": false
+          },
+          {
+            "text": "忧心",
+            "correct": false
+          }
+        ],
+        "hint": "强烈不想靠近想推开"
+      }
+    },
+    {
+      "id": "W007",
+      "word": "期待",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "对即将发生的事心里盼着、有点小激动和紧张",
+      "example": "后天学校组织去科技馆，他提前两天就把小背包收拾好了，睡前还要确认一遍闹钟，满脑子都是期待。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W007-scene",
+        "relation": "亲子",
+        "prompt": "离暑假还有两周，孩子已经在日历上画圈圈了，每天睡前要把泳衣和泳镜摆在床头才肯关灯。",
+        "options": [
+          {
+            "text": "期待",
+            "correct": true
+          },
+          {
+            "text": "委屈巴巴",
+            "correct": false
+          },
+          {
+            "text": "新奇",
+            "correct": false
+          },
+          {
+            "text": "难为情",
+            "correct": false
+          }
+        ],
+        "hint": "心里盼着有点激动"
+      }
+    },
+    {
+      "id": "W008",
+      "word": "信任",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "敢把心里话或重要的东西交给对方，不担心被伤害",
+      "example": "他把藏在心里很久的秘密告诉了同桌，同桌没有笑他也没有说出去，从那以后他给出去的每一句心里话里都带着信任。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W008-scene",
+        "relation": "亲子",
+        "prompt": "女儿第一次自己放学回家，妈妈说六点前一定到。五点五十的时候门口还没有动静，但她没有打电话催，只是把拖鞋摆正了继续等。她知道妈妈答应的事从不落空。",
+        "options": [
+          {
+            "text": "自我苛责",
+            "correct": false
+          },
+          {
+            "text": "完美焦虑",
+            "correct": false
+          },
+          {
+            "text": "舒服",
+            "correct": false
+          },
+          {
+            "text": "信任",
+            "correct": true
+          }
+        ],
+        "hint": "敢把重要的交给对方"
+      }
+    },
+    {
+      "id": "W009",
+      "word": "开心",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "简单直接的愉快，咧开嘴笑、想蹦跶",
+      "example": "放学路上她蹦蹦跳跳说：今天同桌分了我半块巧克力，我好开心！",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W009-scene",
+        "relation": "亲子",
+        "prompt": "妹妹收到了期待已久的绘本，抱着书在沙发上滚来滚去，嘴里咯咯笑个不停，连晚饭都忘了吃。",
+        "options": [
+          {
+            "text": "隔阂",
+            "correct": false
+          },
+          {
+            "text": "开心",
+            "correct": true
+          },
+          {
+            "text": "反感",
+            "correct": false
+          },
+          {
+            "text": "舒畅",
+            "correct": false
+          }
+        ],
+        "hint": "简单直接，想蹦跶"
+      }
+    },
+    {
+      "id": "W010",
+      "word": "高兴",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "心里舒展的愉悦，比「开心」更稳更持久一点",
+      "example": "考试进步了十分，他没有大喊大叫，只是抿着嘴笑了一路，看得出心里是真的高兴。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W010-scene",
+        "relation": "亲子",
+        "prompt": "爸爸出差一个月终于回来了，孩子在门口听到钥匙响就冲过去，门一开整个人挂在了爸爸身上。",
+        "options": [
+          {
+            "text": "舒服",
+            "correct": false
+          },
+          {
+            "text": "抵触",
+            "correct": false
+          },
+          {
+            "text": "不知所措",
+            "correct": false
+          },
+          {
+            "text": "高兴",
+            "correct": true
+          }
+        ],
+        "hint": "心里舒展，比开心稳"
+      }
+    },
+    {
+      "id": "W011",
+      "word": "快乐",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "兴致高、想玩、想投入，整个人充满正向能量",
+      "example": "周末全家去露营，围着篝火唱歌，空气里飘着的全是快乐的味道。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W011-scene",
+        "relation": "亲子",
+        "prompt": "几个孩子在小区的草坪上追着风筝跑，鞋跑掉了都顾不上捡，喊叫声和笑声混在一起传遍了整个院子。",
+        "options": [
+          {
+            "text": "自我否定",
+            "correct": false
+          },
+          {
+            "text": "轻快",
+            "correct": false
+          },
+          {
+            "text": "快乐",
+            "correct": true
+          },
+          {
+            "text": "错愕",
+            "correct": false
+          }
+        ],
+        "hint": "兴致高，想投入"
+      }
+    },
+    {
+      "id": "W012",
+      "word": "舒服",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "从身体到心里都感到适宜放松，不别扭不难受",
+      "example": "洗完热水澡换上软软的睡衣，他瘫在沙发上说：现在好舒服啊。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W012-scene",
+        "relation": "亲子",
+        "prompt": "夏天从外面满头大汗回到家，打开冰箱喝了一口凉凉的绿豆汤，孩子眯着眼长出一口气瘫在椅子上。",
+        "options": [
+          {
+            "text": "畅快",
+            "correct": false
+          },
+          {
+            "text": "担忧",
+            "correct": false
+          },
+          {
+            "text": "挫败",
+            "correct": false
+          },
+          {
+            "text": "舒服",
+            "correct": true
+          }
+        ],
+        "hint": "身心适宜不难受"
+      }
+    },
+    {
+      "id": "W013",
+      "word": "放松",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "紧绷的身体和心都软下来，不再防御和戒备",
+      "example": "期末考试最后一场结束铃响，她长长吐了一口气，肩膀终于放松下来。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W013-scene",
+        "relation": "亲子",
+        "prompt": "考前最后一天孩子没有再抱着书，而是坐在阳台吹风看云，妈妈端来水果，他笑着说今天我就想这样。",
+        "options": [
+          {
+            "text": "放松",
+            "correct": true
+          },
+          {
+            "text": "焦虑",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "疲惫",
+            "correct": false
+          }
+        ],
+        "hint": "紧绷的心软下来"
+      }
+    },
+    {
+      "id": "W014",
+      "word": "平静",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "情绪波浪落下去之后的清澈安稳，不急不躁",
+      "example": "哭了一场之后靠在妈妈肩上，呼吸慢慢变匀了，他说现在心里平静多了。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W014-scene",
+        "relation": "亲子",
+        "prompt": "两个小朋友刚吵完架，被老师叫到一边各自深呼吸了三次，其中一个先开口说「现在我不气了，刚才的事我们可以重新说一遍吗」。",
+        "options": [
+          {
+            "text": "压抑",
+            "correct": false
+          },
+          {
+            "text": "担心",
+            "correct": false
+          },
+          {
+            "text": "平静",
+            "correct": true
+          },
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          }
+        ],
+        "hint": "波浪落下后清澈"
+      }
+    },
+    {
+      "id": "W015",
+      "word": "满足",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "觉得现在这样就很好、够了，心里充实不贪多",
+      "example": "拼了一下午的乐高终于完成了，他退后两步看了看，脸上是满满的满足。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W015-scene",
+        "relation": "亲子",
+        "prompt": "一家人忙了一下午包了满满三盘饺子，孩子数了数够每个人吃两碗，拍拍手上的面粉笑了。",
+        "options": [
+          {
+            "text": "满足",
+            "correct": true
+          },
+          {
+            "text": "不安",
+            "correct": false
+          },
+          {
+            "text": "担忧",
+            "correct": false
+          },
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          }
+        ],
+        "hint": "觉得够了，很充实"
+      }
+    },
+    {
+      "id": "W016",
+      "word": "伤心",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里被什么刺中了，酸酸的疼、忍不住想流泪",
+      "example": "用心画了一个星期的画被同学不小心泼了水，她没发火，只是看着模糊的画纸眼泪啪嗒啪嗒往下掉，心里全是伤心。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W016-scene",
+        "relation": "亲子",
+        "prompt": "养了好几年的小狗被车撞死了，他蹲在路边抱着小狗的项圈哭了一整个下午，谁拉都拉不走，最后天黑了被爸爸扛回家的。",
+        "options": [
+          {
+            "text": "平和",
+            "correct": false
+          },
+          {
+            "text": "抗拒",
+            "correct": false
+          },
+          {
+            "text": "伤心",
+            "correct": true
+          },
+          {
+            "text": "被包容",
+            "correct": false
+          }
+        ],
+        "hint": "心里被刺中酸酸疼"
+      }
+    },
+    {
+      "id": "W017",
+      "word": "委屈",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "觉得不公平又一时说不清，心里憋着难受",
+      "example": "明明是弟弟先动手的，妈妈却只骂他一个人，他咬着嘴唇不说话，眼眶里的泪水全是委屈。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W017-scene",
+        "relation": "亲子",
+        "prompt": "妹妹自己打翻了牛奶却说是哥哥弄的，妈妈问都不问就说了哥哥一顿，哥哥红着眼睛走回房间，关门的手是抖的。",
+        "options": [
+          {
+            "text": "委屈",
+            "correct": true
+          },
+          {
+            "text": "心酸",
+            "correct": false
+          },
+          {
+            "text": "轻松",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          }
+        ],
+        "hint": "不公平又说不清的憋"
+      }
+    },
+    {
+      "id": "W018",
+      "word": "孤单",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "身边有人却仍然感到缺了真正的陪伴和理解",
+      "example": "转学第一周没有一个人跟他说话，中午吃饭时他一个人坐在角落，那种孤单比饿肚子还难受。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W018-scene",
+        "relation": "亲子",
+        "prompt": "生病住院了一周，同学们在群里约着周末去游乐园，他看着群里的接龙名单上面没有自己。",
+        "options": [
+          {
+            "text": "惶惑",
+            "correct": false
+          },
+          {
+            "text": "轻快",
+            "correct": false
+          },
+          {
+            "text": "孤单",
+            "correct": true
+          },
+          {
+            "text": "相信",
+            "correct": false
+          }
+        ],
+        "hint": "有人陪却缺理解"
+      }
+    },
+    {
+      "id": "W019",
+      "word": "低落",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "情绪往下走，像阴天一样灰蒙蒙的提不起劲",
+      "example": "连续几天下雨没法出去打球，他窝在沙发上看什么都不来劲，整个人都处在一层灰灰的低落里。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W019-scene",
+        "relation": "亲子",
+        "prompt": "孩子最近几次小测都排名靠后，老师课堂提问他也不举手了，回家就把自己关房间，连最喜欢的动漫都不追了。",
+        "options": [
+          {
+            "text": "忐忑不安",
+            "correct": false
+          },
+          {
+            "text": "低落",
+            "correct": true
+          },
+          {
+            "text": "暖暖的",
+            "correct": false
+          },
+          {
+            "text": "甜甜的",
+            "correct": false
+          }
+        ],
+        "hint": "情绪往下走灰蒙蒙"
+      }
+    },
+    {
+      "id": "W020",
+      "word": "想哭",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "眼泪在眼眶打转，内心有股酸楚想释放出来",
+      "example": "同桌说了一句无心的话戳中了他的心事，他别过脸去假装看窗外，鼻子酸得厉害就是很想哭。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W020-scene",
+        "relation": "亲子",
+        "prompt": "读完一本小说的结局，主人公最好的朋友死在了黎明前，孩子合上书靠在床头，鼻子酸了好久，他去洗手间用冷水冲了三次脸。",
+        "options": [
+          {
+            "text": "受委屈",
+            "correct": false
+          },
+          {
+            "text": "想哭",
+            "correct": true
+          },
+          {
+            "text": "感恩",
+            "correct": false
+          },
+          {
+            "text": "被听见",
+            "correct": false
+          }
+        ],
+        "hint": "眼泪打转酸楚想释放"
+      }
+    },
+    {
+      "id": "W021",
+      "word": "烦躁",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "当下的刺激让人不耐受，只想让它立刻停下来",
+      "example": "作业堆成山又热得出汗，风扇嗡嗡响个不停，他摔了笔大喊烦死了，这种烦躁一秒都受不了。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W021-scene",
+        "relation": "亲子",
+        "prompt": "妈妈一直在旁边唠叨坐姿要正、字要写好、橡皮屑不要乱弹，他把笔一摔大声喊你能不能别一直说。",
+        "options": [
+          {
+            "text": "憧憬",
+            "correct": false
+          },
+          {
+            "text": "骄傲",
+            "correct": false
+          },
+          {
+            "text": "累累的",
+            "correct": false
+          },
+          {
+            "text": "烦躁",
+            "correct": true
+          }
+        ],
+        "hint": "刺激让人不耐想停"
+      }
+    },
+    {
+      "id": "W022",
+      "word": "发火",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "怒气从胸口窜上来，忍不住想大声说话或摔东西",
+      "example": "说了三遍也不听，妈妈突然拔高音量把筷子一摔，那一瞬间她控制不住地发火了。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W022-scene",
+        "relation": "亲子",
+        "prompt": "说好了周末可以玩一小时游戏，结果时间到了妈妈直接拔了网线，他把鼠标往桌上一砸冲进房间把门摔得震天响。",
+        "options": [
+          {
+            "text": "遗憾",
+            "correct": false
+          },
+          {
+            "text": "发火",
+            "correct": true
+          },
+          {
+            "text": "喜悦",
+            "correct": false
+          },
+          {
+            "text": "感激",
+            "correct": false
+          }
+        ],
+        "hint": "怒气窜上来想摔东西"
+      }
+    },
+    {
+      "id": "W023",
+      "word": "恼火",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里憋着火又发不出来，闷着难受",
+      "example": "明明不是自己的错却被当众批评，他闷着不做声，整张脸都写满了恼火。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W023-scene",
+        "relation": "亲子",
+        "prompt": "明明说好了值日表轮换，可这周又是他被排到了倒垃圾，他跟劳动委员理论对方却说明明是你自己没看清楚，他攥着拳头走出教室的样子让人不敢靠近。",
+        "options": [
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "释然",
+            "correct": false
+          },
+          {
+            "text": "恼火",
+            "correct": true
+          },
+          {
+            "text": "慢性紧绷",
+            "correct": false
+          }
+        ],
+        "hint": "火发不出闷着难受"
+      }
+    },
+    {
+      "id": "W024",
+      "word": "不服气",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "觉得不公平或不服输，心里憋着一股劲想反驳",
+      "example": "比赛输了但裁判明显偏袒，他咬着嘴唇攥着拳头，全身上下都是不服气。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W024-scene",
+        "relation": "亲子",
+        "prompt": "接力跑明明是他先冲的线，裁判却判了隔壁班赢，他把接力棒往地上一扔蹲在跑道边上怎么都不肯走。",
+        "options": [
+          {
+            "text": "喜悦",
+            "correct": false
+          },
+          {
+            "text": "不服气",
+            "correct": true
+          },
+          {
+            "text": "伤感",
+            "correct": false
+          },
+          {
+            "text": "敬畏",
+            "correct": false
+          }
+        ],
+        "hint": "不公平憋着劲想驳"
+      }
+    },
+    {
+      "id": "W025",
+      "word": "紧张",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "事情临近时身体发紧、脑子不停转、放松不下来",
+      "example": "轮到自己上台演讲了，手心的汗把稿子都浸湿了，心跳快得像要蹦出来，他从来没这么紧张过。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W025-scene",
+        "relation": "亲子",
+        "prompt": "第一次参加朗诵比赛，候场的时候他把稿子捏得皱巴巴的，嘴里的台词一遍遍念却一遍遍忘。",
+        "options": [
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "被尊重",
+            "correct": false
+          },
+          {
+            "text": "紧张",
+            "correct": true
+          },
+          {
+            "text": "憋闷",
+            "correct": false
+          }
+        ],
+        "hint": "身体发紧脑子不停转"
+      }
+    },
+    {
+      "id": "W026",
+      "word": "担心",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里惦记着某件事，反复想着可能发生的坏结果",
+      "example": "妈妈比平时晚了半小时还没回家，他趴在窗台上一遍遍打电话，担心的情绪爬满了整张小脸。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W026-scene",
+        "relation": "亲子",
+        "prompt": "天气预报说晚上有大暴雨，爸爸还在出差的路上，孩子守在窗台看着越来越暗的天，每隔十分钟就问妈妈爸爸到哪了。",
+        "options": [
+          {
+            "text": "堵得慌",
+            "correct": false
+          },
+          {
+            "text": "依恋",
+            "correct": false
+          },
+          {
+            "text": "惊喜",
+            "correct": false
+          },
+          {
+            "text": "担心",
+            "correct": true
+          }
+        ],
+        "hint": "惦记着反复想坏结果"
+      }
+    },
+    {
+      "id": "W027",
+      "word": "胆小",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "面对不确定或可能的危险时习惯性地退缩回避",
+      "example": "同学们都敢从高台往下跳，他站在边上腿发软怎么也不敢，旁边的同学笑他胆小。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W027-scene",
+        "relation": "亲子",
+        "prompt": "同学们都在挑战游乐场最高的滑梯，他站在下面看着那个高度腿怎么都迈不上去，最后默默退回了队伍末尾。",
+        "options": [
+          {
+            "text": "胆小",
+            "correct": true
+          },
+          {
+            "text": "揪心",
+            "correct": false
+          },
+          {
+            "text": "自在",
+            "correct": false
+          },
+          {
+            "text": "暖心",
+            "correct": false
+          }
+        ],
+        "hint": "习惯性退缩回避"
+      }
+    },
+    {
+      "id": "W028",
+      "word": "不安",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里不踏实，总觉得有什么不好的事要发生",
+      "example": "爸妈在房间里关着门说话声音越来越大，他贴着门听心里七上八下，整个人被不安笼罩着。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W028-scene",
+        "relation": "亲子",
+        "prompt": "爸妈关着房门在房间里说话，声音忽高忽低的，他假装在写作业其实耳朵一直竖着，字写歪了都没发现。",
+        "options": [
+          {
+            "text": "不安",
+            "correct": true
+          },
+          {
+            "text": "吃醋",
+            "correct": false
+          },
+          {
+            "text": "畅快",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          }
+        ],
+        "hint": "总觉得有坏事要发生"
+      }
+    },
+    {
+      "id": "W029",
+      "word": "惊喜",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "意外的好事突然降临，又惊又喜忍不住雀跃",
+      "example": "推开家门发现爸爸从外地提前回来了，他愣了两秒然后尖叫着扑过去，全是惊喜。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W029-scene",
+        "relation": "亲子",
+        "prompt": "学校门口妈妈来接的时候，突然从背后变出一只小狗，孩子张着嘴原地蹦了三下，愣了好久才敢伸手去摸。",
+        "options": [
+          {
+            "text": "从容",
+            "correct": false
+          },
+          {
+            "text": "精疲力竭",
+            "correct": false
+          },
+          {
+            "text": "不配得感",
+            "correct": false
+          },
+          {
+            "text": "惊喜",
+            "correct": true
+          }
+        ],
+        "hint": "意外好事，又惊又喜"
+      }
+    },
+    {
+      "id": "W030",
+      "word": "好奇",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "对没见过或不懂的事充满兴趣，想一探究竟",
+      "example": "路过建筑工地，他停下脚步盯着挖掘机不肯走，满眼都是好奇。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W030-scene",
+        "relation": "亲子",
+        "prompt": "去自然博物馆看到恐龙骨架，孩子蹲在牌子前面一个字一个字地念介绍，拉着爸爸问了一路为什么灭绝了。",
+        "options": [
+          {
+            "text": "委屈",
+            "correct": false
+          },
+          {
+            "text": "好奇",
+            "correct": true
+          },
+          {
+            "text": "倦怠",
+            "correct": false
+          },
+          {
+            "text": "平静",
+            "correct": false
+          }
+        ],
+        "hint": "充满兴趣想探索"
+      }
+    },
+    {
+      "id": "W031",
+      "word": "吃惊",
+      "tendency": "中性",
+      "strength": "1",
+      "meaning": "被突然发生的事吓了一跳，还没反应过来",
+      "example": "家长会结束爸爸回来转述了老师的话，他张着嘴半天合不上，脸上是从未有过的吃惊。",
+      "body": [
+        "发愣",
+        "呼吸放慢"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W031-scene",
+        "relation": "亲子",
+        "prompt": "同桌这次物理居然考了满分，要知道一个学期以来她上一次及格还是两个月前的事，他反复确认了三遍才敢相信。",
+        "options": [
+          {
+            "text": "着急等待",
+            "correct": false
+          },
+          {
+            "text": "友善",
+            "correct": false
+          },
+          {
+            "text": "被遗弃感",
+            "correct": false
+          },
+          {
+            "text": "吃惊",
+            "correct": true
+          }
+        ],
+        "hint": "被突发事吓一跳"
+      }
+    },
+    {
+      "id": "W032",
+      "word": "新奇",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "遇到没见过的有趣事物，新鲜感让人忍不住想探索",
+      "example": "第一次坐高铁，他把脸贴在车窗上看着飞速后退的田野，嘴里不停念叨好新奇。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W032-scene",
+        "relation": "亲子",
+        "prompt": "回乡下奶奶家第一次看到母鸡孵蛋，孩子趴在鸡窝旁边一动不动蹲了半小时，连蚊子咬都没发现。",
+        "options": [
+          {
+            "text": "新奇",
+            "correct": true
+          },
+          {
+            "text": "不甘",
+            "correct": false
+          },
+          {
+            "text": "讨厌",
+            "correct": false
+          },
+          {
+            "text": "高兴",
+            "correct": false
+          }
+        ],
+        "hint": "没见过的有趣事物"
+      }
+    },
+    {
+      "id": "W033",
+      "word": "恶心",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "看到或想到某些事物从生理上感到强烈不适和排斥",
+      "example": "看到班上有同学欺负弱小还洋洋得意，他转过脸不想再看，心里涌上生理性的恶心。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W033-scene",
+        "relation": "亲子",
+        "prompt": "班上的小团体在背后给一个同学起侮辱性的外号，还拉他一起起哄，他听到那些恶毒的话从同龄人嘴里冒出来的时候，胃里一阵翻涌。",
+        "options": [
+          {
+            "text": "恶心",
+            "correct": true
+          },
+          {
+            "text": "踏实",
+            "correct": false
+          },
+          {
+            "text": "暖心",
+            "correct": false
+          },
+          {
+            "text": "暴躁",
+            "correct": false
+          }
+        ],
+        "hint": "生理上强烈不适排斥"
+      }
+    },
+    {
+      "id": "W034",
+      "word": "讨厌",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "对某人或某事很不喜欢，想赶紧结束或远离",
+      "example": "她明明跟同桌说了不要动她的东西，但每次回来都发现被人翻过，她终于忍不住说：我真的好讨厌你这样。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W034-scene",
+        "relation": "亲子",
+        "prompt": "后座的同学总是在她写字的时候踢她椅子，说了好几次都不改，今天还加上了把口香糖粘在她头发上，她终于站起来说你能不能离我远一点。",
+        "options": [
+          {
+            "text": "讨厌",
+            "correct": true
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          },
+          {
+            "text": "憋屈",
+            "correct": false
+          },
+          {
+            "text": "新奇",
+            "correct": false
+          }
+        ],
+        "hint": "很不喜欢想赶紧远离"
+      }
+    },
+    {
+      "id": "W035",
+      "word": "嫌弃",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "觉得不够好、看不上眼，带有不屑的排斥",
+      "example": "弟弟用手抓菜吃得满嘴油还把渣子喷到桌上，姐姐翻了个白眼，嫌弃地往旁边挪了挪。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W035-scene",
+        "relation": "亲子",
+        "prompt": "弟弟吃饭的时候把不喜欢吃的青菜嚼碎了又吐回盘子里，姐姐啪地把筷子放下说你能不能讲点卫生。",
+        "options": [
+          {
+            "text": "新奇",
+            "correct": false
+          },
+          {
+            "text": "舒服",
+            "correct": false
+          },
+          {
+            "text": "负罪感",
+            "correct": false
+          },
+          {
+            "text": "嫌弃",
+            "correct": true
+          }
+        ],
+        "hint": "看不上眼带有不屑"
+      }
+    },
+    {
+      "id": "W036",
+      "word": "期盼",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "盼着好事快点来，心里像揣了个小太阳",
+      "example": "离生日还有三天，他每天撕一张日历，眼里装着藏不住的期盼。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W036-scene",
+        "relation": "亲子",
+        "prompt": "明天就是家长开放日，孩子反复叮嘱妈妈要穿那条蓝裙子来，说全班都会看到，他要把最好的妈妈介绍给大家。",
+        "options": [
+          {
+            "text": "期盼",
+            "correct": true
+          },
+          {
+            "text": "被忽略",
+            "correct": false
+          },
+          {
+            "text": "忐忑",
+            "correct": false
+          },
+          {
+            "text": "兴奋",
+            "correct": false
+          }
+        ],
+        "hint": "盼着好事心里暖"
+      }
+    },
+    {
+      "id": "W037",
+      "word": "兴奋",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "像被点燃了一样，充满干劲、忍不住想动起来",
+      "example": "明天要去迪士尼的消息传来，他在床上翻来覆去睡不着，满脑子都是兴奋。",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W037-scene",
+        "relation": "亲子",
+        "prompt": "校运会他被选为接力最后一棒，从报名那天起就在家练接棒，每天晚上都要跟爸爸汇报今天又快了零点几秒。",
+        "options": [
+          {
+            "text": "沉闷",
+            "correct": false
+          },
+          {
+            "text": "兴奋",
+            "correct": true
+          },
+          {
+            "text": "友善",
+            "correct": false
+          },
+          {
+            "text": "羞耻感",
+            "correct": false
+          }
+        ],
+        "hint": "像被点燃充满干劲"
+      }
+    },
+    {
+      "id": "W038",
+      "word": "着急等待",
+      "tendency": "中性",
+      "strength": "1",
+      "meaning": "盼着某件事快点到来或结束，等不及的急切感",
+      "example": "妈妈说了五点回来，他四点就趴在窗台上，每隔两分钟就问还有多久，全是着急等待。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W038-scene",
+        "relation": "亲子",
+        "prompt": "约了同学两点在小区门口见，一点半他就穿戴整齐站在门口了，每隔一分钟看一下手表，嘴里嘟囔着怎么还不来。",
+        "options": [
+          {
+            "text": "吃惊",
+            "correct": false
+          },
+          {
+            "text": "沉闷",
+            "correct": false
+          },
+          {
+            "text": "无望感",
+            "correct": false
+          },
+          {
+            "text": "着急等待",
+            "correct": true
+          }
+        ],
+        "hint": "等不及的急切感"
+      }
+    },
+    {
+      "id": "W039",
+      "word": "安心",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "确认安全后肩膀松下来，心里踏实的安稳",
+      "example": "打雷的夜里钻进爸妈被窝，听着熟悉的心跳声，他终于安心地闭上了眼睛。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W039-scene",
+        "relation": "亲子",
+        "prompt": "孩子第一次独自坐校车去上学，妈妈在站台挥手再见的时候他有点慌，但到了学校看到班主任熟悉的笑脸，一下子就安心了。",
+        "options": [
+          {
+            "text": "安心",
+            "correct": true
+          },
+          {
+            "text": "发紧",
+            "correct": false
+          },
+          {
+            "text": "不耐烦",
+            "correct": false
+          },
+          {
+            "text": "敬畏",
+            "correct": false
+          }
+        ],
+        "hint": "确认安全后踏实了"
+      }
+    },
+    {
+      "id": "W040",
+      "word": "踏实",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "心里有底、脚步沉稳，觉得一切都在掌控中",
+      "example": "考前把错题本又过了一遍，合上书的那一刻他心里踏实了不少。",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W040-scene",
+        "relation": "亲子",
+        "prompt": "孩子把自己攒的零花钱捐给了流浪动物救助站，回家的路上他说那些小猫今晚能吃饱了，脚下的步子比平时都稳。",
+        "options": [
+          {
+            "text": "不满",
+            "correct": false
+          },
+          {
+            "text": "骄傲",
+            "correct": false
+          },
+          {
+            "text": "空洞",
+            "correct": false
+          },
+          {
+            "text": "踏实",
+            "correct": true
+          }
+        ],
+        "hint": "心里有底脚步稳"
+      }
+    },
+    {
+      "id": "W041",
+      "word": "相信",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "对某人或某件事深信不疑，愿意把后背交出去",
+      "example": "学骑车时爸爸在后面扶着，他虽然摇晃但使劲往前蹬，因为他相信爸爸不会松手。",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W041-scene",
+        "relation": "亲子",
+        "prompt": "同桌答应帮他保守秘密，结果过了一周班里真的没有人知道，他在心里很感谢她。",
+        "options": [
+          {
+            "text": "相信",
+            "correct": true
+          },
+          {
+            "text": "懊悔",
+            "correct": false
+          },
+          {
+            "text": "喜悦",
+            "correct": false
+          },
+          {
+            "text": "羞耻",
+            "correct": false
+          }
+        ],
+        "hint": "深信不疑敢交后背"
+      }
+    },
+    {
+      "id": "W042",
+      "word": "友善",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "心怀善意，愿意对人微笑和伸出援手",
+      "example": "新同桌忘带课本，他悄悄把自己的推到中间，这是不用说话就让人感受得到的友善。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W042-scene",
+        "relation": "亲子",
+        "prompt": "班上来了一个转学生，别人都在观望，他主动走过去把多余的文具递过去说「先用我的吧」。",
+        "options": [
+          {
+            "text": "充实",
+            "correct": false
+          },
+          {
+            "text": "迷茫",
+            "correct": false
+          },
+          {
+            "text": "友善",
+            "correct": true
+          },
+          {
+            "text": "空虚",
+            "correct": false
+          }
+        ],
+        "hint": "心怀善意愿伸手"
+      }
+    },
+    {
+      "id": "W043",
+      "word": "暖暖的",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "像被冬日暖阳晒着，温和舒服、想眯起眼",
+      "example": "生病时奶奶熬了粥端到床边，他一勺一勺喝着，心里涌起暖暖的感觉。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W043-scene",
+        "relation": "亲子",
+        "prompt": "孩子放学淋了雨回家一直打喷嚏，妹妹悄悄去厨房倒了一杯热水放在他桌上，还画了一张快点好的小纸条。",
+        "options": [
+          {
+            "text": "舒畅",
+            "correct": false
+          },
+          {
+            "text": "胆小",
+            "correct": false
+          },
+          {
+            "text": "暖暖的",
+            "correct": true
+          },
+          {
+            "text": "慢性疲惫",
+            "correct": false
+          }
+        ],
+        "hint": "像被太阳晒着舒服"
+      }
+    },
+    {
+      "id": "W044",
+      "word": "甜甜的",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "心里像吃了蜜，甜滋滋的幸福冒泡泡",
+      "example": "最好的朋友在纸条上写「你是我最好的朋友」塞过来，她看了心里甜甜的。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W044-scene",
+        "relation": "亲子",
+        "prompt": "妈妈在便当盒里塞了一张纸条，写着「今天也要加油哦」还画了一个笑脸，同桌看到羡慕得不得了。",
+        "options": [
+          {
+            "text": "疏离感",
+            "correct": false
+          },
+          {
+            "text": "小心翼翼",
+            "correct": false
+          },
+          {
+            "text": "甜甜的",
+            "correct": true
+          },
+          {
+            "text": "鼓舞",
+            "correct": false
+          }
+        ],
+        "hint": "吃了蜜一样的幸福"
+      }
+    },
+    {
+      "id": "W045",
+      "word": "自在",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "做真实的自己不用装，心里舒展不受拘束",
+      "example": "去好朋友家玩，进门就光脚跳上沙发，不用装乖不用拘束，他从没那么自在过。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W045-scene",
+        "relation": "亲子",
+        "prompt": "周末去表姐家玩，两个人穿着睡衣窝在沙发上看了一下午动画片，不用收拾房间不用装乖，她说比在自己家还舒服。",
+        "options": [
+          {
+            "text": "暖心",
+            "correct": false
+          },
+          {
+            "text": "恶心",
+            "correct": false
+          },
+          {
+            "text": "落寞",
+            "correct": false
+          },
+          {
+            "text": "自在",
+            "correct": true
+          }
+        ],
+        "hint": "做自己不用装"
+      }
+    },
+    {
+      "id": "W046",
+      "word": "雀跃",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "高兴到想蹦起来，心里像有小鸟扑腾",
+      "example": "接到夏令营录取电话，她在客厅转圈蹦跶，整个人都是雀跃的。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W046-scene",
+        "relation": "亲子",
+        "prompt": "钢琴比赛拿了第一名，她拿着奖杯出来的时候台阶是蹦着下的，妈妈怕她摔了跟在后面一路小跑。",
+        "options": [
+          {
+            "text": "被否定",
+            "correct": false
+          },
+          {
+            "text": "雀跃",
+            "correct": true
+          },
+          {
+            "text": "憋闷",
+            "correct": false
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          }
+        ],
+        "hint": "高兴到想蹦起来"
+      }
+    },
+    {
+      "id": "W047",
+      "word": "安稳",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "像船进了避风港，内心平静踏实不慌张",
+      "example": "晚上爸爸照例检查完门窗，拍拍他的头说安心睡，他裹紧被子感到特别安稳。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W047-scene",
+        "relation": "亲子",
+        "prompt": "台风天外面风雨大作，爸爸检查完所有的门窗回来坐到沙发上，把孩子揽进怀里说没事了，孩子听着雨声在爸爸怀里睡着了。",
+        "options": [
+          {
+            "text": "猜忌",
+            "correct": false
+          },
+          {
+            "text": "安稳",
+            "correct": true
+          },
+          {
+            "text": "憧憬",
+            "correct": false
+          },
+          {
+            "text": "闷闷的",
+            "correct": false
+          }
+        ],
+        "hint": "像船进港的踏实"
+      }
+    },
+    {
+      "id": "W048",
+      "word": "软软的安心",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "像窝在柔软的被子里，什么都不担心的安全感",
+      "example": "周末下雨不出门，一家三口窝在沙发上盖着毯子看电影，他靠着妈妈感到一种软软的安心。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W048-scene",
+        "relation": "亲子",
+        "prompt": "生病请假在家，奶奶来了什么都没问，就是坐在床边给她剥橘子，橘子的味道和奶奶轻轻拍被子的节奏让她觉得特别安心。",
+        "options": [
+          {
+            "text": "被冒犯",
+            "correct": false
+          },
+          {
+            "text": "软软的安心",
+            "correct": true
+          },
+          {
+            "text": "被接纳",
+            "correct": false
+          },
+          {
+            "text": "难堪",
+            "correct": false
+          }
+        ],
+        "hint": "窝在被子里不担心"
+      }
+    },
+    {
+      "id": "W049",
+      "word": "畅快",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "情绪畅快流淌，没有一点点阻碍的舒爽",
+      "example": "憋了一周的话终于在日记本上全写出来，合上本子那一刻他觉得整个人都畅快了。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W049-scene",
+        "relation": "亲子",
+        "prompt": "被同学误会了好几天终于当面解释清楚了，回家的路上他把心里的委屈全跟妈妈倒了，说到最后深深吸了口气说现在好多了。",
+        "options": [
+          {
+            "text": "自我苛责",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "难堪",
+            "correct": false
+          },
+          {
+            "text": "畅快",
+            "correct": true
+          }
+        ],
+        "hint": "情绪流淌的舒爽"
+      }
+    },
+    {
+      "id": "W050",
+      "word": "无忧无虑",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "心里不装事，像小时候一样单纯快乐",
+      "example": "暑假第一天睡到自然醒，穿着睡衣啃西瓜，窗外蝉鸣，他度过了一个无忧无虑的下午。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W050-scene",
+        "relation": "亲子",
+        "prompt": "六一儿童节学校没布置作业，他和小伙伴在小区玩捉迷藏玩到天黑，被各自的妈妈喊回家吃饭的时候还在笑。",
+        "options": [
+          {
+            "text": "无忧无虑",
+            "correct": true
+          },
+          {
+            "text": "完美焦虑",
+            "correct": false
+          },
+          {
+            "text": "讨厌",
+            "correct": false
+          },
+          {
+            "text": "新奇",
+            "correct": false
+          }
+        ],
+        "hint": "不装事的单纯快乐"
+      }
+    },
+    {
+      "id": "W051",
+      "word": "暖洋洋",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "整个人被温暖包围，幸福到想眯起眼睛",
+      "example": "冬天放学回到家，一开门暖气扑面，妈妈从厨房探出头说回来啦，他全身都暖洋洋的。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W051-scene",
+        "relation": "亲子",
+        "prompt": "冬天早上起不来，妈妈把校服放在暖气片上烤热了递过来，他套上热乎乎的衣服眯着眼睛说好暖和。",
+        "options": [
+          {
+            "text": "暖洋洋",
+            "correct": true
+          },
+          {
+            "text": "气恼",
+            "correct": false
+          },
+          {
+            "text": "恶心",
+            "correct": false
+          },
+          {
+            "text": "平静",
+            "correct": false
+          }
+        ],
+        "hint": "被温暖包围想眯眼"
+      }
+    },
+    {
+      "id": "W052",
+      "word": "轻快",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "心里没包袱，脚步都变轻了的愉快",
+      "example": "作业在学校就写完了，背着空书包回家的路上，他脚步都轻快了起来。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W052-scene",
+        "relation": "亲子",
+        "prompt": "期末考试结束那天他把所有的草稿纸团成一个大纸球扔进垃圾桶，书包一下子轻了一半，他是哼着歌走出校门的。",
+        "options": [
+          {
+            "text": "新奇",
+            "correct": false
+          },
+          {
+            "text": "轻快",
+            "correct": true
+          },
+          {
+            "text": "无望感",
+            "correct": false
+          },
+          {
+            "text": "无价值感",
+            "correct": false
+          }
+        ],
+        "hint": "没包袱脚步变轻"
+      }
+    },
+    {
+      "id": "W053",
+      "word": "甜蜜蜜",
+      "tendency": "积极",
+      "strength": "1",
+      "meaning": "像泡在蜜罐里，满满的甜蜜幸福感",
+      "example": "妹妹画画送给他，上面歪歪扭扭写着「哥哥我喜欢你」，他嘴上说好丑心里却甜蜜蜜的。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W053-scene",
+        "relation": "亲子",
+        "prompt": "弟弟过生日许愿的时候闭着眼睛大声说希望哥哥每天都开心，哥哥站在旁边愣了一下，然后偷偷用手背擦了擦眼睛。",
+        "options": [
+          {
+            "text": "悲观",
+            "correct": false
+          },
+          {
+            "text": "被接纳",
+            "correct": false
+          },
+          {
+            "text": "厌烦",
+            "correct": false
+          },
+          {
+            "text": "甜蜜蜜",
+            "correct": true
+          }
+        ],
+        "hint": "泡在蜜罐里的幸福"
+      }
+    },
+    {
+      "id": "W054",
+      "word": "闷闷的",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "像胸口压了块石头，不痛快又说不出具体原因",
+      "example": "周末下雨没法出去玩，他趴在窗前看着雨发呆，说不上难过就是心里闷闷的。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W054-scene",
+        "relation": "亲子",
+        "prompt": "天气阴沉沉的一直下雨，出不了门也约不到朋友，他把玩具摆了又收收了又摆，一个人坐在窗边看着雨发呆。",
+        "options": [
+          {
+            "text": "暖暖的",
+            "correct": false
+          },
+          {
+            "text": "闷闷的",
+            "correct": true
+          },
+          {
+            "text": "别扭",
+            "correct": false
+          },
+          {
+            "text": "期盼",
+            "correct": false
+          }
+        ],
+        "hint": "胸口压石头不痛快"
+      }
+    },
+    {
+      "id": "W055",
+      "word": "堵得慌",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里像被什么东西塞住了，憋闷不畅快",
+      "example": "想跟妈妈说心里话但说了开头就被打断，他回到房间把门关上，胸口像塞了棉花一样堵得慌。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W055-scene",
+        "relation": "亲子",
+        "prompt": "想跟妈妈说自己不喜欢补习班不想去了，但每次话到嘴边看到妈妈疲惫的脸就咽回去了，这种情况已经持续了三个月。",
+        "options": [
+          {
+            "text": "无忧无虑",
+            "correct": false
+          },
+          {
+            "text": "堵得慌",
+            "correct": true
+          },
+          {
+            "text": "隔阂",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          }
+        ],
+        "hint": "像被塞住憋闷不畅"
+      }
+    },
+    {
+      "id": "W056",
+      "word": "发慌",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里没底、慌慌张张，静不下来也定不下神",
+      "example": "还有十分钟收卷但两道大题还没做，他看着卷子脑子里嗡嗡响，整个人开始发慌。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W056-scene",
+        "relation": "亲子",
+        "prompt": "距离交卷还有十五分钟但作文才写了一个开头，他翻来覆去看着题目脑子里却像一团浆糊什么都挤不出来。",
+        "options": [
+          {
+            "text": "振奋",
+            "correct": false
+          },
+          {
+            "text": "闷闷不乐",
+            "correct": false
+          },
+          {
+            "text": "感动",
+            "correct": false
+          },
+          {
+            "text": "发慌",
+            "correct": true
+          }
+        ],
+        "hint": "心里没底慌慌张张"
+      }
+    },
+    {
+      "id": "W057",
+      "word": "发紧",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "整个人像被无形的绳子捆住，舒展不开",
+      "example": "班主任突然说放学留一下要跟你谈谈，他在座位上身体僵住了，胸口一阵一阵地发紧。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W057-scene",
+        "relation": "亲子",
+        "prompt": "班主任点名让他起来读自己的周记，他站起来的时候腿都在抖，声音从嗓子眼里挤出来像被人掐住了。",
+        "options": [
+          {
+            "text": "发紧",
+            "correct": true
+          },
+          {
+            "text": "沮丧",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          },
+          {
+            "text": "甜甜的",
+            "correct": false
+          }
+        ],
+        "hint": "像被绳子捆住展不开"
+      }
+    },
+    {
+      "id": "W058",
+      "word": "委屈巴巴",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "受了委屈又不敢大声说，可怜兮兮忍着难受",
+      "example": "零食被姐姐吃了只剩空袋子，他抱着空袋子跑去找妈妈，小嘴撅得能挂油瓶，委屈巴巴的样子又好笑又可怜。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W058-scene",
+        "relation": "亲子",
+        "prompt": "弟弟吃完了自己的草莓又偷吃了他的那份，他去告状结果妈妈说你是哥哥让着点，他抱着空碗站在厨房门口嘴巴撅得能挂油壶。",
+        "options": [
+          {
+            "text": "被冷落",
+            "correct": false
+          },
+          {
+            "text": "兴奋",
+            "correct": false
+          },
+          {
+            "text": "期待",
+            "correct": false
+          },
+          {
+            "text": "委屈巴巴",
+            "correct": true
+          }
+        ],
+        "hint": "受委屈不敢说可怜兮兮"
+      }
+    },
+    {
+      "id": "W059",
+      "word": "闷闷不乐",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心情灰灰的、高兴不起来，也说不上为什么",
+      "example": "本来约好了周末去游乐园结果下雨取消了，他一整天都闷闷不乐地缩在沙发角落。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W059-scene",
+        "relation": "亲子",
+        "prompt": "本来和好朋友约好了周末一起拼乐高，结果对方临时被爸妈带去走亲戚放了他鸽子，他一整天都闷闷不乐地窝在房间里。",
+        "options": [
+          {
+            "text": "高兴",
+            "correct": false
+          },
+          {
+            "text": "闷闷不乐",
+            "correct": true
+          },
+          {
+            "text": "被接纳",
+            "correct": false
+          },
+          {
+            "text": "被否定",
+            "correct": false
+          }
+        ],
+        "hint": "心情灰灰高兴不起来"
+      }
+    },
+    {
+      "id": "W060",
+      "word": "焦躁",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里像有蚂蚁在爬，坐不住也静不下来",
+      "example": "手机只剩一格电还约了同学打游戏，充电器又不知道被谁拿走了，他翻箱倒柜的动作里全是焦躁。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W060-scene",
+        "relation": "亲子",
+        "prompt": "查中考成绩的网站一直崩溃，他刷了一百多遍从早刷到晚，头发都快揪秃了旁边谁跟他说话都要被吼回去。",
+        "options": [
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "被尊重",
+            "correct": false
+          },
+          {
+            "text": "恼火",
+            "correct": false
+          },
+          {
+            "text": "焦躁",
+            "correct": true
+          }
+        ],
+        "hint": "像蚂蚁在爬坐不住"
+      }
+    },
+    {
+      "id": "W061",
+      "word": "怕怕的",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "对某件事感到害怕，心里发毛、本能的想躲",
+      "example": "第一次一个人在家过夜，他把所有的灯都打开，缩在被窝里竖着耳朵听动静，心里是说不出的怕怕的。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W061-scene",
+        "relation": "亲子",
+        "prompt": "晚上去上厕所经过客厅，电视里正在放恐怖片的预告，他捂着耳朵闭着眼一路小跑，差点撞到门框上。",
+        "options": [
+          {
+            "text": "羞耻",
+            "correct": false
+          },
+          {
+            "text": "怕怕的",
+            "correct": true
+          },
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "被重视",
+            "correct": false
+          }
+        ],
+        "hint": "心里发毛本能想躲"
+      }
+    },
+    {
+      "id": "W062",
+      "word": "酸酸的",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里涌起一股说不清的酸涩，有点想哭",
+      "example": "妈妈光顾着夸弟弟考得好，他在旁边默默收拾碗筷，心里涌上一种说不清的酸酸的。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W062-scene",
+        "relation": "亲子",
+        "prompt": "爸爸妈妈带着弟弟去游乐场玩了，他在家写作业。晚上他们回来的时候弟弟举着棉花糖兴奋地讲玩了哪个项目，他低着头翻了一页书，其实那一页他一个字都没看进去。",
+        "options": [
+          {
+            "text": "被冒犯",
+            "correct": false
+          },
+          {
+            "text": "甜甜的",
+            "correct": false
+          },
+          {
+            "text": "酸酸的",
+            "correct": true
+          },
+          {
+            "text": "雀跃",
+            "correct": false
+          }
+        ],
+        "hint": "说不清的酸涩想哭"
+      }
+    },
+    {
+      "id": "W063",
+      "word": "心里发沉",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里像挂了铅块，沉甸甸地往下坠",
+      "example": "爸妈又在吵架，他把自己关在房间里把头埋进枕头，只觉得心里发沉，像有块大石头压着。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W063-scene",
+        "relation": "亲子",
+        "prompt": "爸妈又在客厅为钱的事情争吵，他把耳机塞进耳朵里把音乐开到最大，但低音也盖不住那种心里往下坠的感觉。",
+        "options": [
+          {
+            "text": "急躁",
+            "correct": false
+          },
+          {
+            "text": "轻松",
+            "correct": false
+          },
+          {
+            "text": "心里发沉",
+            "correct": true
+          },
+          {
+            "text": "安然",
+            "correct": false
+          }
+        ],
+        "hint": "心里像挂铅块往下坠"
+      }
+    },
+    {
+      "id": "W064",
+      "word": "憋闷",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "有话不能说、有情绪不能发，被闷在里面的难受",
+      "example": "想转学又不敢跟爸妈说，话到嘴边咽下去一百遍了，心里的憋闷一天比一天重。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W064-scene",
+        "relation": "亲子",
+        "prompt": "在学校被同学冤枉拿了东西，他想解释却被对方一大堆人围着说不听不听，回家的路上他把嘴唇都咬破了就是不让自己哭出来。",
+        "options": [
+          {
+            "text": "高兴",
+            "correct": false
+          },
+          {
+            "text": "暖心",
+            "correct": false
+          },
+          {
+            "text": "憋闷",
+            "correct": true
+          },
+          {
+            "text": "空洞",
+            "correct": false
+          }
+        ],
+        "hint": "有话不能说被闷住"
+      }
+    },
+    {
+      "id": "W065",
+      "word": "累累的",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "身体和精神都像被抽空了，什么都不想做",
+      "example": "连续复习了两周考完最后一场，他走出考场腿都是软的，整个人从骨子里透着一种累累的感觉。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W065-scene",
+        "relation": "亲子",
+        "prompt": "连续两周每天睡五个小时刷题，今天最后一门终于考完了，出了考场他不兴奋也不难过，就是觉得连走路都需要很大的勇气。",
+        "options": [
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "累累的",
+            "correct": true
+          },
+          {
+            "text": "忧心",
+            "correct": false
+          }
+        ],
+        "hint": "身体精神都被抽空了"
+      }
+    },
+    {
+      "id": "W066",
+      "word": "忐忑不安",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "心里像打鼓一样七上八下，既怕又盼、悬着放不下",
+      "example": "偷偷改了成绩单上的分数，坐在饭桌上等爸爸签字那几分钟，他手心全是汗心里全是忐忑不安。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W066-scene",
+        "relation": "亲子",
+        "prompt": "偷偷改了成绩单上的分数，吃完饭的时候爸爸说对了把成绩单拿来我看看，他上楼拿的那几步路感觉像走了一辈子。",
+        "options": [
+          {
+            "text": "感动",
+            "correct": false
+          },
+          {
+            "text": "鼓舞",
+            "correct": false
+          },
+          {
+            "text": "羞愧",
+            "correct": false
+          },
+          {
+            "text": "忐忑不安",
+            "correct": true
+          }
+        ],
+        "hint": "心里打鼓七上八下"
+      }
+    },
+    {
+      "id": "W067",
+      "word": "害羞",
+      "tendency": "中性",
+      "strength": "1",
+      "meaning": "被注视或成为焦点时想躲起来、脸上发烫",
+      "example": "被老师点名到全校面前领奖，他低着头快步走上去耳朵尖红得像火烧，谁都看得出他害羞了。",
+      "body": [
+        "观察中",
+        "眉心微皱"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W067-scene",
+        "relation": "亲子",
+        "prompt": "全班一起做游戏，输了的要当众唱首歌，轮到他的时候他站起来脸一下子就红了，话筒拿在手里怎么都举不到嘴边。",
+        "options": [
+          {
+            "text": "固执",
+            "correct": false
+          },
+          {
+            "text": "猜忌",
+            "correct": false
+          },
+          {
+            "text": "害羞",
+            "correct": true
+          },
+          {
+            "text": "失落",
+            "correct": false
+          }
+        ],
+        "hint": "被注视时想躲脸上烫"
+      }
+    },
+    {
+      "id": "W068",
+      "word": "别扭",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "怎么都不对劲、不舒服，又说不上来具体原因",
+      "example": "跟好朋友冷战了好几天，今天在走廊碰到，两个人都假装没看见对方，那种别扭让人浑身不舒服。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W068-scene",
+        "relation": "亲子",
+        "prompt": "和最好的朋友冷战了一个星期的周末，他来敲你的门还拿着你最喜欢的零食，你开了门但不知道先说什么，两个人就站在门口对着傻笑。",
+        "options": [
+          {
+            "text": "雀跃",
+            "correct": false
+          },
+          {
+            "text": "羞耻",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          },
+          {
+            "text": "别扭",
+            "correct": true
+          }
+        ],
+        "hint": "怎么都不对劲不舒服"
+      }
+    },
+    {
+      "id": "W069",
+      "word": "失落",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "期待的事落空了，心里空落落的像一脚踩空",
+      "example": "期待了好久的春游因为天气取消了，全班一片唉声叹气，每个人脸上都写着失落。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W069-scene",
+        "relation": "亲子",
+        "prompt": "等了两个月的演唱会突然宣布取消，他把荧光棒从背包里拿出来看了看又放回去，一句话没说回了房间。",
+        "options": [
+          {
+            "text": "欢喜",
+            "correct": false
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          },
+          {
+            "text": "隔阂",
+            "correct": false
+          },
+          {
+            "text": "失落",
+            "correct": true
+          }
+        ],
+        "hint": "期待的事落空空落落"
+      }
+    },
+    {
+      "id": "W070",
+      "word": "揪心",
+      "tendency": "消极",
+      "strength": "1",
+      "meaning": "像心被攥住了，为在意的人或事深深担忧",
+      "example": "妹妹发高烧说胡话，他半夜醒来听见她在隔壁哭，自己的心也跟着一下一下地揪紧，那种揪心让他再也睡不着了。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W070-scene",
+        "relation": "亲子",
+        "prompt": "妹妹发高烧住院的那几天，他在学校里什么都听不进去，眼保健操的时候偷偷睁着眼睛对着窗外许愿，那个星期他瘦了三斤。",
+        "options": [
+          {
+            "text": "羞耻",
+            "correct": false
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          },
+          {
+            "text": "快乐",
+            "correct": false
+          },
+          {
+            "text": "揪心",
+            "correct": true
+          }
+        ],
+        "hint": "心被攥住深深担忧"
+      }
+    },
+    {
+      "id": "W071",
+      "word": "愉悦",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "心里畅快舒服，沉浸在当下的美好感受里",
+      "example": "独自在房间拼完一套千片拼图，他听着喜欢的音乐，享受着一个人愉悦的时光。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W071-scene",
+        "relation": "亲子",
+        "prompt": "周末和朋友去陶艺馆做杯子，两个人手上全是泥巴却笑得不行，她说好久没有这种什么都不用想的愉悦了。",
+        "options": [
+          {
+            "text": "愉悦",
+            "correct": true
+          },
+          {
+            "text": "暖洋洋",
+            "correct": false
+          },
+          {
+            "text": "恶心",
+            "correct": false
+          },
+          {
+            "text": "愧疚",
+            "correct": false
+          }
+        ],
+        "hint": "沉浸在美好的感受"
+      }
+    },
+    {
+      "id": "W072",
+      "word": "轻松",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "放下了重担或心事，身和心都自由了",
+      "example": "演讲比赛结束了，走下台的那一刻她整个人都轻松了，连走路都带飘的。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W072-scene",
+        "relation": "亲子",
+        "prompt": "体测跑完八百米后瘫在草地上大口喘气，过了好一会儿才翻过身望着天说终于跑完了。",
+        "options": [
+          {
+            "text": "轻松",
+            "correct": true
+          },
+          {
+            "text": "被听见",
+            "correct": false
+          },
+          {
+            "text": "厌烦",
+            "correct": false
+          },
+          {
+            "text": "累累的",
+            "correct": false
+          }
+        ],
+        "hint": "放下重担身心自由"
+      }
+    },
+    {
+      "id": "W073",
+      "word": "欣慰",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "看到成长或转机，心里涌起柔和的安慰和快慰",
+      "example": "教了弟弟一星期的跳绳终于学会了，姐姐在旁边鼓掌，眼里全是欣慰。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W073-scene",
+        "relation": "亲子",
+        "prompt": "孩子第一次主动把玩完的玩具收进了箱子里，你站在门口偷偷看没有出声，嘴角却一直往上翘。",
+        "options": [
+          {
+            "text": "受委屈",
+            "correct": false
+          },
+          {
+            "text": "反感",
+            "correct": false
+          },
+          {
+            "text": "欣慰",
+            "correct": true
+          },
+          {
+            "text": "鼓舞",
+            "correct": false
+          }
+        ],
+        "hint": "看到转机的柔和快慰"
+      }
+    },
+    {
+      "id": "W074",
+      "word": "自豪",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "因为自己或在意的人取得成绩而挺起胸膛的骄傲",
+      "example": "自己的画被老师裱起来挂在走廊最显眼的位置，每次路过他都偷偷自豪一下。",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W074-scene",
+        "relation": "亲子",
+        "prompt": "学校开放日墙上贴了优秀作文展，孩子的作文被镶了金边挂在正中间，爷爷戴着老花镜凑近看了三遍，逢人就说这是我孙子写的。",
+        "options": [
+          {
+            "text": "被否定",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": true
+          },
+          {
+            "text": "被包容",
+            "correct": false
+          },
+          {
+            "text": "失望",
+            "correct": false
+          }
+        ],
+        "hint": "因成就挺起胸膛"
+      }
+    },
+    {
+      "id": "W075",
+      "word": "骄傲",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "因为自己或亲近的人的成就而感到光荣和自信",
+      "example": "校运会上跑了第一名，爸爸在终点线后面竖着大拇指，那一刻他真的好骄傲。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W075-scene",
+        "relation": "亲子",
+        "prompt": "篮球赛最后一秒他投进了绝杀球，全场都在喊他的名字，他在人群中找到了爸爸的目光，爸爸竖着大拇指眼眶却红了。",
+        "options": [
+          {
+            "text": "骄傲",
+            "correct": true
+          },
+          {
+            "text": "欢喜",
+            "correct": false
+          },
+          {
+            "text": "困惑",
+            "correct": false
+          },
+          {
+            "text": "挫败",
+            "correct": false
+          }
+        ],
+        "hint": "因亲近的人光荣自信"
+      }
+    },
+    {
+      "id": "W076",
+      "word": "感动",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "被触动了内心柔软处，眼眶发热、心里暖暖的",
+      "example": "生日那天发烧没法庆祝，同学们录了一段视频发过来，她裹着被子看哭了，全是感动。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W076-scene",
+        "relation": "亲子",
+        "prompt": "妈妈连续加了一周的班，周六早上孩子轻手轻脚起来煎了两个蛋烤了两片面包，笨手笨脚地端到床前说妈妈你多睡会儿。",
+        "options": [
+          {
+            "text": "轻松",
+            "correct": false
+          },
+          {
+            "text": "感动",
+            "correct": true
+          },
+          {
+            "text": "被遗弃感",
+            "correct": false
+          },
+          {
+            "text": "不满",
+            "correct": false
+          }
+        ],
+        "hint": "被触动柔软处眼眶热"
+      }
+    },
+    {
+      "id": "W077",
+      "word": "温暖",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "被善意和关爱焐热了心，舒服得像被拥抱",
+      "example": "放学淋了雨回家，爸爸二话不说拿毛巾给她擦头发，那一下让她觉得特别温暖。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W077-scene",
+        "relation": "亲子",
+        "prompt": "放学的时候突然变天，妈妈来接他只带了一把伞，一路上妈妈把伞全撑在他那边自己淋湿了半边肩膀，这个画面他一辈子都记得。",
+        "options": [
+          {
+            "text": "被尊重",
+            "correct": false
+          },
+          {
+            "text": "茫然",
+            "correct": false
+          },
+          {
+            "text": "温暖",
+            "correct": true
+          },
+          {
+            "text": "堵得慌",
+            "correct": false
+          }
+        ],
+        "hint": "被善意焐热了心"
+      }
+    },
+    {
+      "id": "W078",
+      "word": "幸福",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "感到生命圆满、被爱、一切都刚刚好的美好",
+      "example": "除夕夜全家人一起包饺子，电视里放着春晚，他夹起一个饺子觉得这就是幸福。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W078-scene",
+        "relation": "亲子",
+        "prompt": "全家人挤在小小的厨房里做年夜饭，爸爸切菜妈妈炒菜他在旁边偷吃边角料，电视里播着春晚预热节目，他一瞬间觉得这就是全世界最好的时刻。",
+        "options": [
+          {
+            "text": "吃醋",
+            "correct": false
+          },
+          {
+            "text": "窘迫",
+            "correct": false
+          },
+          {
+            "text": "幸福",
+            "correct": true
+          },
+          {
+            "text": "被听见",
+            "correct": false
+          }
+        ],
+        "hint": "生命圆满一切都刚好"
+      }
+    },
+    {
+      "id": "W079",
+      "word": "释然",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "纠结很久的事终于放下，心里一下子松开",
+      "example": "纠结了两天要不要跟好朋友道歉，终于说出口之后发现对方根本不生气，他一下子释然了。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W079-scene",
+        "relation": "亲子",
+        "prompt": "为了一次考试的失利自责了整整一周，老师找他谈话说一次考试说明不了什么，他走出办公室的时候脚步轻了很多。",
+        "options": [
+          {
+            "text": "讨好",
+            "correct": false
+          },
+          {
+            "text": "焦虑",
+            "correct": false
+          },
+          {
+            "text": "快乐",
+            "correct": false
+          },
+          {
+            "text": "释然",
+            "correct": true
+          }
+        ],
+        "hint": "纠结放下心里松开"
+      }
+    },
+    {
+      "id": "W080",
+      "word": "甜蜜",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "心里像抹了蜜，感受到被爱和被珍视的幸福",
+      "example": "同桌偷偷在他铅笔盒里放了颗奶糖和一张加油纸条，他打开时心里涌起一股甜蜜。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W080-scene",
+        "relation": "亲子",
+        "prompt": "同桌在他去洗手间的时候把草莓味棒棒糖塞进他的笔袋里，他回来发现后抿着嘴笑了一整节课都没舍得吃。",
+        "options": [
+          {
+            "text": "甜蜜",
+            "correct": true
+          },
+          {
+            "text": "被控制",
+            "correct": false
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          },
+          {
+            "text": "被忽略",
+            "correct": false
+          }
+        ],
+        "hint": "像抹了蜜被珍视"
+      }
+    },
+    {
+      "id": "W081",
+      "word": "欢喜",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "发自内心的高兴，藏不住的笑和喜悦",
+      "example": "奶奶从老家寄来亲手做的棉鞋，她拆开包裹穿上试了试，欢喜得满屋跑。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W081-scene",
+        "relation": "亲子",
+        "prompt": "放学回家发现外婆从老家来了，他鞋都没换就冲进去一把抱住，外婆拍着他的背说长高了长高了。",
+        "options": [
+          {
+            "text": "心酸",
+            "correct": false
+          },
+          {
+            "text": "生气",
+            "correct": false
+          },
+          {
+            "text": "暖暖的",
+            "correct": false
+          },
+          {
+            "text": "欢喜",
+            "correct": true
+          }
+        ],
+        "hint": "藏不住的笑和喜悦"
+      }
+    },
+    {
+      "id": "W082",
+      "word": "舒畅",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "身心都畅通舒服，没有堵住的地方",
+      "example": "考完最后一门走出考场，阳光正好，微风拂面，她深吸一口气觉得整个胸口都舒畅了。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W082-scene",
+        "relation": "亲子",
+        "prompt": "画了一整个周末终于完成了参赛作品，他把画笔一扔站远了端详，那种一气呵成的舒畅让他一个人在房间里转了个圈。",
+        "options": [
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "隐忍",
+            "correct": false
+          },
+          {
+            "text": "精疲力竭",
+            "correct": false
+          },
+          {
+            "text": "舒畅",
+            "correct": true
+          }
+        ],
+        "hint": "身心畅通没堵住"
+      }
+    },
+    {
+      "id": "W083",
+      "word": "鼓舞",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "被某件事或某句话激励，内心重新燃起干劲",
+      "example": "作文被老师当范文念了，下课后好几个同学来说写得好，他心里受到了很大的鼓舞。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W083-scene",
+        "relation": "亲子",
+        "prompt": "参加演讲比赛紧张到忘词，下台后坐在角落觉得完蛋了，结果老师过来说你的开头特别抓人后面只是太紧张了，这句话让他重新燃起了希望。",
+        "options": [
+          {
+            "text": "鼓舞",
+            "correct": true
+          },
+          {
+            "text": "踏实",
+            "correct": false
+          },
+          {
+            "text": "自我否定",
+            "correct": false
+          },
+          {
+            "text": "失落",
+            "correct": false
+          }
+        ],
+        "hint": "被激励重新燃起劲"
+      }
+    },
+    {
+      "id": "W084",
+      "word": "憧憬",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "对未来美好的画面充满想象和期待",
+      "example": "一家人围在桌前讨论暑假去哪玩，他翻着旅游手册，心里装满了对大海的憧憬。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W084-scene",
+        "relation": "亲子",
+        "prompt": "姐姐考上大学要去北京了，他翻着姐姐寄回来的明信片，上面有故宫有长城，他偷偷把自己的志愿表上也填了北京的学校。",
+        "options": [
+          {
+            "text": "隔阂感",
+            "correct": false
+          },
+          {
+            "text": "暖心",
+            "correct": false
+          },
+          {
+            "text": "憧憬",
+            "correct": true
+          },
+          {
+            "text": "羞愧",
+            "correct": false
+          }
+        ],
+        "hint": "对未来画面充满想象"
+      }
+    },
+    {
+      "id": "W085",
+      "word": "乐观",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "相信事情会往好的方向发展，总能看到光明面",
+      "example": "比赛输了，队友都耷拉着脑袋，他拍拍大家说下次一定行，这种乐观把大家都带动了。",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W085-scene",
+        "relation": "亲子",
+        "prompt": "足球比赛上半场落后三个球，队员们都蔫了，他拍了拍每个人的肩膀说了句我们还有四十五分钟，然后第一个跑回了场上。",
+        "options": [
+          {
+            "text": "乐观",
+            "correct": true
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          },
+          {
+            "text": "忐忑",
+            "correct": false
+          },
+          {
+            "text": "自卑",
+            "correct": false
+          }
+        ],
+        "hint": "相信会变好看到光"
+      }
+    },
+    {
+      "id": "W086",
+      "word": "沮丧",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "事情没做成、努力白费了，心里泄气又低落",
+      "example": "准备了三个月的比赛第一轮就被淘汰了，他把装备往地上一摔蹲在地上，那一刻的沮丧比什么都重。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W086-scene",
+        "relation": "亲子",
+        "prompt": "参加了三年的数学竞赛最后一次连复赛都没进，他把所有的参考书收拾出来装进纸箱，在箱子上写了个终字。",
+        "options": [
+          {
+            "text": "自信",
+            "correct": false
+          },
+          {
+            "text": "惶恐",
+            "correct": false
+          },
+          {
+            "text": "感动",
+            "correct": false
+          },
+          {
+            "text": "沮丧",
+            "correct": true
+          }
+        ],
+        "hint": "努力白费泄气低落"
+      }
+    },
+    {
+      "id": "W087",
+      "word": "心酸",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "看到或想到某事心里猛地一酸，涌上来的难过",
+      "example": "看到别的同学家长每天接送，而自己一直是一个人走，他有时候看着校门口的热闹心里会涌上一种心酸。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W087-scene",
+        "relation": "亲子",
+        "prompt": "看到别的孩子放学都有家长接送，自己每天一个人走四十分钟回家，冬天的时候天都快黑了路灯亮了他还在路上，那盏昏黄的路灯照着他小小的影子让他觉得有点心酸。",
+        "options": [
+          {
+            "text": "被冒犯",
+            "correct": false
+          },
+          {
+            "text": "心酸",
+            "correct": true
+          },
+          {
+            "text": "鼓舞",
+            "correct": false
+          },
+          {
+            "text": "骄傲",
+            "correct": false
+          }
+        ],
+        "hint": "心里猛地一酸涌上难过"
+      }
+    },
+    {
+      "id": "W088",
+      "word": "孤独",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "不只是一个人待着，是心里没有真正的连接和懂得",
+      "example": "生日那天发了朋友圈没人点赞，他坐在空荡荡的房间里看着手机屏幕暗下去，那种孤独比一个人待着更冷。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W088-scene",
+        "relation": "亲子",
+        "prompt": "生日那天他鼓起勇气在班级群里发了邀请，最后只有两个人回复了，他在公园的长椅上把三人份的蛋糕分掉了，剩下的一个人拎回了家。",
+        "options": [
+          {
+            "text": "沮丧",
+            "correct": false
+          },
+          {
+            "text": "孤独",
+            "correct": true
+          },
+          {
+            "text": "暖暖的",
+            "correct": false
+          },
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          }
+        ],
+        "hint": "心里没有真正的连接"
+      }
+    },
+    {
+      "id": "W089",
+      "word": "空虚",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "做啥都觉得没意思，心里有个填不满的空洞",
+      "example": "追了一个学期的剧终于看完了，他突然不知道接下来该干什么，心里空落落的像被挖走了一块，这种空虚让他无所适从。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W089-scene",
+        "relation": "亲子",
+        "prompt": "暑假第一周他把所有想玩的游戏都打通关了、想追的动漫也追完了，剩下的假期忽然变得特别长，他每天醒来都不知道今天要干什么，躺在沙发上从早刷到晚，那种感受比上学的时候还难受。",
+        "options": [
+          {
+            "text": "空虚",
+            "correct": true
+          },
+          {
+            "text": "平静",
+            "correct": false
+          },
+          {
+            "text": "嫉妒",
+            "correct": false
+          },
+          {
+            "text": "宽慰",
+            "correct": false
+          }
+        ],
+        "hint": "做啥都没意思填不满"
+      }
+    },
+    {
+      "id": "W090",
+      "word": "无助",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "遇到困难却发现没人能帮自己、什么都做不了",
+      "example": "被高年级的同学堵在角落里要零花钱，四周没有老师也没有认识的人，他第一次体验到什么叫真正的无助。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W090-scene",
+        "relation": "亲子",
+        "prompt": "爸妈吵架升级砸了家里的电视，他蹲在碎玻璃旁边不知道该先扫玻璃还是先去拉架，手机通讯录翻了一遍没有一个能打的号码。",
+        "options": [
+          {
+            "text": "放松",
+            "correct": false
+          },
+          {
+            "text": "无助",
+            "correct": true
+          },
+          {
+            "text": "猜忌",
+            "correct": false
+          },
+          {
+            "text": "无忧无虑",
+            "correct": false
+          }
+        ],
+        "hint": "没人能帮什么都做不了"
+      }
+    },
+    {
+      "id": "W091",
+      "word": "疲惫",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "身心都被透支了，只想躺平什么也不管",
+      "example": "连着熬了三天的夜赶作业和复习，他在课堂上眼皮打架、头都抬不起来，那种疲惫已经超出了困的范畴。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W091-scene",
+        "relation": "亲子",
+        "prompt": "期末连着会考连着课外班连着比赛，她已经连续一个月没有一天休息了，在公交车上站着都能睡着，到家之后鞋都没脱就倒在沙发上。",
+        "options": [
+          {
+            "text": "疲惫",
+            "correct": true
+          },
+          {
+            "text": "喜悦",
+            "correct": false
+          },
+          {
+            "text": "孤寂",
+            "correct": false
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          }
+        ],
+        "hint": "身心透支只想躺平"
+      }
+    },
+    {
+      "id": "W092",
+      "word": "伤感",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "被某些事物触动，心里泛起淡淡忧伤和怀念",
+      "example": "毕业那天大家在校门口说再见，他看着空荡荡的教室和散落的纸屑，心里涌起一种说不出的伤感。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W092-scene",
+        "relation": "亲子",
+        "prompt": "搬家收拾房间翻到了六年级毕业照，照片上的人有一半已经叫不上名字了，他把照片夹进日记本里，在那一页只写了两个字：回不去了。",
+        "options": [
+          {
+            "text": "伤感",
+            "correct": true
+          },
+          {
+            "text": "轻快",
+            "correct": false
+          },
+          {
+            "text": "依恋",
+            "correct": false
+          },
+          {
+            "text": "羞耻感",
+            "correct": false
+          }
+        ],
+        "hint": "被触动泛起淡淡忧伤"
+      }
+    },
+    {
+      "id": "W093",
+      "word": "遗憾",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "「要是当时……就好了」的可惜和无奈",
+      "example": "最好的朋友转学前他因为闹别扭没说再见，后来才知道那可能是最后一面，这件事成了他心里永远的遗憾。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W093-scene",
+        "relation": "亲子",
+        "prompt": "最好的朋友要转学去另一个城市了，临走前的那一周他们每天放学都多走一站路，想把能说的话都说完，但最后那天还是有很多话没来得及。",
+        "options": [
+          {
+            "text": "遗憾",
+            "correct": true
+          },
+          {
+            "text": "隔阂感",
+            "correct": false
+          },
+          {
+            "text": "被关爱",
+            "correct": false
+          },
+          {
+            "text": "开心",
+            "correct": false
+          }
+        ],
+        "hint": "要是当时就好的可惜"
+      }
+    },
+    {
+      "id": "W094",
+      "word": "失望",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "期望的事没发生或没达到，心里凉了半截",
+      "example": "答应带他去动物园的妈妈临时说要加班，他看着收拾好的小背包慢慢放回去，那眼神里的失望比哭还让人难受。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W094-scene",
+        "relation": "亲子",
+        "prompt": "爸爸答应了带他去科技馆，已经食言了三次，这个周末又说要加班，他看着提前收拾好的背包没有哭没有闹只是默默放了回去。",
+        "options": [
+          {
+            "text": "感恩",
+            "correct": false
+          },
+          {
+            "text": "踏实",
+            "correct": false
+          },
+          {
+            "text": "消沉",
+            "correct": false
+          },
+          {
+            "text": "失望",
+            "correct": true
+          }
+        ],
+        "hint": "期望没成心里凉半截"
+      }
+    },
+    {
+      "id": "W095",
+      "word": "消沉",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "情绪持续往下掉，对平时喜欢的事也提不起劲",
+      "example": "连续几次考试都不理想，他不再跟同学说话了，下课就趴在桌上，那种消沉让老师都有些担心了。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W095-scene",
+        "relation": "亲子",
+        "prompt": "连续几次大考都不理想，班主任找他谈话说这样下去重点高中很难了，从那以后他下课不跟人说话了，上课也开始趴桌。",
+        "options": [
+          {
+            "text": "闷闷不乐",
+            "correct": false
+          },
+          {
+            "text": "振奋",
+            "correct": false
+          },
+          {
+            "text": "消沉",
+            "correct": true
+          },
+          {
+            "text": "相信",
+            "correct": false
+          }
+        ],
+        "hint": "持续往下掉提不起劲"
+      }
+    },
+    {
+      "id": "W096",
+      "word": "沉闷",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "气氛很重很压抑，心情跟着沉下去不想动",
+      "example": "饭桌上爸妈都沉着脸不说话，他扒拉着碗里的饭也不敢吭声，空气里全是沉闷。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W096-scene",
+        "relation": "亲子",
+        "prompt": "饭桌上爸妈谁也不理谁，碗筷碰撞的声音比说话声还大，孩子低头扒饭不敢看任何人的眼睛。",
+        "options": [
+          {
+            "text": "沉闷",
+            "correct": true
+          },
+          {
+            "text": "被听见",
+            "correct": false
+          },
+          {
+            "text": "舒畅",
+            "correct": false
+          },
+          {
+            "text": "羞耻",
+            "correct": false
+          }
+        ],
+        "hint": "气氛很重跟着沉下去"
+      }
+    },
+    {
+      "id": "W097",
+      "word": "落寞",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "热闹散去的冷清，一个人时涌上来的孤单感",
+      "example": "热闹的生日派对结束了客人都走了，他一个人收拾满地的彩带和纸盘，突然涌上来一阵落寞。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W097-scene",
+        "relation": "亲子",
+        "prompt": "热闹的亲戚聚会散场了，客人一个一个走了，最后只剩下满客厅的空杯子和瓜子壳，他收拾的时候忽然觉得客厅太大了。",
+        "options": [
+          {
+            "text": "被听见",
+            "correct": false
+          },
+          {
+            "text": "落寞",
+            "correct": true
+          },
+          {
+            "text": "气恼",
+            "correct": false
+          },
+          {
+            "text": "感动",
+            "correct": false
+          }
+        ],
+        "hint": "热闹散去后的冷清孤单"
+      }
+    },
+    {
+      "id": "W098",
+      "word": "迷茫",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "看不清方向、不知道往哪走、也不知道该怎么办",
+      "example": "马上就要填中考志愿了，他不知道自己到底喜欢什么擅长什么，这种迷茫让他每天晚上都睡不着。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W098-scene",
+        "relation": "亲子",
+        "prompt": "还有不到一个月就要选科了，他不知道自己到底擅长什么喜欢什么，爸妈说的和自己想的完全不一样，他每天晚上躺在床上盯着天花板到凌晨。",
+        "options": [
+          {
+            "text": "脆弱",
+            "correct": false
+          },
+          {
+            "text": "舒服",
+            "correct": false
+          },
+          {
+            "text": "迷茫",
+            "correct": true
+          },
+          {
+            "text": "信任",
+            "correct": false
+          }
+        ],
+        "hint": "看不清方向不知咋办"
+      }
+    },
+    {
+      "id": "W099",
+      "word": "被忽略",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "明明在那却被当成空气，存在和感受都没被看见",
+      "example": "跟爸妈说了三次这次画画比赛拿了奖，他们都在看手机随口嗯了一声，他默默回房间把奖状塞进抽屉，那种被忽略的感觉比被骂还难受。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W099-scene",
+        "relation": "亲子",
+        "prompt": "跟妈妈说了三次下周有家长会，她每次都说知道了知道了，家长会那天教室里坐满了别人家的家长，他的位子旁边一直空着。",
+        "options": [
+          {
+            "text": "轻松",
+            "correct": false
+          },
+          {
+            "text": "开心",
+            "correct": false
+          },
+          {
+            "text": "被忽略",
+            "correct": true
+          },
+          {
+            "text": "发火",
+            "correct": false
+          }
+        ],
+        "hint": "被当空气没被看见"
+      }
+    },
+    {
+      "id": "W100",
+      "word": "恼怒",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "被惹到了，怒气冲冲、绷不住想发作",
+      "example": "弟弟又偷穿他的新球鞋还踩了一脚泥，他捏着拳头咬着牙，整张脸涨得通红全是被压制住的恼怒。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W100-scene",
+        "relation": "亲子",
+        "prompt": "和弟弟玩大富翁输了一晚上，最后一局眼看要翻盘弟弟却说规则改了不算，他把棋盘一掀站起来指着弟弟的鼻子说你耍赖。",
+        "options": [
+          {
+            "text": "自卑",
+            "correct": false
+          },
+          {
+            "text": "暖心",
+            "correct": false
+          },
+          {
+            "text": "踏实",
+            "correct": false
+          },
+          {
+            "text": "恼怒",
+            "correct": true
+          }
+        ],
+        "hint": "被惹到怒气冲冲想发作"
+      }
+    },
+    {
+      "id": "W101",
+      "word": "憋屈",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "有话说不出、有气发不出，闷在心里说不清的委屈",
+      "example": "明明是被冤枉偷了同学的文具，但老师说拿了就拿了别狡辩，他张了张嘴又闭上，那种憋屈能把人肺都气炸。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W101-scene",
+        "relation": "亲子",
+        "prompt": "明明是同学先挑衅的，老师进来刚好看到他还手那一幕，不由分说让他写检讨，他把检讨写了三遍又撕了三遍，最后趴在桌上把笔折断了好几根。",
+        "options": [
+          {
+            "text": "被接纳",
+            "correct": false
+          },
+          {
+            "text": "憋屈",
+            "correct": true
+          },
+          {
+            "text": "欣慰",
+            "correct": false
+          },
+          {
+            "text": "脆弱",
+            "correct": false
+          }
+        ],
+        "hint": "有气发不出说不清的冤"
+      }
+    },
+    {
+      "id": "W102",
+      "word": "怨恨",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里憋着对某人长期积累的不满和愤怒",
+      "example": "从小妈妈就偏心弟弟，什么东西都给弟弟最好的，他嘴上不说心里却积累了一层又一层的怨恨。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W102-scene",
+        "relation": "亲子",
+        "prompt": "从小妈妈就比较偏心妹妹，同样的错他挨打妹妹只被说两句，他长大了不说但每次回家看到妹妹跟妈妈撒娇，心里的那道口子就会被重新扯开。",
+        "options": [
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "疲惫",
+            "correct": false
+          },
+          {
+            "text": "怨恨",
+            "correct": true
+          }
+        ],
+        "hint": "憋着长期积累的不满"
+      }
+    },
+    {
+      "id": "W103",
+      "word": "挫败",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "努力以后还是没成，泄气又怀疑自己到底行不行",
+      "example": "自己组装的小机器人怎么调试都走不直，他把螺丝刀一扔坐在地上，被强烈的挫败感包围着。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W103-scene",
+        "relation": "亲子",
+        "prompt": "准备了三个月想考钢琴六级，练到最后手指都破皮了，结果考试那天太紧张弹到一半就忘了谱子，他从考场出来把琴谱扔进了垃圾桶。",
+        "options": [
+          {
+            "text": "畅快",
+            "correct": false
+          },
+          {
+            "text": "满足",
+            "correct": false
+          },
+          {
+            "text": "挫败",
+            "correct": true
+          },
+          {
+            "text": "心寒",
+            "correct": false
+          }
+        ],
+        "hint": "努力未果泄气怀疑自己"
+      }
+    },
+    {
+      "id": "W104",
+      "word": "不满",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "觉得现状不够好、不如预期，心里有意见",
+      "example": "说好了周末可以看半小时电视，结果作业做完了又被加码，他没吭声但眼里的不满谁都看得出来。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W104-scene",
+        "relation": "亲子",
+        "prompt": "班级评优的名单出来了，明明各方面表现都比入选的同学好，却因为是第一次参加没有入选，放学后他把通知书揉成纸团丢了又捡回来。",
+        "options": [
+          {
+            "text": "不满",
+            "correct": true
+          },
+          {
+            "text": "累累的",
+            "correct": false
+          },
+          {
+            "text": "快乐",
+            "correct": false
+          },
+          {
+            "text": "乐观",
+            "correct": false
+          }
+        ],
+        "hint": "觉得不够好心里有意见"
+      }
+    },
+    {
+      "id": "W105",
+      "word": "暴躁",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "情绪开关变得特别敏感，一点就炸",
+      "example": "最近不知道怎么了，稍微不如意就想摔东西想吼人，今天因为遥控器找不到就把沙发垫全扔到地上，妈妈说他最近特别暴躁。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W105-scene",
+        "relation": "亲子",
+        "prompt": "最近不知道怎么了，妈妈说一句他顶一句，老师留作业他把本子往地上摔，连家里的猫蹭他他都嫌烦一脚踢开，事后又躺在床上后悔得捶床。",
+        "options": [
+          {
+            "text": "憧憬",
+            "correct": false
+          },
+          {
+            "text": "宁静",
+            "correct": false
+          },
+          {
+            "text": "闷闷的",
+            "correct": false
+          },
+          {
+            "text": "暴躁",
+            "correct": true
+          }
+        ],
+        "hint": "情绪开关敏感一点就炸"
+      }
+    },
+    {
+      "id": "W106",
+      "word": "嫉妒",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "看到别人有而自己没有时，心里酸溜溜的不平衡",
+      "example": "妈妈夸隔壁孩子成绩好又懂事，他刷着碗把水龙头开到最大假装听不见，心里的嫉妒快从嗓子眼冒出来了。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W106-scene",
+        "relation": "亲子",
+        "prompt": "班上评三好学生，他的好朋友票数比他高了一倍还多，好朋友转过来对他笑了笑比了个耶，他勉强挤出笑容回应但立刻就把脸转过去了。",
+        "options": [
+          {
+            "text": "怕怕的",
+            "correct": false
+          },
+          {
+            "text": "嫉妒",
+            "correct": true
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          },
+          {
+            "text": "被尊重",
+            "correct": false
+          }
+        ],
+        "hint": "别人有自己没有心里酸"
+      }
+    },
+    {
+      "id": "W107",
+      "word": "吃醋",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "在意的人对别人好时心里泛酸、不舒服",
+      "example": "爸爸抱着妹妹讲故事的时候笑得特别开心，他站在门口看了很久没进去，心里酸溜溜的，这种吃醋让他觉得好丢脸。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W107-scene",
+        "relation": "亲子",
+        "prompt": "同桌跟他玩得最好的朋友这个学期突然跟新来的转学生形影不离，午饭也不跟他一起吃了，他端着餐盘远远看着那两个人说说笑笑，嘴里的饭越嚼越没味道。",
+        "options": [
+          {
+            "text": "吃醋",
+            "correct": true
+          },
+          {
+            "text": "被遗弃感",
+            "correct": false
+          },
+          {
+            "text": "治愈",
+            "correct": false
+          },
+          {
+            "text": "雀跃",
+            "correct": false
+          }
+        ],
+        "hint": "在意的人对别人好泛酸"
+      }
+    },
+    {
+      "id": "W108",
+      "word": "抵触",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "从心里就不想接受、不想配合，本能地抗拒",
+      "example": "爸爸又要给他报周末补习班，他把房间门锁上说我不去，那种发自骨子里的抵触让他在床上躺了一下午。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W108-scene",
+        "relation": "亲子",
+        "prompt": "爸妈又给他报了一年的数学班，他连看都没看课程表就说我不去，然后把门一锁在里面戴着耳机把声音开到最大。",
+        "options": [
+          {
+            "text": "小心翼翼",
+            "correct": false
+          },
+          {
+            "text": "骄傲",
+            "correct": false
+          },
+          {
+            "text": "抵触",
+            "correct": true
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          }
+        ],
+        "hint": "从心里不想接受本能拒"
+      }
+    },
+    {
+      "id": "W109",
+      "word": "抗拒",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "全身都在说「不要」，本能地拒绝和反抗",
+      "example": "学校组织打疫苗，他排在队伍里越排越靠后越看针头腿越软，最后躲在厕所里死活不出来，这种抗拒他自己也控制不了。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W109-scene",
+        "relation": "亲子",
+        "prompt": "学校强制要求所有女生剪短发，她在家哭了两天说宁可退学也不剪，最后妈妈陪她去找了校长。",
+        "options": [
+          {
+            "text": "抗拒",
+            "correct": true
+          },
+          {
+            "text": "困惑",
+            "correct": false
+          },
+          {
+            "text": "从容",
+            "correct": false
+          },
+          {
+            "text": "轻松",
+            "correct": false
+          }
+        ],
+        "hint": "全身说不要本能反抗"
+      }
+    },
+    {
+      "id": "W110",
+      "word": "不耐烦",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "耐心已经耗光了，一秒钟都不想再等",
+      "example": "妈妈又在唠叨衣服要叠好、书桌要收拾，他翻着白眼大声说知道了知道了，那种不耐烦已经写在脸上了。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W110-scene",
+        "relation": "亲子",
+        "prompt": "奶奶在电话里问了好几遍怎么发微信语音，教到第五遍的时候他终于忍不住拔高音量说哎呀我自己来吧。挂了之后马上后悔了。",
+        "options": [
+          {
+            "text": "平和",
+            "correct": false
+          },
+          {
+            "text": "疏离",
+            "correct": false
+          },
+          {
+            "text": "不耐烦",
+            "correct": true
+          },
+          {
+            "text": "开心",
+            "correct": false
+          }
+        ],
+        "hint": "耐心耗光一秒不想等"
+      }
+    },
+    {
+      "id": "W111",
+      "word": "被冒犯",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "感觉自己的边界被人踩了或不被尊重，心里很不舒服",
+      "example": "同学当着所有人的面笑话他脸上的痘痘，他一下子就红了脸，那种被冒犯的感觉让他差点冲上去。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W111-scene",
+        "relation": "亲子",
+        "prompt": "班里有同学开玩笑说他的家庭条件不好穿的都是地摊货，旁边一群人都笑了，他站起来的时候椅子都踢翻了。",
+        "options": [
+          {
+            "text": "被冒犯",
+            "correct": true
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          },
+          {
+            "text": "不满",
+            "correct": false
+          },
+          {
+            "text": "被重视",
+            "correct": false
+          }
+        ],
+        "hint": "边界被踩不被尊重"
+      }
+    },
+    {
+      "id": "W112",
+      "word": "焦虑",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "对不确定的未来反复担忧，坐立不安、放松不下来",
+      "example": "中考倒计时三十天，他每天晚上躺下脑子里就自动播放考砸的画面，翻来覆去直到天亮，这种焦虑已经持续了快一个月。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W112-scene",
+        "relation": "亲子",
+        "prompt": "离中考还有三十天，他每天晚上躺下脑子里就开始不受控制地想如果考砸了怎么办，越想越睡不着，黑眼圈一天比一天重。",
+        "options": [
+          {
+            "text": "治愈",
+            "correct": false
+          },
+          {
+            "text": "期待",
+            "correct": false
+          },
+          {
+            "text": "焦虑",
+            "correct": true
+          },
+          {
+            "text": "怀旧感伤",
+            "correct": false
+          }
+        ],
+        "hint": "不确定未来反复担忧"
+      }
+    },
+    {
+      "id": "W113",
+      "word": "忐忑",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里七上八下不安稳，既有担心也带点期待",
+      "example": "半夜偷偷在被窝里打电话被妈妈听见了，第二天早上妈妈什么都没说只是看着他，他心里七上八下全是忐忑。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W113-scene",
+        "relation": "亲子",
+        "prompt": "数学卷子考了58分，妈妈在厨房问考得怎么样，他把卷子折了四折塞进书包最底层，站在厨房门口进也不是退也不是，嘴里说着还行吧，手心里全是汗。",
+        "options": [
+          {
+            "text": "忐忑",
+            "correct": true
+          },
+          {
+            "text": "自责",
+            "correct": false
+          },
+          {
+            "text": "依恋",
+            "correct": false
+          },
+          {
+            "text": "愉悦",
+            "correct": false
+          }
+        ],
+        "hint": "七上八下既有担心又期待"
+      }
+    },
+    {
+      "id": "W114",
+      "word": "慌张",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "事情来得太突然，手忙脚乱、脑子跟不上",
+      "example": "起床发现闹钟没响已经迟到半小时了，他一边穿裤子一边找书包，整个人慌慌张张跑出家门的样子特别滑稽。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W114-scene",
+        "relation": "亲子",
+        "prompt": "早上起床发现闹钟没响已经迟到半小时，他一边套校服一边找作业本一边往嘴里塞面包，冲出门的时候脚上还穿着拖鞋。",
+        "options": [
+          {
+            "text": "好奇",
+            "correct": false
+          },
+          {
+            "text": "讨好",
+            "correct": false
+          },
+          {
+            "text": "慌张",
+            "correct": true
+          },
+          {
+            "text": "信任",
+            "correct": false
+          }
+        ],
+        "hint": "来得突然手忙脚乱"
+      }
+    },
+    {
+      "id": "W115",
+      "word": "惶恐",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里又怕又不安，感觉有什么危险正在靠近",
+      "example": "晚上一个人走小巷子回家，背后好像有脚步声又不敢回头看，他越走越快最后跑起来，心里的惶恐让他汗毛都竖起来了。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W115-scene",
+        "relation": "亲子",
+        "prompt": "走夜路回家的时候后面有几个骑摩托的年轻人一直在按喇叭，他不敢回头越走越快最后跑起来，冲进楼道的时候整个人都在发抖。",
+        "options": [
+          {
+            "text": "惶恐",
+            "correct": true
+          },
+          {
+            "text": "自卑",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "被接纳",
+            "correct": false
+          }
+        ],
+        "hint": "又怕又不安危险在靠近"
+      }
+    },
+    {
+      "id": "W116",
+      "word": "自卑",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "总觉得自己不如别人，不敢抬头、不敢说话",
+      "example": "小组讨论的时候别人都侃侃而谈，他嘴巴张了又合不敢说话，他觉得自己的观点太幼稚说出来会被笑话，这种自卑让他越来越沉默。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W116-scene",
+        "relation": "亲子",
+        "prompt": "其他同学都有特长展示有人弹琴有人跳舞有人画画，轮到他只能站在那里挠头说我会打游戏，下面的笑声让他恨不得立刻消失。",
+        "options": [
+          {
+            "text": "自卑",
+            "correct": true
+          },
+          {
+            "text": "鼓舞",
+            "correct": false
+          },
+          {
+            "text": "羞愧",
+            "correct": false
+          },
+          {
+            "text": "被重视",
+            "correct": false
+          }
+        ],
+        "hint": "觉得自己不如别人"
+      }
+    },
+    {
+      "id": "W117",
+      "word": "羞耻",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "觉得自己很糟糕不够好、想把自己藏起来的深层难受",
+      "example": "期末考试作弊被当场抓到，全班几十双眼睛刷地看过来，他觉得自己好像被扒光了扔在操场中央，那种羞耻让他想立刻消失。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W117-scene",
+        "relation": "亲子",
+        "prompt": "考试作弊被巡考当场抓到没收了卷子，全考场几十双眼睛刷地看过来，他觉得自己好像被扒光了站在聚光灯下。",
+        "options": [
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          },
+          {
+            "text": "羞耻",
+            "correct": true
+          },
+          {
+            "text": "安心",
+            "correct": false
+          },
+          {
+            "text": "慌张",
+            "correct": false
+          }
+        ],
+        "hint": "觉得自己糟糕想藏起来"
+      }
+    },
+    {
+      "id": "W118",
+      "word": "担忧",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "为还没发生的事反复琢磨最坏的可能、放不下心",
+      "example": "奶奶住院了，虽然爸妈说没什么大事，但他每晚睡前都对着窗外许愿，担忧的情绪让他变得特别安静。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W118-scene",
+        "relation": "亲子",
+        "prompt": "奶奶最近一直说胸口不舒服，虽然检查还没出结果，但他每天晚上睡觉前都会对着窗外小声说一句保佑奶奶没事。",
+        "options": [
+          {
+            "text": "担忧",
+            "correct": true
+          },
+          {
+            "text": "软软的安心",
+            "correct": false
+          },
+          {
+            "text": "安稳",
+            "correct": false
+          },
+          {
+            "text": "内疚",
+            "correct": false
+          }
+        ],
+        "hint": "反复琢磨最坏可能"
+      }
+    },
+    {
+      "id": "W119",
+      "word": "恐惧",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "面对真实的或想象中的危险时强烈的想逃",
+      "example": "邻居家的狗挣脱绳子朝他冲过来，他浑身僵硬闭上眼睛，那一刹那的恐惧让他的心脏差点停了。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W119-scene",
+        "relation": "亲子",
+        "prompt": "在野外露营的晚上听到帐篷外面有窸窸窣窣的声音越来越近，他整个人缩在睡袋里连呼吸都不敢大声。",
+        "options": [
+          {
+            "text": "敬畏",
+            "correct": false
+          },
+          {
+            "text": "反感",
+            "correct": false
+          },
+          {
+            "text": "温暖",
+            "correct": false
+          },
+          {
+            "text": "恐惧",
+            "correct": true
+          }
+        ],
+        "hint": "面对危险强烈想逃"
+      }
+    },
+    {
+      "id": "W120",
+      "word": "紧绷",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "像一根拉满的弦，任何一点刺激都可能让它断掉",
+      "example": "爸妈离婚后的几个月他在学校假装没事，但肩膀总是耸着眉头一直皱着，这种持续的紧绷让他觉得自己快断了。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W120-scene",
+        "relation": "亲子",
+        "prompt": "妈妈给他报了三门竞赛，每天晚上写完学校作业还有额外的卷子要刷，周末也被排满了。他已经连续两周没在十二点前睡过，今天吃晚饭的时候筷子夹着菜停在半空，妈妈喊了他三声他才回过神。",
+        "options": [
+          {
+            "text": "被冒犯",
+            "correct": false
+          },
+          {
+            "text": "雀跃",
+            "correct": false
+          },
+          {
+            "text": "紧绷",
+            "correct": true
+          },
+          {
+            "text": "被尊重",
+            "correct": false
+          }
+        ],
+        "hint": "像拉满的弦随时断"
+      }
+    },
+    {
+      "id": "W121",
+      "word": "震撼",
+      "tendency": "中性",
+      "strength": "2",
+      "meaning": "被强大的冲击力击中，内心翻江倒海、需要时间消化",
+      "example": "跟着爸妈去山区助学，看到同龄孩子要走两小时山路上学，他的内心受到了极大的震撼。",
+      "body": [
+        "眉心微皱",
+        "观察中"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W121-scene",
+        "relation": "亲子",
+        "prompt": "学校组织看天宫课堂直播，航天员在太空舱里飘着做实验把乒乓球放进水里球被水膜包住的画面，整个教室鸦雀无声。",
+        "options": [
+          {
+            "text": "诧异",
+            "correct": false
+          },
+          {
+            "text": "震撼",
+            "correct": true
+          },
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "好奇",
+            "correct": false
+          }
+        ],
+        "hint": "被冲击力击中翻江倒海"
+      }
+    },
+    {
+      "id": "W122",
+      "word": "诧异",
+      "tendency": "中性",
+      "strength": "2",
+      "meaning": "看到出乎意料的事，脑子一时转不过弯来",
+      "example": "平时从不举手的同学这次抢着回答问题，全班都瞪大了眼睛，满教室都是诧异。",
+      "body": [
+        "眉心微皱",
+        "观察中"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W122-scene",
+        "relation": "亲子",
+        "prompt": "平时最佛系的语文老师在运动会上报了教师百米跑，发令枪一响她第一个冲出去的爆发力让全班都站了起来。",
+        "options": [
+          {
+            "text": "脆弱",
+            "correct": false
+          },
+          {
+            "text": "固执",
+            "correct": false
+          },
+          {
+            "text": "吃醋",
+            "correct": false
+          },
+          {
+            "text": "诧异",
+            "correct": true
+          }
+        ],
+        "hint": "出乎意料脑子转不过"
+      }
+    },
+    {
+      "id": "W123",
+      "word": "错愕",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "注意力被猛地拽住，震惊到说不出话",
+      "example": "最好的朋友突然说绝交，她愣在原地好久都没反应过来，脸上茫然的样子全是错愕。",
+      "body": [
+        "停一下",
+        "说不清"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W123-scene",
+        "relation": "亲子",
+        "prompt": "正在开班会班主任突然宣布两个同学下个月要移民了，那两个同学自己也愣住了，全班安静了十秒钟。",
+        "options": [
+          {
+            "text": "讨好",
+            "correct": false
+          },
+          {
+            "text": "自信",
+            "correct": false
+          },
+          {
+            "text": "错愕",
+            "correct": true
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          }
+        ],
+        "hint": "被猛地拽住说不出话"
+      }
+    },
+    {
+      "id": "W124",
+      "word": "茫然",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "大脑一片空白，不知道发生了什么、该怎么办",
+      "example": "爸妈突然说可能要去外地工作把他一个人留在奶奶家，他愣在原地张了张嘴又闭上，脸上一片茫然。",
+      "body": [
+        "眉心微皱",
+        "观察中"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W124-scene",
+        "relation": "亲子",
+        "prompt": "期末成绩单下来，本来稳稳重点高中的排名一下子掉了五十名，他拿着成绩单站在走廊里不知道该往哪个方向走。",
+        "options": [
+          {
+            "text": "兴奋",
+            "correct": false
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          },
+          {
+            "text": "自卑",
+            "correct": false
+          },
+          {
+            "text": "茫然",
+            "correct": true
+          }
+        ],
+        "hint": "大脑空白不知怎么办"
+      }
+    },
+    {
+      "id": "W125",
+      "word": "困惑",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "想不明白、脑子里一团乱麻，理不出头绪",
+      "example": "好朋友忽然不理他了，他想了三天三夜都没想明白自己到底做错了什么，越想越困惑。",
+      "body": [
+        "说不清",
+        "停一下"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W125-scene",
+        "relation": "亲子",
+        "prompt": "妈妈嘴上说考试成绩不重要尽力就好，可每次他考了前五妈妈就问谁是第一、差几分，考了前十就不怎么说话。他实在搞不懂到底要考多少分妈妈才算满意。",
+        "options": [
+          {
+            "text": "困惑",
+            "correct": true
+          },
+          {
+            "text": "暖暖的",
+            "correct": false
+          },
+          {
+            "text": "舒服",
+            "correct": false
+          },
+          {
+            "text": "讨厌",
+            "correct": false
+          }
+        ],
+        "hint": "想不明白一团乱麻"
+      }
+    },
+    {
+      "id": "W126",
+      "word": "疑惑",
+      "tendency": "中性",
+      "strength": "2",
+      "meaning": "心里有疑问，觉得哪里不太对但又说不上来",
+      "example": "试卷发下来有道题被扣了分，他算了又算觉得没算错，拿着卷子去找老师时脸上全是疑惑。",
+      "body": [
+        "发愣",
+        "呼吸放慢"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W126-scene",
+        "relation": "亲子",
+        "prompt": "家里经济条件明明一般，但每次说没钱的时候都能拿出钱来，他开始怀疑有些事大人没告诉他，但又不知道该怎么问。",
+        "options": [
+          {
+            "text": "吃惊",
+            "correct": false
+          },
+          {
+            "text": "疑惑",
+            "correct": true
+          },
+          {
+            "text": "平和",
+            "correct": false
+          },
+          {
+            "text": "愉悦",
+            "correct": false
+          }
+        ],
+        "hint": "觉得不对又说不上来"
+      }
+    },
+    {
+      "id": "W127",
+      "word": "意外",
+      "tendency": "中性",
+      "strength": "2",
+      "meaning": "发生了完全没想到的事，打乱了原本的预期",
+      "example": "一直以为严肃的数学老师私下居然会弹吉他，全班在元旦晚会上听到他弹唱的时候，空气里弥漫的全是意外。",
+      "body": [
+        "说不清",
+        "停一下"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W127-scene",
+        "relation": "亲子",
+        "prompt": "爸爸从来不下厨房，结果母亲节那天系着围裙端出了一盘糖醋排骨，虽然有点糊，但全家人都觉得看到了不一样的爸爸。",
+        "options": [
+          {
+            "text": "意外",
+            "correct": true
+          },
+          {
+            "text": "惶恐",
+            "correct": false
+          },
+          {
+            "text": "羡慕",
+            "correct": false
+          },
+          {
+            "text": "心里发沉",
+            "correct": false
+          }
+        ],
+        "hint": "完全没想到打乱预期"
+      }
+    },
+    {
+      "id": "W128",
+      "word": "震惊",
+      "tendency": "中性",
+      "strength": "2",
+      "meaning": "被极大的冲击震住了，需要停下来消化",
+      "example": "同桌一直说自己家里很穷，直到有一天大家看到司机开着豪车来接她，教室里安静得能听见针掉在地上，每个人脸上都是还没消化完的震惊。",
+      "body": [
+        "呼吸放慢",
+        "发愣"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W128-scene",
+        "relation": "亲子",
+        "prompt": "班群里有人发了凌晨三点老师还在批改作业的截图，所有潜水的同学都被炸了出来，排了一整排的震惊脸。",
+        "options": [
+          {
+            "text": "意外",
+            "correct": false
+          },
+          {
+            "text": "排斥",
+            "correct": false
+          },
+          {
+            "text": "发火",
+            "correct": false
+          },
+          {
+            "text": "震惊",
+            "correct": true
+          }
+        ],
+        "hint": "被极大冲击震住了"
+      }
+    },
+    {
+      "id": "W129",
+      "word": "不知所措",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "面对突发状况完全不知道该怎么办、手忙脚乱",
+      "example": "妹妹在超市里突然大哭，周围的人都看过来，他急得满脸通红完全不知所措。",
+      "body": [
+        "发愣",
+        "呼吸放慢"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W129-scene",
+        "relation": "亲子",
+        "prompt": "妈妈在厨房切菜切到了手血流不止，弟弟在旁边吓得大哭，他拿着手机按拨号键的手一直在抖不知道该打120还是先找爸爸。",
+        "options": [
+          {
+            "text": "挫败",
+            "correct": false
+          },
+          {
+            "text": "暖洋洋",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          },
+          {
+            "text": "不知所措",
+            "correct": true
+          }
+        ],
+        "hint": "突发状况完全不知咋办"
+      }
+    },
+    {
+      "id": "W130",
+      "word": "反感",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "从心里不喜欢不认同，本能地想推开和远离",
+      "example": "同学在背后说另一个人的坏话还拉他一起，他摇摇头走开了，心里涌起强烈的反感。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W130-scene",
+        "relation": "亲子",
+        "prompt": "过年亲戚聚会，姨父又拿他跟表哥比成绩，说他不如表哥用功。他筷子一放说了句我去下洗手间，在走廊站了很久，那种被拿来当众比较的滋味让他从胃里往上翻。",
+        "options": [
+          {
+            "text": "甜甜的",
+            "correct": false
+          },
+          {
+            "text": "满足",
+            "correct": false
+          },
+          {
+            "text": "落寞",
+            "correct": false
+          },
+          {
+            "text": "反感",
+            "correct": true
+          }
+        ],
+        "hint": "不喜欢不认同想远离"
+      }
+    },
+    {
+      "id": "W131",
+      "word": "厌烦",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "对重复出现的人或事感到腻了、不想再应付",
+      "example": "每天放学都有做不完的试卷，他把笔一扔趴到桌上，那种厌烦已经憋了很久了。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W131-scene",
+        "relation": "亲子",
+        "prompt": "每天晚上同样的题重复做，同样的公式反复套，他在卷子边上画了一排火柴人全都在翻白眼，最后一个火柴人在上吊。",
+        "options": [
+          {
+            "text": "厌烦",
+            "correct": true
+          },
+          {
+            "text": "幸福",
+            "correct": false
+          },
+          {
+            "text": "高兴",
+            "correct": false
+          },
+          {
+            "text": "悔恨",
+            "correct": false
+          }
+        ],
+        "hint": "重复出现腻了不想应付"
+      }
+    },
+    {
+      "id": "W132",
+      "word": "厌倦",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "对长期重复的人和事感到疲劳、提不起精神",
+      "example": "报了太多的课外班没有一天休息，周六早上他躺在床上一动不动，对这一切感到深深的厌倦。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W132-scene",
+        "relation": "亲子",
+        "prompt": "周六早上被闹钟叫醒又要去补课，他盯着天花板看了十分钟，然后慢慢把手机里所有的学习APP都删了。",
+        "options": [
+          {
+            "text": "小心翼翼",
+            "correct": false
+          },
+          {
+            "text": "厌倦",
+            "correct": true
+          },
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          },
+          {
+            "text": "满足",
+            "correct": false
+          }
+        ],
+        "hint": "长期重复疲劳提不起劲"
+      }
+    },
+    {
+      "id": "W133",
+      "word": "排斥",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "下意识想把某人或某事推走，不想有任何接触",
+      "example": "妈妈给他报了个陌生的夏令营，他连介绍都不想听就在客厅大声喊我不去，那种排斥是发自本能的。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W133-scene",
+        "relation": "亲子",
+        "prompt": "爸妈说要二胎之后一直在催他表态，他把玩具一件一件搬到房间中央说要分家，然后抱着最喜欢的变形金刚躲进了衣柜。",
+        "options": [
+          {
+            "text": "兴奋",
+            "correct": false
+          },
+          {
+            "text": "排斥",
+            "correct": true
+          },
+          {
+            "text": "轻快",
+            "correct": false
+          },
+          {
+            "text": "自责",
+            "correct": false
+          }
+        ],
+        "hint": "下意识想推开不接触"
+      }
+    },
+    {
+      "id": "W134",
+      "word": "被重视",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "被人在意、被看重，感觉自己是有分量的",
+      "example": "班里选节目，老师说你的意见很重要，他第一次感到自己真的被重视了。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W134-scene",
+        "relation": "亲子",
+        "prompt": "学校选合唱团指挥，音乐老师专门找到他问你想不想试试，他第一次觉得自己的声音是被需要的。",
+        "options": [
+          {
+            "text": "被重视",
+            "correct": true
+          },
+          {
+            "text": "满足",
+            "correct": false
+          },
+          {
+            "text": "伤感",
+            "correct": false
+          },
+          {
+            "text": "胆小",
+            "correct": false
+          }
+        ],
+        "hint": "被在意感觉自己有分量"
+      }
+    },
+    {
+      "id": "W135",
+      "word": "被尊重",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "自己的意见和边界被认真对待，感到有尊严",
+      "example": "他想报美术班，爸妈没有直接否定，而是认真听他说完理由，他觉得自己被尊重了。",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W135-scene",
+        "relation": "亲子",
+        "prompt": "孩子说不想学钢琴想学架子鼓，爸妈没有立刻反对，而是带他去乐器行把两种都试了一遍，最后让他自己决定。",
+        "options": [
+          {
+            "text": "被尊重",
+            "correct": true
+          },
+          {
+            "text": "感恩",
+            "correct": false
+          },
+          {
+            "text": "麻木",
+            "correct": false
+          },
+          {
+            "text": "累累的",
+            "correct": false
+          }
+        ],
+        "hint": "被认真对待有尊严"
+      }
+    },
+    {
+      "id": "W136",
+      "word": "被接纳",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "真实的自己被看见、被允许做自己、不被评判",
+      "example": "打碎了妈妈心爱的花瓶，他没有被骂，而是被轻轻抱住说人没事就好，他感到深深被接纳。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W136-scene",
+        "relation": "亲子",
+        "prompt": "他喜欢跳芭蕾，班上男生都笑他娘娘腔。有一天他在客厅练旋转被爸爸撞见了，他僵在原地以为会被说，爸爸却搬了把椅子坐下来看完了整段，末了说了句转得挺稳的。",
+        "options": [
+          {
+            "text": "疏离感",
+            "correct": false
+          },
+          {
+            "text": "被接纳",
+            "correct": true
+          },
+          {
+            "text": "骄傲",
+            "correct": false
+          },
+          {
+            "text": "慢性疲惫",
+            "correct": false
+          }
+        ],
+        "hint": "被看见被允许做自己"
+      }
+    },
+    {
+      "id": "W137",
+      "word": "被听见",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "话语真正被接收到、被理解，而不只是被应付过去",
+      "example": "跟爸爸说不想学奥数了，爸爸没有讲道理而是先问为什么，那一下他觉得自己被听见了。",
+      "body": [
+        "身体轻",
+        "眼睛亮"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W137-scene",
+        "relation": "亲子",
+        "prompt": "开家庭会议的时候，大人正在激烈讨论暑假安排，他举手小声说了自己的想法，全桌突然安静下来认真听他讲完。",
+        "options": [
+          {
+            "text": "快乐",
+            "correct": false
+          },
+          {
+            "text": "煎熬",
+            "correct": false
+          },
+          {
+            "text": "被听见",
+            "correct": true
+          },
+          {
+            "text": "愧疚",
+            "correct": false
+          }
+        ],
+        "hint": "话语被接到被理解"
+      }
+    },
+    {
+      "id": "W138",
+      "word": "被关爱",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "感受到了别人真心的关心和呵护",
+      "example": "住校第一周吃不惯食堂，妈妈周末带来满满一保温桶的红烧肉，他鼻子一酸感到被深深关爱着。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W138-scene",
+        "relation": "亲子",
+        "prompt": "体育课跑太快摔破了膝盖，好朋友二话不说搀着他去了医务室，还帮他记了一下午的课堂笔记，放学时塞到他手里的时候本子上还有一张止痛贴。",
+        "options": [
+          {
+            "text": "甜蜜蜜",
+            "correct": false
+          },
+          {
+            "text": "被关爱",
+            "correct": true
+          },
+          {
+            "text": "委屈",
+            "correct": false
+          },
+          {
+            "text": "被控制",
+            "correct": false
+          }
+        ],
+        "hint": "感受到真心关心呵护"
+      }
+    },
+    {
+      "id": "W139",
+      "word": "被包容",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "做错事或不够好时仍被接纳，没有被推开",
+      "example": "考试考砸了，爸妈没有一句指责，只说下次努力就好，他感到一种落地的被包容。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W139-scene",
+        "relation": "亲子",
+        "prompt": "他这已经是第三次忘带钥匙把自己锁门外了，打电话给妈妈的时候声音小得几乎听不见。妈妈骑着电动车赶回来，把备用钥匙塞他手里，叹了口气却揉了揉他的头发说下次挂脖子上。",
+        "options": [
+          {
+            "text": "僵硬",
+            "correct": false
+          },
+          {
+            "text": "被包容",
+            "correct": true
+          },
+          {
+            "text": "雀跃",
+            "correct": false
+          },
+          {
+            "text": "精疲力竭",
+            "correct": false
+          }
+        ],
+        "hint": "做错了仍被接纳"
+      }
+    },
+    {
+      "id": "W140",
+      "word": "笃定",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "心里有底不犹豫，清楚自己要什么、往哪走",
+      "example": "纠结了很久终于决定选文科，填志愿表的那一刻他的手没有抖，心里是前所未有的笃定。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W140-scene",
+        "relation": "亲子",
+        "prompt": "纠结了两个月要不要艺考，在画室画完第一百张速写的时候，他放下笔对自己说我就是要走这条路。",
+        "options": [
+          {
+            "text": "笃定",
+            "correct": true
+          },
+          {
+            "text": "负罪感",
+            "correct": false
+          },
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "发紧",
+            "correct": false
+          }
+        ],
+        "hint": "心里有底不犹豫"
+      }
+    },
+    {
+      "id": "W141",
+      "word": "安然",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "内心平静安稳，像湖面无风时的宁静",
+      "example": "晚自习回家，远远看见家里亮着灯，他知道有人在等，心就变得很安然。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W141-scene",
+        "relation": "亲子",
+        "prompt": "晚上躺在床上听到客厅里爸爸在给奶奶打电话报平安，妈妈在厨房洗水果水龙头的声音断断续续，这些熟悉的声音让他觉得一切都安然无恙。",
+        "options": [
+          {
+            "text": "安然",
+            "correct": true
+          },
+          {
+            "text": "煎熬",
+            "correct": false
+          },
+          {
+            "text": "焦躁",
+            "correct": false
+          },
+          {
+            "text": "憧憬",
+            "correct": false
+          }
+        ],
+        "hint": "内心平静像无风湖面"
+      }
+    },
+    {
+      "id": "W142",
+      "word": "宽慰",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "担心的事没发生或好转了，心里石头落了地",
+      "example": "担心了好几天妈妈的体检结果，终于听到医生说没问题，他整个人都宽慰了。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W142-scene",
+        "relation": "亲子",
+        "prompt": "弟弟在小区里玩到天黑还没回来，全家找了快一个小时，他一路跑一路喊嗓子都哑了。最后在滑梯底下找到了缩成一团睡着了的弟弟，他把弟弟背回家的路上什么也没说，但脚步比刚才轻了一百倍。",
+        "options": [
+          {
+            "text": "困惑",
+            "correct": false
+          },
+          {
+            "text": "空洞",
+            "correct": false
+          },
+          {
+            "text": "治愈",
+            "correct": false
+          },
+          {
+            "text": "宽慰",
+            "correct": true
+          }
+        ],
+        "hint": "担心的事好转石头落地"
+      }
+    },
+    {
+      "id": "W143",
+      "word": "振奋",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "被激励后精神一振，重新燃起斗志和希望",
+      "example": "看到了偶像的演讲视频，困在题海里的他忽然有了力气，整个精神都振奋了起来。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W143-scene",
+        "relation": "亲子",
+        "prompt": "看到了抗疫纪录片中医护人员拼命的画面后，他在志愿表第一志愿上写下了医学院，眼神里有了从来没有过的坚定。",
+        "options": [
+          {
+            "text": "慌张",
+            "correct": false
+          },
+          {
+            "text": "煎熬",
+            "correct": false
+          },
+          {
+            "text": "憧憬",
+            "correct": false
+          },
+          {
+            "text": "振奋",
+            "correct": true
+          }
+        ],
+        "hint": "被激励重新燃起斗志"
+      }
+    },
+    {
+      "id": "W144",
+      "word": "成就感",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "完成一件有意义的事后对自己感到满意和骄傲",
+      "example": "他花了两个周末终于修好了家里那台旧收音机，拧开旋钮听到声音的那一刻，涌上心头的全是成就感。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W144-scene",
+        "relation": "亲子",
+        "prompt": "花了一个月时间背完了一整本古诗文，最后在班级飞花令比赛上拿了冠军，他捧着奖状的时候觉得那一个月的早读没有白费。",
+        "options": [
+          {
+            "text": "成就感",
+            "correct": true
+          },
+          {
+            "text": "紧张",
+            "correct": false
+          },
+          {
+            "text": "受伤",
+            "correct": false
+          },
+          {
+            "text": "平和",
+            "correct": false
+          }
+        ],
+        "hint": "做成事对自己满意骄傲"
+      }
+    },
+    {
+      "id": "W145",
+      "word": "自信",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "相信自己的能力和价值，敢说敢做不怯场",
+      "example": "以前上课从来不敢举手，这次主动上台讲了一道题，讲完掌声响起，他终于找到了自信。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W145-scene",
+        "relation": "亲子",
+        "prompt": "英语演讲比赛报名的时候她是犹豫了很久才填上名字的，决赛那天她站在聚光灯下把整篇稿子一字不差地讲完了，下台后她在后台对着镜子跟自己说你可以的。",
+        "options": [
+          {
+            "text": "被遗弃感",
+            "correct": false
+          },
+          {
+            "text": "自信",
+            "correct": true
+          },
+          {
+            "text": "紧张",
+            "correct": false
+          },
+          {
+            "text": "敬畏",
+            "correct": false
+          }
+        ],
+        "hint": "相信自己敢说敢做"
+      }
+    },
+    {
+      "id": "W146",
+      "word": "从容",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "不急不慌不赶，节奏握在自己手里的稳重",
+      "example": "这次考试前他按自己的节奏复习，不再跟同学比进度，踏进考场时步伐是从容的。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W146-scene",
+        "relation": "亲子",
+        "prompt": "别的同学都在临时抱佛脚翻笔记，他坐在考场门口闭眼深呼吸，不翻书也不跟人讨论，就安安静静地等着开门。",
+        "options": [
+          {
+            "text": "温暖",
+            "correct": false
+          },
+          {
+            "text": "无价值感",
+            "correct": false
+          },
+          {
+            "text": "脆弱",
+            "correct": false
+          },
+          {
+            "text": "从容",
+            "correct": true
+          }
+        ],
+        "hint": "不急不慌节奏在手"
+      }
+    },
+    {
+      "id": "W147",
+      "word": "感激",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "因为得到了帮助或善意，心里涌起真诚的感谢",
+      "example": "发烧那晚妈妈守在床边一夜没睡，早上醒来看着她疲惫的脸，他心里装满了感激。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W147-scene",
+        "relation": "亲子",
+        "prompt": "班主任注意到他中午总是一个人吃从家里带的冷馒头，从那以后每天多带一份菜假装自己吃不完分给他，他过了半个学期才发现老师其实每次都吃得很少。毕业那天他在贺卡上写了三页纸。",
+        "options": [
+          {
+            "text": "悲观",
+            "correct": false
+          },
+          {
+            "text": "甜甜的",
+            "correct": false
+          },
+          {
+            "text": "窘迫",
+            "correct": false
+          },
+          {
+            "text": "感激",
+            "correct": true
+          }
+        ],
+        "hint": "因得到帮助真诚感谢"
+      }
+    },
+    {
+      "id": "W148",
+      "word": "感恩",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "对获得的一切心存感谢，想用行动回报",
+      "example": "毕业典礼上回头看这六年的点点滴滴，他对每一位老师都生出了深深的感恩。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W148-scene",
+        "relation": "亲子",
+        "prompt": "支教老师在村里待了三年，临走那天全班孩子自发站在校门口站成一排，没有人指挥却一起鞠了三个躬。",
+        "options": [
+          {
+            "text": "好奇",
+            "correct": false
+          },
+          {
+            "text": "吃醋",
+            "correct": false
+          },
+          {
+            "text": "感恩",
+            "correct": true
+          },
+          {
+            "text": "心里发沉",
+            "correct": false
+          }
+        ],
+        "hint": "对获得一切心存感谢"
+      }
+    },
+    {
+      "id": "W149",
+      "word": "暖心",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "被人关心照顾时心里升起热乎乎的温度",
+      "example": "降温那天出门忘带外套，同桌二话不说脱了自己的校服外套给他，那一瞬间真暖心。",
+      "body": [
+        "嘴角松",
+        "呼吸顺"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W149-scene",
+        "relation": "亲子",
+        "prompt": "冬天体育课冻得手指发红回到教室，同桌悄悄把自己的暖手宝塞过来，上面还贴着一张字条写着给你捂捂。",
+        "options": [
+          {
+            "text": "暖心",
+            "correct": true
+          },
+          {
+            "text": "创伤感",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          },
+          {
+            "text": "不知所措",
+            "correct": false
+          }
+        ],
+        "hint": "被关心心里热乎乎"
+      }
+    },
+    {
+      "id": "W150",
+      "word": "亲密",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "跟某个人心贴心，没有距离和防备的连接",
+      "example": "跟最好的朋友躺在草地上看星星，谁都没说话，但这种沉默里的亲密比什么都珍贵。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W150-scene",
+        "relation": "亲子",
+        "prompt": "和最好的朋友合买了一个日记本，约定每天在对方的那一页写一句想说的话，这样过了整整一学期，那个本子比什么都珍贵。",
+        "options": [
+          {
+            "text": "焦虑",
+            "correct": false
+          },
+          {
+            "text": "亲密",
+            "correct": true
+          },
+          {
+            "text": "自我否定",
+            "correct": false
+          },
+          {
+            "text": "平和",
+            "correct": false
+          }
+        ],
+        "hint": "心贴心没距离的连接"
+      }
+    },
+    {
+      "id": "W151",
+      "word": "依恋",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "舍不得离开某人，想一直待在一起的深情",
+      "example": "送妈妈出差到车站，车开远的最后一刻他眼泪就下来了，这种依恋平时不好意思说。",
+      "body": [
+        "呼吸顺",
+        "嘴角松"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W151-scene",
+        "relation": "亲子",
+        "prompt": "外婆要回老家了，送到车站的时候孩子死死拽着外婆的衣角不放，车开出去很远了还站在原地挥手，回家路上一直不说话。",
+        "options": [
+          {
+            "text": "依恋",
+            "correct": true
+          },
+          {
+            "text": "恶心",
+            "correct": false
+          },
+          {
+            "text": "相信",
+            "correct": false
+          },
+          {
+            "text": "紧绷",
+            "correct": false
+          }
+        ],
+        "hint": "舍不得离开的深情"
+      }
+    },
+    {
+      "id": "W152",
+      "word": "平和",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "心里没有大起大落，稳稳当当的宁静状态",
+      "example": "放下手机在阳台给植物浇水，看着新冒出来的嫩芽，他心里涌起一种难得的平和。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W152-scene",
+        "relation": "亲子",
+        "prompt": "周末早上没有闹钟没有补习班，他自然醒后坐在窗边剥了一个橘子慢慢吃，看着楼下晨练的老人和遛狗的人，心里难得的平和。",
+        "options": [
+          {
+            "text": "茫然",
+            "correct": false
+          },
+          {
+            "text": "喜悦",
+            "correct": false
+          },
+          {
+            "text": "平和",
+            "correct": true
+          },
+          {
+            "text": "厌烦",
+            "correct": false
+          }
+        ],
+        "hint": "没有大起大落的宁静"
+      }
+    },
+    {
+      "id": "W153",
+      "word": "宁静",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "内心像静止的湖面，清澈、平静、安宁",
+      "example": "半夜醒来听见窗外细细的雨声，他裹着被子听了好久，享受这片刻的宁静。",
+      "body": [
+        "胸口暖",
+        "想靠近"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W153-scene",
+        "relation": "亲子",
+        "prompt": "睡前关了最后一盏灯，窗外的月光透过窗帘的缝隙洒在地板上，他听着远处偶尔传来的一两声狗叫，觉得世界忽然安静得只剩自己的呼吸。",
+        "options": [
+          {
+            "text": "宁静",
+            "correct": true
+          },
+          {
+            "text": "急躁",
+            "correct": false
+          },
+          {
+            "text": "充实",
+            "correct": false
+          },
+          {
+            "text": "酸楚",
+            "correct": false
+          }
+        ],
+        "hint": "内心像静止的湖面"
+      }
+    },
+    {
+      "id": "W154",
+      "word": "充实",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "时间被有意义的事填满，心里满满的满足感",
+      "example": "周六早上练琴、中午打球、下午做作业、晚上全家看电影，躺下时他感叹真是充实的一天。",
+      "body": [
+        "眼睛亮",
+        "身体轻"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W154-scene",
+        "relation": "亲子",
+        "prompt": "周六上午去当了半天图书馆志愿者帮忙整理书架，下午约了同学打了场篮球，晚上陪妈妈逛了超市，躺下的时候他觉得今天没有一分钟是浪费的。",
+        "options": [
+          {
+            "text": "迷茫",
+            "correct": false
+          },
+          {
+            "text": "感恩",
+            "correct": false
+          },
+          {
+            "text": "充实",
+            "correct": true
+          },
+          {
+            "text": "被冒犯",
+            "correct": false
+          }
+        ],
+        "hint": "被有意义事填满"
+      }
+    },
+    {
+      "id": "W155",
+      "word": "治愈",
+      "tendency": "积极",
+      "strength": "2",
+      "meaning": "受伤的心被慢慢修复，重新感到了温暖和柔软",
+      "example": "考试失利后躲在房间，家里的猫跳上床蹭他的脸，咕噜咕噜的声音让他的心慢慢被治愈了。",
+      "body": [
+        "想靠近",
+        "胸口暖"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W155-scene",
+        "relation": "亲子",
+        "prompt": "期末考砸了在房间里闷了两天，第三天好朋友硬把他拽出门去江边骑了一圈车，风吹在脸上的那一下，他心里那块硬硬的东西忽然松动了。",
+        "options": [
+          {
+            "text": "局促",
+            "correct": false
+          },
+          {
+            "text": "治愈",
+            "correct": true
+          },
+          {
+            "text": "信任",
+            "correct": false
+          },
+          {
+            "text": "讨好",
+            "correct": false
+          }
+        ],
+        "hint": "受伤的心被修复温暖"
+      }
+    },
+    {
+      "id": "W156",
+      "word": "窘迫",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "处在尴尬的境地进退两难，想找地缝钻进去",
+      "example": "演讲时忘词了，五十多双眼睛盯着他等他开口，他脑袋一片空白手心全是汗，而话筒把他的呼吸声放得特别大，每一秒都是窘迫。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W156-scene",
+        "relation": "亲子",
+        "prompt": "上课肚子忽然疼没忍住放了个屁声音还不小，前后桌全回头了，他红着脸把课本立起来挡住整张脸。",
+        "options": [
+          {
+            "text": "踏实",
+            "correct": false
+          },
+          {
+            "text": "创伤感",
+            "correct": false
+          },
+          {
+            "text": "窘迫",
+            "correct": true
+          },
+          {
+            "text": "高兴",
+            "correct": false
+          }
+        ],
+        "hint": "进退两难想钻地缝"
+      }
+    },
+    {
+      "id": "W157",
+      "word": "难堪",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "在众人面前出了丑或下不来台，脸发烫心里发窘",
+      "example": "上课被老师提问答不出来，老师说这么简单都不会你坐下吧，在全班的轻笑声里他坐下去的那一秒钟，脸上的发烫让他体会了什么叫真正的难堪。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W157-scene",
+        "relation": "亲子",
+        "prompt": "妈妈在超市因为几块钱跟收银员吵起来了，声音越来越大周围排队的人都盯着看，他站在旁边恨不得把自己缩进购物车里，最后默默退到了超市门口等。",
+        "options": [
+          {
+            "text": "闷闷不乐",
+            "correct": false
+          },
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "敬畏",
+            "correct": false
+          },
+          {
+            "text": "难堪",
+            "correct": true
+          }
+        ],
+        "hint": "当众出丑下不来台"
+      }
+    },
+    {
+      "id": "W158",
+      "word": "局促",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "在陌生环境或不熟的人面前放不开手脚、不自在",
+      "example": "第一次去同学家做客，别人家的规矩跟自己家完全不一样，他不知道该坐在哪里、手该往哪放，整个人透着一股局促。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W158-scene",
+        "relation": "亲子",
+        "prompt": "第一次去同学家吃饭，别人家的碗筷摆放跟他家完全不一样，他不知道用哪只手拿碗，整顿饭都在偷偷观察人家怎么吃的。",
+        "options": [
+          {
+            "text": "局促",
+            "correct": true
+          },
+          {
+            "text": "暖暖的",
+            "correct": false
+          },
+          {
+            "text": "羞耻感",
+            "correct": false
+          },
+          {
+            "text": "满足",
+            "correct": false
+          }
+        ],
+        "hint": "不熟的人面前放不开"
+      }
+    },
+    {
+      "id": "W159",
+      "word": "煎熬",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "像被放在火上慢慢烤，每分每秒都难熬",
+      "example": "考试结束到出成绩的那三天，他既想快一点知道又怕知道，吃什么都没味道睡也睡不实，每一分钟都是煎熬。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W159-scene",
+        "relation": "亲子",
+        "prompt": "艺考成绩还有三天出，他不吃不喝在房间里摆了一地画笔，每一分钟都像一年，手机提示音响一声就弹起来一次。",
+        "options": [
+          {
+            "text": "煎熬",
+            "correct": true
+          },
+          {
+            "text": "惊喜",
+            "correct": false
+          },
+          {
+            "text": "空洞",
+            "correct": false
+          },
+          {
+            "text": "鼓舞",
+            "correct": false
+          }
+        ],
+        "hint": "像被火烤每分都难熬"
+      }
+    },
+    {
+      "id": "W160",
+      "word": "压抑",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "情绪被硬生生压着不能释放，闷在心里越来越重",
+      "example": "爸妈说考上重点高中之前不许画画，他把画具收进床底的箱子里，每天路过都看一眼但不打开，那种压抑已经成了日复一日的底色。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W160-scene",
+        "relation": "亲子",
+        "prompt": "爸妈离婚后他跟了妈妈，妈妈总是在他面前说爸爸的坏话，他不敢替爸爸说话也不敢哭，把所有的情绪都压在了心底越来越重。",
+        "options": [
+          {
+            "text": "压抑",
+            "correct": true
+          },
+          {
+            "text": "平静",
+            "correct": false
+          },
+          {
+            "text": "高兴",
+            "correct": false
+          },
+          {
+            "text": "被轻视",
+            "correct": false
+          }
+        ],
+        "hint": "情绪被硬压不能释放"
+      }
+    },
+    {
+      "id": "W161",
+      "word": "不甘",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "觉得不该就这样认了，心里憋着一股劲不服",
+      "example": "差一分就能进决赛，他坐在赛场外的台阶上把号码牌攥成了一团，心里的不甘比眼泪先到。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W161-scene",
+        "relation": "亲子",
+        "prompt": "校队选拔他和另一个同学PK，最后教练选了对方，他看着对方穿上了自己做梦都想穿的队服，站在场边的风吹得他眼睛发酸。",
+        "options": [
+          {
+            "text": "不耐烦",
+            "correct": false
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          },
+          {
+            "text": "好奇",
+            "correct": false
+          },
+          {
+            "text": "不甘",
+            "correct": true
+          }
+        ],
+        "hint": "不该认了憋着劲不服"
+      }
+    },
+    {
+      "id": "W162",
+      "word": "酸楚",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里酸酸的又带点苦，复杂难言的难过",
+      "example": "爸妈离婚后他第一次跟爸爸过周末，爸爸给他夹菜的手在抖，他低着头扒饭眼眶里的泪水很烫，那种酸楚让他说不出一个字。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W162-scene",
+        "relation": "亲子",
+        "prompt": "离婚后第一次跟爸爸过周末，爸爸的出租屋里只有一张床一个电磁炉，给他煮了碗泡面里面放了两个蛋，他吃着吃着眼泪就掉进了碗里。",
+        "options": [
+          {
+            "text": "自在",
+            "correct": false
+          },
+          {
+            "text": "不安全感",
+            "correct": false
+          },
+          {
+            "text": "释然",
+            "correct": false
+          },
+          {
+            "text": "酸楚",
+            "correct": true
+          }
+        ],
+        "hint": "心里酸酸又带点苦"
+      }
+    },
+    {
+      "id": "W163",
+      "word": "倦怠",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "不是身体累，是对重复的事感到没劲和耗光了的疲惫",
+      "example": "每天都一样：上学补课写作业睡觉，已经三个月了，他躺在床上连手机都不想刷，一种深深的倦怠把他的活力全部吸走了。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W163-scene",
+        "relation": "亲子",
+        "prompt": "钢琴考完十级之后妈妈还想让她接着学双排键，她坐在琴凳上看着谱子却一个音符都看不进去，已经一个星期没有打开过琴盖了。",
+        "options": [
+          {
+            "text": "被重视",
+            "correct": false
+          },
+          {
+            "text": "倦怠",
+            "correct": true
+          },
+          {
+            "text": "担心",
+            "correct": false
+          },
+          {
+            "text": "幸福",
+            "correct": false
+          }
+        ],
+        "hint": "对重复的事没劲的疲惫"
+      }
+    },
+    {
+      "id": "W164",
+      "word": "耗竭",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "像电池完全没电了，什么都不想管也管不了",
+      "example": "照顾生病的奶奶加上备考，他连着一周只睡了不到三十个小时，眼神都是散的，这种耗竭让他在公交车上站着都能睡着。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W164-scene",
+        "relation": "亲子",
+        "prompt": "妈妈生病住院他白天上课晚上去医院陪床，坚持了一个月之后在课堂上晕倒了，送到医务室医生说他是累到了极限。",
+        "options": [
+          {
+            "text": "安然",
+            "correct": false
+          },
+          {
+            "text": "敬畏",
+            "correct": false
+          },
+          {
+            "text": "耗竭",
+            "correct": true
+          },
+          {
+            "text": "慌张",
+            "correct": false
+          }
+        ],
+        "hint": "像电池彻底没电"
+      }
+    },
+    {
+      "id": "W165",
+      "word": "急躁",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里急得不行，恨不得一步到位、一秒钟都不等",
+      "example": "还有五分钟就出门了但妹妹还在磨磨蹭蹭穿鞋，他在门口跺着脚不停看表，每一个动作都充满了急躁。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W165-scene",
+        "relation": "亲子",
+        "prompt": "马上就要出门上学了妹妹还在慢吞吞系鞋带，他在门口急得原地蹦跶，最后一跺脚冲过去把妹妹一把抱起来系好鞋带拽着就跑。",
+        "options": [
+          {
+            "text": "堵得慌",
+            "correct": false
+          },
+          {
+            "text": "急躁",
+            "correct": true
+          },
+          {
+            "text": "被听见",
+            "correct": false
+          },
+          {
+            "text": "愉悦",
+            "correct": false
+          }
+        ],
+        "hint": "急得不行一秒钟不等"
+      }
+    },
+    {
+      "id": "W166",
+      "word": "气恼",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "又生气又无奈，拿对方没办法的憋闷感",
+      "example": "游戏打到最后一关就差一点被队友坑了，他摔了手柄又捡起来，这种气恼让他恨不得顺着网线过去理论。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W166-scene",
+        "relation": "亲子",
+        "prompt": "游戏打到通关最后一步掉线了，再连上去已经失败了，他看着黑掉的屏幕拳头攥了又松，最后把枕头扔到了墙上。",
+        "options": [
+          {
+            "text": "感恩",
+            "correct": false
+          },
+          {
+            "text": "气恼",
+            "correct": true
+          },
+          {
+            "text": "抗拒",
+            "correct": false
+          },
+          {
+            "text": "欣慰",
+            "correct": false
+          }
+        ],
+        "hint": "又气又无奈拿对方没法"
+      }
+    },
+    {
+      "id": "W167",
+      "word": "疏离",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里主动跟人拉开了距离，不想亲近也不愿交流",
+      "example": "转学半年了他还是融入不进去，中午吃饭时同学们三三两两聚在一起聊天，他独自坐在花坛边，不是别人赶他，是一种说不清的疏离隔在他和所有人之间。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W167-scene",
+        "relation": "亲子",
+        "prompt": "转学来快一年了，班上的活动他不主动参加也没人叫他，课间别人三五成群围在一起，他趴在桌上假装睡觉。",
+        "options": [
+          {
+            "text": "甜甜的",
+            "correct": false
+          },
+          {
+            "text": "温暖",
+            "correct": false
+          },
+          {
+            "text": "小心翼翼",
+            "correct": false
+          },
+          {
+            "text": "疏离",
+            "correct": true
+          }
+        ],
+        "hint": "主动拉开距离不想亲近"
+      }
+    },
+    {
+      "id": "W168",
+      "word": "疏远",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "关系慢慢变淡变冷，不再亲近的疏离过程",
+      "example": "以前天天黏在一起的好朋友，现在微信越来越少回了，见了面也只剩下尴尬的招呼，他能感觉到那种疏远在一点一点地发生。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W168-scene",
+        "relation": "亲子",
+        "prompt": "以前每次课间都一起去上厕所的好朋友，这周开始找别人了，他看到了但装没看到，走回座位的路上脚步比平时慢了半拍。",
+        "options": [
+          {
+            "text": "振奋",
+            "correct": false
+          },
+          {
+            "text": "疏远",
+            "correct": true
+          },
+          {
+            "text": "厌烦",
+            "correct": false
+          },
+          {
+            "text": "欣慰",
+            "correct": false
+          }
+        ],
+        "hint": "关系慢慢变淡变冷"
+      }
+    },
+    {
+      "id": "W169",
+      "word": "隔阂",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "两个人之间像隔了层什么东西，说不到一起",
+      "example": "自从那次大吵之后，他跟爸爸之间就好像隔了一层什么东西，想说话又不知道该说什么，这种隔阂让家都不像家了。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W169-scene",
+        "relation": "亲子",
+        "prompt": "姐姐去外地上大学之后每次回家都带着耳机忙自己的事，他想跟姐姐说学校里的事但每次刚开口姐姐就说等一下我先回个消息。周末姐姐又要走了，他憋了一肚子话最后只说了句路上小心。",
+        "options": [
+          {
+            "text": "隔阂",
+            "correct": true
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          },
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "孤寂",
+            "correct": false
+          }
+        ],
+        "hint": "像隔了东西说不到一起"
+      }
+    },
+    {
+      "id": "W170",
+      "word": "忧心",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里装着放不下的事，反复为某人某事深深担忧",
+      "example": "最近经济不景气爸爸的公司据说在裁员，他虽然还在上学但心里装了这件事，上课时会突然走神，忧心的情绪悄悄找上了他。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W170-scene",
+        "relation": "亲子",
+        "prompt": "爸爸最近总是在接电话的时候走到阳台去说话，回来之后表情就不对，孩子注意到了这个细节但不敢问，心里却越来越沉重。",
+        "options": [
+          {
+            "text": "幸福",
+            "correct": false
+          },
+          {
+            "text": "忧心",
+            "correct": true
+          },
+          {
+            "text": "排斥",
+            "correct": false
+          },
+          {
+            "text": "信任",
+            "correct": false
+          }
+        ],
+        "hint": "装着心事反复担忧"
+      }
+    },
+    {
+      "id": "W171",
+      "word": "忧虑",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "对未来的事想太多放不下，心里沉甸甸的",
+      "example": "新闻里天天报道环境污染和气候变化，他跟同学聊起来越聊越沉重，一种对未来的忧虑慢慢在他心里生了根。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W171-scene",
+        "relation": "亲子",
+        "prompt": "看到新闻里说今年的就业形势特别差，他想到自己还有几年就要踏入社会了，晚上失眠的时候这些念头就在脑子里转。",
+        "options": [
+          {
+            "text": "忧虑",
+            "correct": true
+          },
+          {
+            "text": "温暖",
+            "correct": false
+          },
+          {
+            "text": "平和",
+            "correct": false
+          },
+          {
+            "text": "不服气",
+            "correct": false
+          }
+        ],
+        "hint": "对未来想太多放不下"
+      }
+    },
+    {
+      "id": "W172",
+      "word": "惶惑",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "又慌又困惑，搞不清发生了什么、该怎么反应",
+      "example": "爸妈突然说要搬家去一个完全陌生的城市，他不知道该高兴还是该难过，心里的各种感觉搅成一团，这种惶惑让他话都少了。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W172-scene",
+        "relation": "亲子",
+        "prompt": "老师忽然宣布换班主任而且理由没说清楚，大家议论纷纷各种猜测都有，他听着那些互相矛盾的说法越听越乱越听越不安。",
+        "options": [
+          {
+            "text": "欣慰",
+            "correct": false
+          },
+          {
+            "text": "惶惑",
+            "correct": true
+          },
+          {
+            "text": "软软的安心",
+            "correct": false
+          },
+          {
+            "text": "抗拒",
+            "correct": false
+          }
+        ],
+        "hint": "又慌又困惑搞不清状况"
+      }
+    },
+    {
+      "id": "W173",
+      "word": "羞怯",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "既害羞又有点害怕，不敢主动上前和开口",
+      "example": "喜欢的同学从身边走过的时候他连招呼都不敢打，等她走远了才懊恼地拍自己脑袋，羞怯让他错过了一次又一次。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W173-scene",
+        "relation": "亲子",
+        "prompt": "爸爸带他参加公司的家庭日，满屋子不认识的大人和小孩。主持人叫小朋友上台做游戏，他躲在爸爸身后攥着衣角怎么都不肯出去，爸爸蹲下来小声说没关系的，他还是把脸埋进了爸爸的裤腿里。",
+        "options": [
+          {
+            "text": "自信",
+            "correct": false
+          },
+          {
+            "text": "发火",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "羞怯",
+            "correct": true
+          }
+        ],
+        "hint": "又害羞又怕不敢上前"
+      }
+    },
+    {
+      "id": "W174",
+      "word": "难为情",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "因为某些事感到不好意思，脸上发烫想躲起来",
+      "example": "体育课上裤子不小心破了，他红着脸捂着屁股跑到角落，那种难为情让他一整天都不敢抬头。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W174-scene",
+        "relation": "亲子",
+        "prompt": "体育课做引体向上一个都拉不上去，全班女生都在旁边看着，他从单杠上滑下来的时候恨不得操场裂条缝让他钻进去。",
+        "options": [
+          {
+            "text": "难为情",
+            "correct": true
+          },
+          {
+            "text": "别扭",
+            "correct": false
+          },
+          {
+            "text": "幸福",
+            "correct": false
+          },
+          {
+            "text": "好奇",
+            "correct": false
+          }
+        ],
+        "hint": "不好意思脸上发烫"
+      }
+    },
+    {
+      "id": "W175",
+      "word": "落空",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "期待的事没实现，心里像一脚踩空了一样",
+      "example": "跟最好的朋友约定考同一所高中，成绩出来他上了对方没上，他看着两张录取通知书一张一张叠好，心里的落空比没考上一所学校更沉。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W175-scene",
+        "relation": "亲子",
+        "prompt": "妈妈答应这周末带他去公园野餐，他准备了一书包零食，结果周五晚上妈妈说临时要加班去不了，他把零食一样一样拿出来放了回去。",
+        "options": [
+          {
+            "text": "落空",
+            "correct": true
+          },
+          {
+            "text": "落寞",
+            "correct": false
+          },
+          {
+            "text": "踏实",
+            "correct": false
+          },
+          {
+            "text": "畅快",
+            "correct": false
+          }
+        ],
+        "hint": "期待没实现一脚踩空"
+      }
+    },
+    {
+      "id": "W176",
+      "word": "懊悔",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "「早知道就……」的后悔，恨不得回到过去重来",
+      "example": "因为嘴快说了一句伤人的话，把好朋友惹哭了头也不回地走了，他站在原地给了自己一巴掌，那种懊悔恨不得让时间倒流。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W176-scene",
+        "relation": "亲子",
+        "prompt": "跟外婆顶嘴说了一句你别管我，外婆没说话慢慢回了房间。第二天外婆坐火车回老家了，他站在站台出口看到火车消失的那一刻才后悔得想扇自己。",
+        "options": [
+          {
+            "text": "懊悔",
+            "correct": true
+          },
+          {
+            "text": "伤感",
+            "correct": false
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          },
+          {
+            "text": "欣慰",
+            "correct": false
+          }
+        ],
+        "hint": "恨不得回到过去重来"
+      }
+    },
+    {
+      "id": "W177",
+      "word": "懊恼",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "因为自己的粗心或失误在心里狠狠骂自己",
+      "example": "考试时明明算对了最后一步却填错了答题卡，出的考场才反应过来，他拍着脑袋在路上自言自语，这种懊恼简直让人爆炸。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W177-scene",
+        "relation": "亲子",
+        "prompt": "物理考试有道题他本来选了正确答案，交卷前改成错的还觉得自己改对了，出了考场对答案才知道，他把草稿纸揉成一团狠狠砸自己的脑袋。",
+        "options": [
+          {
+            "text": "感恩",
+            "correct": false
+          },
+          {
+            "text": "满足",
+            "correct": false
+          },
+          {
+            "text": "懊恼",
+            "correct": true
+          },
+          {
+            "text": "心里发沉",
+            "correct": false
+          }
+        ],
+        "hint": "因自己失误狠狠骂自己"
+      }
+    },
+    {
+      "id": "W178",
+      "word": "孤寂",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "比孤单更深，即使身边有人也感到无法真正连接",
+      "example": "寄宿学校的第一个月，半夜醒来听到室友均匀的呼吸声，他却觉得自己跟整个世界隔了一层玻璃，这种孤寂比一个人待着更深更冷。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W178-scene",
+        "relation": "亲子",
+        "prompt": "青春期之后他发现自己和别的男生喜欢的东西都不一样，没人能分享他的世界，他一个人戴着耳机走在放学的路上，身边人来人往却像隔着一个玻璃罩。",
+        "options": [
+          {
+            "text": "被尊重",
+            "correct": false
+          },
+          {
+            "text": "被指责",
+            "correct": false
+          },
+          {
+            "text": "孤寂",
+            "correct": true
+          },
+          {
+            "text": "好奇",
+            "correct": false
+          }
+        ],
+        "hint": "有人也感到无法连接"
+      }
+    },
+    {
+      "id": "W179",
+      "word": "空洞",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "心里空荡荡的，好像缺失了什么又说不上来",
+      "example": "追了很久的动漫完结了，关掉屏幕之后房间里忽然特别安静，他盯着天花板不知道该干什么，心里像被挖掉了一块，这种空洞填也填不满。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W179-scene",
+        "relation": "亲子",
+        "prompt": "把手机里所有的社交软件都刷了一遍，一条新消息都没有，屏幕黑掉的那一刻映出他自己的脸，那种空洞从手机屏幕里溢出来把他整个人吞掉了。",
+        "options": [
+          {
+            "text": "空洞",
+            "correct": true
+          },
+          {
+            "text": "悲观",
+            "correct": false
+          },
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "安心",
+            "correct": false
+          }
+        ],
+        "hint": "心里空荡荡缺了什么"
+      }
+    },
+    {
+      "id": "W180",
+      "word": "受委屈",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "明明不是自己的错却被责怪，又气又难过又说不清",
+      "example": "值日时明明是他打扫最干净，流动红旗却给了别的组，组长还怪他不积极，他一肚子话到嘴边全变成了一句没事，这种受委屈已经快成他的日常了。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W180-scene",
+        "relation": "亲子",
+        "prompt": "在学校捡到钱交给老师，反而被怀疑是偷的，老师在全班面前让他把家长叫来，他站在走廊里哭了整整一个大课间。",
+        "options": [
+          {
+            "text": "被接纳",
+            "correct": false
+          },
+          {
+            "text": "受委屈",
+            "correct": true
+          },
+          {
+            "text": "期盼",
+            "correct": false
+          },
+          {
+            "text": "懊恼",
+            "correct": false
+          }
+        ],
+        "hint": "不是自己的错却被怪"
+      }
+    },
+    {
+      "id": "W181",
+      "word": "被冤枉",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "明明没做却被指责，又气又委屈、百口莫辩",
+      "example": "同桌丢了钱在全班面前指控是他偷的，后来在书包夹层找到了却连句正式的道歉都没有，他在厕所里把水龙头开到最大哭了一场，被冤枉的伤比真实的刀子还深。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W181-scene",
+        "relation": "亲子",
+        "prompt": "班里丢了班费，因为他负责收钱所以全班都怀疑他拿的，一周后别人在自己书包夹层找到了，但没有任何人跟他道歉。",
+        "options": [
+          {
+            "text": "轻快",
+            "correct": false
+          },
+          {
+            "text": "被冷落",
+            "correct": false
+          },
+          {
+            "text": "舒畅",
+            "correct": false
+          },
+          {
+            "text": "被冤枉",
+            "correct": true
+          }
+        ],
+        "hint": "没做却被指责百口莫辩"
+      }
+    },
+    {
+      "id": "W182",
+      "word": "受伤",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "因为别人的话语或行为，心里被狠狠刺了一下",
+      "example": "妈妈在气头上说了一句我这辈子最后悔就是生了你，她说完就忘了，但这句话留在了他心里，每次想起来都觉得伤口又被撕开一次，那种受伤从来没愈合过。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W182-scene",
+        "relation": "亲子",
+        "prompt": "爸爸喝醉之后指着他说你就是个废物我白养你了，第二天酒醒了什么都不记得了，但这句话刻在了他骨头里。",
+        "options": [
+          {
+            "text": "兴奋",
+            "correct": false
+          },
+          {
+            "text": "安然",
+            "correct": false
+          },
+          {
+            "text": "受伤",
+            "correct": true
+          },
+          {
+            "text": "厌倦",
+            "correct": false
+          }
+        ],
+        "hint": "被话语行为狠狠刺痛"
+      }
+    },
+    {
+      "id": "W183",
+      "word": "心寒",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "被在意的人伤害以后，心像被冻住了一样凉透了",
+      "example": "他在学校被霸凌之后鼓起勇气告诉老师，老师说一个巴掌拍不响你也有问题吧，他走出办公室的时候心里冷得像冰窖，那种心寒让他不再相信任何人。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W183-scene",
+        "relation": "亲子",
+        "prompt": "从小最疼他的舅舅找他借钱，说好了三个月还至今没还还不接电话。妈妈去找舅舅理论反被说你们家又不缺这点钱，他在门口听到了全部，走出来的时候眼神跟以前不一样了。",
+        "options": [
+          {
+            "text": "厌倦",
+            "correct": false
+          },
+          {
+            "text": "平和",
+            "correct": false
+          },
+          {
+            "text": "兴奋",
+            "correct": false
+          },
+          {
+            "text": "心寒",
+            "correct": true
+          }
+        ],
+        "hint": "被在意的人伤害凉透了"
+      }
+    },
+    {
+      "id": "W184",
+      "word": "猜忌",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "对别人不信任，总控制不住往坏的方向想",
+      "example": "闺蜜最近总跟别人一起走还笑得特别开心，她在后面看着心里越看越不对，各种念头疯长，猜忌像藤蔓一样缠住了她。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W184-scene",
+        "relation": "亲子",
+        "prompt": "好朋友最近经常背着她跟另外一群人走得近还总避开她说话，她表面不动声色但脑子里已经编了一百个版本的故事。",
+        "options": [
+          {
+            "text": "懊悔",
+            "correct": false
+          },
+          {
+            "text": "猜忌",
+            "correct": true
+          },
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "被接纳",
+            "correct": false
+          }
+        ],
+        "hint": "不信任总往坏处想"
+      }
+    },
+    {
+      "id": "W185",
+      "word": "羞耻感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得自己暴露了不够好的一面、想把自己藏起来",
+      "example": "被当众嘲笑长得胖之后，他就再也不在体育课上换衣服了，每次都躲进厕所隔间，那种羞耻感让他用宽大的校服把自己裹得严严实实。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W185-scene",
+        "relation": "亲子",
+        "prompt": "生理卫生课上大家开玩笑说到了某个身体特征，正好是他一直在自卑的那一点，笑声中他整个人僵住了，从那以后每次洗澡他都避开镜子。",
+        "options": [
+          {
+            "text": "新奇",
+            "correct": false
+          },
+          {
+            "text": "羞耻感",
+            "correct": true
+          },
+          {
+            "text": "愧疚",
+            "correct": false
+          },
+          {
+            "text": "依恋",
+            "correct": false
+          }
+        ],
+        "hint": "暴露不够好想藏起来"
+      }
+    },
+    {
+      "id": "W186",
+      "word": "羞愧",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "因为自己做得不够好而觉得对不起别人、抬不起头",
+      "example": "妈妈省吃俭用给他报了补习班，他却偷偷翘课去打游戏，被发现了之后站在妈妈面前头都抬不起来，那一刻的羞愧让他无地自容。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W186-scene",
+        "relation": "亲子",
+        "prompt": "拿了妈妈钱包里一百块去买皮肤，被发现后妈妈没有打他只是叹了口气，那声叹气比打他还难受一千倍。",
+        "options": [
+          {
+            "text": "暖洋洋",
+            "correct": false
+          },
+          {
+            "text": "惶惑",
+            "correct": false
+          },
+          {
+            "text": "羞愧",
+            "correct": true
+          },
+          {
+            "text": "自信",
+            "correct": false
+          }
+        ],
+        "hint": "做得不够好抬不起头"
+      }
+    },
+    {
+      "id": "W187",
+      "word": "愧疚",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得自己伤到人或做错了事，心里背着包袱自我责备",
+      "example": "妹妹把他最喜欢的模型摔坏了，他冲妹妹发了很大的火，后来看到妹妹躲在被子里哭，愧疚一下子就涌了上来淹没了所有的怒气。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W187-scene",
+        "relation": "亲子",
+        "prompt": "因为打游戏忘了接妹妹放学，赶到的时候妹妹一个人坐在保安室等了两个小时，看到他就扑上来哭着喊哥哥我以为你不要我了。",
+        "options": [
+          {
+            "text": "被重视",
+            "correct": false
+          },
+          {
+            "text": "被接纳",
+            "correct": false
+          },
+          {
+            "text": "闷闷不乐",
+            "correct": false
+          },
+          {
+            "text": "愧疚",
+            "correct": true
+          }
+        ],
+        "hint": "伤到人心里背着包袱"
+      }
+    },
+    {
+      "id": "W188",
+      "word": "自责",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "把责任都揽到自己身上不停地怪自己、苛责自己",
+      "example": "小组展示因为他忘带U盘搞砸了，全组人都没说什么但他一晚上没睡好，不停地在心里骂自己，这种自责已经超过事情本身了。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W188-scene",
+        "relation": "亲子",
+        "prompt": "期末考试因为自己的失误害整组扣了十分没拿第一名，队员都说没关系，但他整个暑假都没原谅自己，想起来就想捶自己。",
+        "options": [
+          {
+            "text": "迷茫",
+            "correct": false
+          },
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "安心",
+            "correct": false
+          },
+          {
+            "text": "自责",
+            "correct": true
+          }
+        ],
+        "hint": "揽责任不停怪自己"
+      }
+    },
+    {
+      "id": "W189",
+      "word": "无价值感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得自己什么都不行、不配被爱、没有存在的意义",
+      "example": "无论做什么都得不到认可，考试成绩永远比不过堂哥，帮忙做家务被说越帮越忙，他开始想我可能真的就是个废物吧，无价值感像泥沼一样把他往下拽。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W189-scene",
+        "relation": "亲子",
+        "prompt": "不管做什么爸妈都能挑出毛病来，考了前十说你为什么不是前五，考了前五说你是不是瞎猫碰上死耗子，他开始觉得也许自己本来就是个次品。",
+        "options": [
+          {
+            "text": "鼓舞",
+            "correct": false
+          },
+          {
+            "text": "舒服",
+            "correct": false
+          },
+          {
+            "text": "无价值感",
+            "correct": true
+          },
+          {
+            "text": "委屈",
+            "correct": false
+          }
+        ],
+        "hint": "什么都不行不配被爱"
+      }
+    },
+    {
+      "id": "W190",
+      "word": "被遗弃感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "感觉自己被丢下了、不被需要了，像被整个世界抛弃",
+      "example": "很小的时候爸妈就外出打工把他留给外婆，每年春节才能见一面，每次他们要走的时候他都会躲起来不看，那种被遗弃的感觉从三岁就刻在了骨子里。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W190-scene",
+        "relation": "亲子",
+        "prompt": "很小的时候爸妈出去打工把他丢给姑姑，姑姑家的孩子嫌他多吃了一口饭就瞪他，他端着自己的小碗缩在角落，那种被踢来踢去的感觉从四岁跟到了十四岁。",
+        "options": [
+          {
+            "text": "无忧无虑",
+            "correct": false
+          },
+          {
+            "text": "被遗弃感",
+            "correct": true
+          },
+          {
+            "text": "暖洋洋",
+            "correct": false
+          },
+          {
+            "text": "恶心",
+            "correct": false
+          }
+        ],
+        "hint": "被丢下不被需要"
+      }
+    },
+    {
+      "id": "W191",
+      "word": "不安全感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "担心被抛下或关系不稳，心里没有底、总悬着",
+      "example": "爸妈经常吵架还动不动就说离婚，他每天都在观察他们的脸色，把书包收拾得随时可以走，这种不安全感让他从来没真正放松过。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W191-scene",
+        "relation": "亲子",
+        "prompt": "爸妈每次吵架妈妈都会打包行李说要走，他每次都会把自己的小书包也收拾好塞在床底下以备随时跟着走，这种随时可能散掉的不安全感让他从来没敢完全放松过。",
+        "options": [
+          {
+            "text": "不安全感",
+            "correct": true
+          },
+          {
+            "text": "友善",
+            "correct": false
+          },
+          {
+            "text": "感动",
+            "correct": false
+          },
+          {
+            "text": "难过",
+            "correct": false
+          }
+        ],
+        "hint": "担心关系不稳心里悬着"
+      }
+    },
+    {
+      "id": "W192",
+      "word": "不配得感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得好东西不该属于自己，自己不配拥有幸福或成功",
+      "example": "同桌送他生日礼物，他的第一反应不是开心而是我不值得这么好的东西，他推来推去最后还是把礼物放进书包最底层，这种不配得感让他不敢接受任何善意。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W192-scene",
+        "relation": "亲子",
+        "prompt": "同学送他一盒挺贵的巧克力，他一直在想要不要还一份更贵的回去，甚至想直接退回去说太贵重了我不敢收。",
+        "options": [
+          {
+            "text": "兴奋",
+            "correct": false
+          },
+          {
+            "text": "开心",
+            "correct": false
+          },
+          {
+            "text": "不配得感",
+            "correct": true
+          },
+          {
+            "text": "失望",
+            "correct": false
+          }
+        ],
+        "hint": "觉得不配拥有好东西"
+      }
+    },
+    {
+      "id": "W193",
+      "word": "自我否定",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "不断对自己说「我不行」「我不够好」，自己打击自己",
+      "example": "考了班级前十，他的第一反应是这次只是运气好、下次肯定掉回去，好成绩还没来得及高兴就被自我否定冲得一干二净。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W193-scene",
+        "relation": "亲子",
+        "prompt": "妈妈难得夸了他一句今天碗洗得真干净，他第一反应不是高兴，而是脱口说了一句那是因为今天的碗本来就不脏。说完自己也愣了一下，他发现自己已经不会接受夸奖了。",
+        "options": [
+          {
+            "text": "舒畅",
+            "correct": false
+          },
+          {
+            "text": "自我否定",
+            "correct": true
+          },
+          {
+            "text": "信任",
+            "correct": false
+          },
+          {
+            "text": "不耐烦",
+            "correct": false
+          }
+        ],
+        "hint": "对自己说不行不够好"
+      }
+    },
+    {
+      "id": "W194",
+      "word": "自我苛责",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "对自己太苛刻，动不动就挑自己的错、跟自己过不去",
+      "example": "比赛的时候不小心掉了接力棒，赛后队友都说没关系，但他一个人在场边坐到天黑，把那个失误反复回放了一百遍，自我苛责比任何人都狠。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W194-scene",
+        "relation": "亲子",
+        "prompt": "期末成绩出来了，全班第二，他回家把自己关在房间里把第一名的卷子翻来覆去看了三遍，在错题本上写了很多页，标题是「为什么不是你」。",
+        "options": [
+          {
+            "text": "忐忑不安",
+            "correct": false
+          },
+          {
+            "text": "敬畏",
+            "correct": false
+          },
+          {
+            "text": "宽慰",
+            "correct": false
+          },
+          {
+            "text": "自我苛责",
+            "correct": true
+          }
+        ],
+        "hint": "太苛刻动不动挑自己错"
+      }
+    },
+    {
+      "id": "W195",
+      "word": "隐忍",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "把难受和委屈都咽下去，不说不闹、一个人扛",
+      "example": "被高年级的欺负了好几次，他攥着拳头忍住了没跟爸妈说，因为他怕爸妈去学校闹会让事情更糟，这份隐忍让他变得越来越沉默。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W195-scene",
+        "relation": "亲子",
+        "prompt": "爸妈离婚后他跟了妈妈，妈妈每次提到爸爸都说一堆难听的话，他心里想替爸爸解释却从来不敢开口，因为每次他一张嘴妈妈就说你是不是站在他那边。",
+        "options": [
+          {
+            "text": "从容",
+            "correct": false
+          },
+          {
+            "text": "被尊重",
+            "correct": false
+          },
+          {
+            "text": "遗憾感",
+            "correct": false
+          },
+          {
+            "text": "隐忍",
+            "correct": true
+          }
+        ],
+        "hint": "把难受咽下去一个人扛"
+      }
+    },
+    {
+      "id": "W196",
+      "word": "麻木",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "情绪像被关掉了开关，对什么都感觉不到、无所谓",
+      "example": "经历了一学期的高压学习加上父母无休止的争吵，他发现自己对什么都提不起劲了，连最喜欢的游戏也不想碰，这种麻木比难过更可怕。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W196-scene",
+        "relation": "亲子",
+        "prompt": "每天重复着上学补课写作业睡觉，他对什么都提不起兴趣了，老师表扬他没有反应，同学欺负他他也没有反应，像一台被拔了电源的机器人。",
+        "options": [
+          {
+            "text": "恼火",
+            "correct": false
+          },
+          {
+            "text": "麻木",
+            "correct": true
+          },
+          {
+            "text": "治愈",
+            "correct": false
+          },
+          {
+            "text": "释然",
+            "correct": false
+          }
+        ],
+        "hint": "情绪关掉什么都无所谓"
+      }
+    },
+    {
+      "id": "W197",
+      "word": "僵硬",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "身体和情绪都僵住了，不敢动也不敢表达真实的自己",
+      "example": "被点名回答问题的时候，他的大脑好像当机了，嘴巴张不开手也不知道放哪，整个人都是僵硬的，像被冻住了一样。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W197-scene",
+        "relation": "亲子",
+        "prompt": "第一次当众发言的时候他整个人像被点了穴，嘴巴张不开眼睛不知道看哪，连放在讲台上的手都在微微发抖控制不了。",
+        "options": [
+          {
+            "text": "胆小",
+            "correct": false
+          },
+          {
+            "text": "僵硬",
+            "correct": true
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          },
+          {
+            "text": "笃定",
+            "correct": false
+          }
+        ],
+        "hint": "身体情绪都冻住了"
+      }
+    },
+    {
+      "id": "W198",
+      "word": "讨好",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "牺牲真实感受去迎合他人，只为换取一点点认可和安全感",
+      "example": "明明不喜欢吃香菜，但妈妈夹过来的时候他还是笑着咽下去，他在心里对自己说只要他们开心我就开心，讨好已经变成了他的自动反应。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W198-scene",
+        "relation": "亲子",
+        "prompt": "爸爸说周末回奶奶家，妈妈明明想在家休息，嘴上却说好好好你来定。她说完低下头继续叠衣服，那个好字从嘴里出来的时候轻得像叹气。孩子在旁边都看见了。",
+        "options": [
+          {
+            "text": "自信",
+            "correct": false
+          },
+          {
+            "text": "满足",
+            "correct": false
+          },
+          {
+            "text": "遗憾感",
+            "correct": false
+          },
+          {
+            "text": "讨好",
+            "correct": true
+          }
+        ],
+        "hint": "牺牲感受换取认可"
+      }
+    },
+    {
+      "id": "W199",
+      "word": "小心翼翼",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "生怕说错做错，每一步都如履薄冰、紧张谨慎",
+      "example": "爸爸喝酒之后脾气特别大，所以每次他回家前都会先站在门口听动静，开门的手都是轻的，这种小心翼翼已经成了他生活的一部分。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W199-scene",
+        "relation": "亲子",
+        "prompt": "爸妈离婚后他跟着脾气暴躁的爸爸，每次爸爸回家他都会先听脚步判断今天喝没喝酒，如果是重的他就不敢出声。",
+        "options": [
+          {
+            "text": "小心翼翼",
+            "correct": true
+          },
+          {
+            "text": "感动",
+            "correct": false
+          },
+          {
+            "text": "不安",
+            "correct": false
+          },
+          {
+            "text": "踏实",
+            "correct": false
+          }
+        ],
+        "hint": "生怕做错如履薄冰"
+      }
+    },
+    {
+      "id": "W200",
+      "word": "卑微",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得自己低人一等、没资格，说话做事都矮三分",
+      "example": "喜欢一个人喜欢到把姿态放得特别低，他说什么都好好好你想怎样就怎样，朋友都劝他别这样，但他在心里觉得自己只配这样卑微地付出。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W200-scene",
+        "relation": "亲子",
+        "prompt": "过年亲戚给孩子们发红包，轮到他表弟的时候姨父笑着说这小子今年又拿了三好学生，到他这里姨父顿了顿说你也加油啊。他把红包接过来的时候手往下沉了半寸，好像那个红包都比别人的轻。",
+        "options": [
+          {
+            "text": "麻木",
+            "correct": false
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          },
+          {
+            "text": "宁静",
+            "correct": false
+          },
+          {
+            "text": "卑微",
+            "correct": true
+          }
+        ],
+        "hint": "觉得自己低人一等"
+      }
+    },
+    {
+      "id": "W201",
+      "word": "脆弱",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "内心特别容易受伤，一点点刺激就可能碎掉",
+      "example": "同桌开玩笑说你怎么这么开不起玩笑啊，他勉强笑笑转过身眼泪就掉下来了，最近他就是特别脆弱，一点刺激都受不住。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W201-scene",
+        "relation": "亲子",
+        "prompt": "平时总是嘻嘻哈哈的班长，这次期中考砸了之后在座位上趴了一整天，有人去安慰她她反而哭得更厉害了，断断续续说我其实一点也不坚强。",
+        "options": [
+          {
+            "text": "暖洋洋",
+            "correct": false
+          },
+          {
+            "text": "内疚",
+            "correct": false
+          },
+          {
+            "text": "脆弱",
+            "correct": true
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          }
+        ],
+        "hint": "容易受伤一碰就碎"
+      }
+    },
+    {
+      "id": "W202",
+      "word": "负罪感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得自己做错了事应该受罚，心里压着很重的包袱",
+      "example": "奶奶摔了一跤住进医院，他觉得是因为自己没看好奶奶，尽管所有人都说不是他的错，但那种负罪感沉甸甸地压在心上推也推不掉。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W202-scene",
+        "relation": "亲子",
+        "prompt": "奶奶摔了一跤住院了，他反复回忆那天是不是他忘了把地上的水拖干净，尽管全家人说跟他没关系，但他背着这个包袱一直放不下。",
+        "options": [
+          {
+            "text": "倦怠",
+            "correct": false
+          },
+          {
+            "text": "负罪感",
+            "correct": true
+          },
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "笃定",
+            "correct": false
+          }
+        ],
+        "hint": "觉得做错应受罚"
+      }
+    },
+    {
+      "id": "W203",
+      "word": "悔恨",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "对自己做过的事感到深深的后悔和痛恨，无法原谅自己",
+      "example": "因为贪玩拖延了给爷爷打电话，一周后再打过去爷爷已经不在了，他趴在电话亭旁边哭得浑身发抖，这种悔恨他一辈子都忘不了。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W203-scene",
+        "relation": "亲子",
+        "prompt": "因为跟朋友赌气没去医院看爷爷最后一面，他后来站在太平间门口腿软得站不住，那种悔恨他一辈子都洗不掉。",
+        "options": [
+          {
+            "text": "欢喜",
+            "correct": false
+          },
+          {
+            "text": "悔恨",
+            "correct": true
+          },
+          {
+            "text": "局促",
+            "correct": false
+          },
+          {
+            "text": "振奋",
+            "correct": false
+          }
+        ],
+        "hint": "深深后悔无法原谅自己"
+      }
+    },
+    {
+      "id": "W204",
+      "word": "遗憾感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "对错过或失去的东西感到可惜和无奈，心里空落落",
+      "example": "毕业时没鼓起勇气跟那个喜欢的同学合张影，后来各奔东西再也没见过，偶尔翻到毕业照上缺的那一角，遗憾感还是会悄悄爬上来。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W204-scene",
+        "relation": "亲子",
+        "prompt": "高中毕业的时候没有鼓起勇气和大合照的时候站到喜欢的老师旁边，后来听说她调去了别的城市，那张缺了最想感激的人的毕业照一直是他手机相册里翻到会停很久的一张。",
+        "options": [
+          {
+            "text": "平静",
+            "correct": false
+          },
+          {
+            "text": "脆弱",
+            "correct": false
+          },
+          {
+            "text": "好奇",
+            "correct": false
+          },
+          {
+            "text": "遗憾感",
+            "correct": true
+          }
+        ],
+        "hint": "对错过失去感到可惜"
+      }
+    },
+    {
+      "id": "W205",
+      "word": "疏离感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "感觉自己跟身边的人和环境格格不入、像是外人",
+      "example": "过年回老家亲戚们围成一圈聊天，他坐在一边刷手机不知道该说什么，明明都是血缘关系最近的人却隔着千山万水，这种疏离感让他觉得自己是个局外人。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W205-scene",
+        "relation": "亲子",
+        "prompt": "亲戚聚会的时候满屋子的人都在互相问候，他坐在角落觉得这些人跟自己有什么血缘关系之外其实跟陌生人没什么区别，靠仪式维持的热闹让他更孤独。",
+        "options": [
+          {
+            "text": "踏实",
+            "correct": false
+          },
+          {
+            "text": "委屈巴巴",
+            "correct": false
+          },
+          {
+            "text": "被接纳",
+            "correct": false
+          },
+          {
+            "text": "疏离感",
+            "correct": true
+          }
+        ],
+        "hint": "跟身边人格格不入"
+      }
+    },
+    {
+      "id": "W206",
+      "word": "隔阂感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "感觉和他人之间有道看不见的墙，心意不通",
+      "example": "他越来越觉得跟爸妈活在不同的世界里，他们关心分数、排名、好大学，他关心的是自己想要什么样的人生，这种隔阂感让每天的对话只剩下吃饭了吗作业写完了吗。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W206-scene",
+        "relation": "亲子",
+        "prompt": "他和爸爸之间的对话只剩下你需要多少钱和吃饭了，他试探着聊过喜欢的音乐和游戏，爸爸说这些乱七八糟的东西少弄，从那以后他就放弃了。",
+        "options": [
+          {
+            "text": "累累的",
+            "correct": false
+          },
+          {
+            "text": "隔阂感",
+            "correct": true
+          },
+          {
+            "text": "安然",
+            "correct": false
+          },
+          {
+            "text": "被重视",
+            "correct": false
+          }
+        ],
+        "hint": "有看不见的墙心意不通"
+      }
+    },
+    {
+      "id": "W207",
+      "word": "创伤感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "过去的伤害还在影响现在，碰到类似情境就会隐隐作痛",
+      "example": "小学时在课堂上那次严重的出丑至今记忆犹新，以至于现在每次被老师叫起来发言，那种创伤感还是会让他声音发抖。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W207-scene",
+        "relation": "亲子",
+        "prompt": "小的时候被锁在黑暗的储藏室里作为惩罚，长大了以后每次进电梯看到门关上就会呼吸急促手心出汗，他自己也不知道为什么。",
+        "options": [
+          {
+            "text": "困惑",
+            "correct": false
+          },
+          {
+            "text": "被重视",
+            "correct": false
+          },
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "创伤感",
+            "correct": true
+          }
+        ],
+        "hint": "过去伤害还在隐隐作痛"
+      }
+    },
+    {
+      "id": "W208",
+      "word": "无力感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "想改变却怎么也改变不了，使不上劲的深深无奈",
+      "example": "看着好朋友一步步沉迷游戏成绩一落千丈，他劝了无数次都没用，最后的最后他只能看着对方继续下坠，那种无力感让他觉得自己什么都做不了。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W208-scene",
+        "relation": "亲子",
+        "prompt": "爸妈离婚的事已经谈了大半年，每次他们吵架他都会把弟弟带进房间把门关紧，把动画片声音开到最大。有一次弟弟抬头问他爸爸妈妈是不是不要我们了，他张了张嘴一个字都没说出来。",
+        "options": [
+          {
+            "text": "轻快",
+            "correct": false
+          },
+          {
+            "text": "亲密",
+            "correct": false
+          },
+          {
+            "text": "空虚",
+            "correct": false
+          },
+          {
+            "text": "无力感",
+            "correct": true
+          }
+        ],
+        "hint": "想改变却使不上劲"
+      }
+    },
+    {
+      "id": "W209",
+      "word": "精疲力竭",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "从身体到精神都被彻底掏空，连呼吸都觉得累",
+      "example": "中考结束后的那个下午他回到家倒头睡了十四个小时，醒来之后还是觉得累，那种精疲力竭是从里到外、从骨头缝里渗出来的。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W209-scene",
+        "relation": "亲子",
+        "prompt": "高三一模结束后的周末，他没有像想象中那样睡一整天，而是睁着眼睛在床上躺了八个小时，他觉得自己的里面已经被彻底掏空了。",
+        "options": [
+          {
+            "text": "心里发沉",
+            "correct": false
+          },
+          {
+            "text": "精疲力竭",
+            "correct": true
+          },
+          {
+            "text": "感动",
+            "correct": false
+          },
+          {
+            "text": "轻快",
+            "correct": false
+          }
+        ],
+        "hint": "从身体到精神被掏空"
+      }
+    },
+    {
+      "id": "W210",
+      "word": "窒息感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "像被掐住了脖子喘不过气，强烈的压迫和束缚感",
+      "example": "期末周五天考八门，每天只睡四五个小时，他觉得空气都是稠的呼吸需要用力，一种隐隐的窒息感笼罩着每一天。",
+      "body": [
+        "肚子揪",
+        "胸口紧"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W210-scene",
+        "relation": "亲子",
+        "prompt": "妈妈把他每天的作息精确到了分钟，几点写作业几点练琴几点睡觉全贴在墙上，连上厕所时间长了都要敲门问是不是在玩手机。他把那张时间表从墙上撕下来揉成团，却发现撕了一张还有一张。",
+        "options": [
+          {
+            "text": "窒息感",
+            "correct": true
+          },
+          {
+            "text": "担忧",
+            "correct": false
+          },
+          {
+            "text": "安稳",
+            "correct": false
+          },
+          {
+            "text": "开心",
+            "correct": false
+          }
+        ],
+        "hint": "像被掐脖子喘不过气"
+      }
+    },
+    {
+      "id": "W211",
+      "word": "慢性紧绷",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "长期处于紧张状态，身体和心都不敢放松、时刻警惕",
+      "example": "妈妈一直对他有很高的期待，做什么都要被评判够不够好，他的肩膀不知道从什么时候开始永远是端着的，这种慢性紧绷已经变成了他的身体记忆。",
+      "body": [
+        "胸口紧",
+        "肚子揪"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W211-scene",
+        "relation": "亲子",
+        "prompt": "妈妈一直拿他和别人家的孩子比，吃饭比睡觉比连上厕所的时间都要比，他的肩膀从初二开始就是耸着的，现在已经放不下来了。",
+        "options": [
+          {
+            "text": "乐观",
+            "correct": false
+          },
+          {
+            "text": "喜悦",
+            "correct": false
+          },
+          {
+            "text": "慢性紧绷",
+            "correct": true
+          },
+          {
+            "text": "倦怠",
+            "correct": false
+          }
+        ],
+        "hint": "长期紧张不敢放松"
+      }
+    },
+    {
+      "id": "W212",
+      "word": "焦灼煎熬",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "像被火慢慢烤着，每一秒钟都在难熬的等待中度过",
+      "example": "等大学录取通知书的那两周，他每天早上起来第一件事就是查快递，每过一天都像过一年，焦灼煎熬让他瘦了好几斤。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W212-scene",
+        "relation": "亲子",
+        "prompt": "离高考出分还有最后十二小时，他把查分网页打开在电脑上，每过一小时就去刷新一次，在家从客厅走到卧室再从卧室走回客厅，那天他走了两万步。",
+        "options": [
+          {
+            "text": "恶心",
+            "correct": false
+          },
+          {
+            "text": "开心",
+            "correct": false
+          },
+          {
+            "text": "友善",
+            "correct": false
+          },
+          {
+            "text": "焦灼煎熬",
+            "correct": true
+          }
+        ],
+        "hint": "像被火烤每一秒都难熬"
+      }
+    },
+    {
+      "id": "W213",
+      "word": "过度自责",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "不管是不是自己的错都习惯性怪自己、对自己太苛刻",
+      "example": "弟弟成绩不好他觉得是自己没辅导好，妈妈不开心他觉得自己不够乖，连下雨了他都觉得是不是自己早上忘了关窗害的，这种过度自责让朋友们都想替他松一松。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W213-scene",
+        "relation": "亲子",
+        "prompt": "弟弟成绩下滑他觉得是因为自己没好好辅导，妈妈感冒他觉得是自己没提醒加衣服，连路上看到车祸都觉得是不是自己今天选择走这条路导致的。",
+        "options": [
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "羞怯",
+            "correct": false
+          },
+          {
+            "text": "过度自责",
+            "correct": true
+          },
+          {
+            "text": "宽慰",
+            "correct": false
+          }
+        ],
+        "hint": "不管对错都怪自己"
+      }
+    },
+    {
+      "id": "W214",
+      "word": "完美焦虑",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "总怕自己做得不够好、不够完美，给自己巨大压力",
+      "example": "作文写了擦擦了写，本子都擦破了还是觉得开头不够好，已经十一点了他趴在桌上哭了出来，这种完美焦虑让他永远都不满意自己的任何东西。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W214-scene",
+        "relation": "亲子",
+        "prompt": "为了完成美术作业的最后一幅画已经撕了二十几张纸了，每一张都觉得不够完美，最后他趴在画室的地板上对着满地废纸嚎啕大哭。",
+        "options": [
+          {
+            "text": "窘迫",
+            "correct": false
+          },
+          {
+            "text": "舒畅",
+            "correct": false
+          },
+          {
+            "text": "惊喜",
+            "correct": false
+          },
+          {
+            "text": "完美焦虑",
+            "correct": true
+          }
+        ],
+        "hint": "总怕不够好巨大压力"
+      }
+    },
+    {
+      "id": "W215",
+      "word": "慢性疲惫",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "不是睡一觉能恢复的累，是长期积累的身心俱疲",
+      "example": "这学期开始他就没在十一点前睡过觉，周末也全被补课占满，他眼下的黑眼圈像画上去的，那种慢性疲惫已经毒害了他的每一个早晨。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W215-scene",
+        "relation": "亲子",
+        "prompt": "开学到现在没有一天在十二点前睡过，周末被额外补课填满偶尔有个休息日也要写作业，他的下眼睑已经泛紫俩月了。",
+        "options": [
+          {
+            "text": "慢性疲惫",
+            "correct": true
+          },
+          {
+            "text": "不服气",
+            "correct": false
+          },
+          {
+            "text": "惊喜",
+            "correct": false
+          },
+          {
+            "text": "骄傲",
+            "correct": false
+          }
+        ],
+        "hint": "长期积累的身心俱疲"
+      }
+    },
+    {
+      "id": "W216",
+      "word": "无望感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得一切都不会变好了，做什么都没用了",
+      "example": "爸妈说这个家完了过不下去了，他看着满地摔碎的东西和蹲在墙角哭的妈妈，那种无望感让他觉得天不会再亮了。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W216-scene",
+        "relation": "亲子",
+        "prompt": "爸爸的公司破产了家里欠了很多钱，妈妈说这个家可能保不住了，他坐在空荡荡的客厅里看着门口贴着的催款通知，忽然觉得整个天花板都在往下塌。",
+        "options": [
+          {
+            "text": "脆弱",
+            "correct": false
+          },
+          {
+            "text": "宽慰",
+            "correct": false
+          },
+          {
+            "text": "无望感",
+            "correct": true
+          },
+          {
+            "text": "自信",
+            "correct": false
+          }
+        ],
+        "hint": "觉得一切都不会变好"
+      }
+    },
+    {
+      "id": "W217",
+      "word": "绝望感",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "彻底看不到希望，觉得没有任何出路和可能",
+      "example": "最信任的人把手伸向不该碰的地方，他逃出去之后坐在路边浑身发抖，不是愤怒不是难过，是一种整个世界崩塌了的绝望感。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W217-scene",
+        "relation": "亲子",
+        "prompt": "爸爸的工厂倒闭欠了很多债，家里房子要卖掉还钱。那天晚上他看见爸爸一个人坐在阳台上一根接一根地抽烟，满地的烟头像星星一样密。他回房间把存了三年的压岁钱存折塞进了爸爸的枕头底下，他知道那点钱什么忙也帮不上。",
+        "options": [
+          {
+            "text": "绝望感",
+            "correct": true
+          },
+          {
+            "text": "急躁",
+            "correct": false
+          },
+          {
+            "text": "兴奋",
+            "correct": false
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          }
+        ],
+        "hint": "彻底看不到任何希望"
+      }
+    },
+    {
+      "id": "W218",
+      "word": "悲观",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "总是先看到最坏的可能，觉得事情不会有好结果",
+      "example": "不管什么好事发生他第一反应都是不会长久的，这大概是好事到头了，这种悲观已经刻进了他的思维习惯，他自己都讨厌这样但改不了。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W218-scene",
+        "relation": "亲子",
+        "prompt": "老师让每个人写十年后的自己，他拿着笔想了很久写了删删了写，最后交上去的纸是空白的，因为他真的看不到那么远的未来。",
+        "options": [
+          {
+            "text": "甜蜜",
+            "correct": false
+          },
+          {
+            "text": "悲观",
+            "correct": true
+          },
+          {
+            "text": "快乐",
+            "correct": false
+          },
+          {
+            "text": "慢性紧绷",
+            "correct": false
+          }
+        ],
+        "hint": "总先看到最坏的可能"
+      }
+    },
+    {
+      "id": "W219",
+      "word": "固执",
+      "tendency": "中性",
+      "strength": "3",
+      "meaning": "坚持自己的想法不肯变动，谁说都不听",
+      "example": "明明知道那道题自己算错了，但死犟着不改说老师没讲过这种方法，爸爸越是劝他越觉得自己有理，这种固执让两个人差点吵起来。",
+      "body": [
+        "停一下",
+        "说不清"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W219-scene",
+        "relation": "亲子",
+        "prompt": "明明知道自己错了但就是不肯认，老师说你别跟我犟了还说老师没讲过，全班都在看着，他红着脸站在那硬是不改口。",
+        "options": [
+          {
+            "text": "安然",
+            "correct": false
+          },
+          {
+            "text": "烦躁",
+            "correct": false
+          },
+          {
+            "text": "固执",
+            "correct": true
+          },
+          {
+            "text": "惊讶",
+            "correct": false
+          }
+        ],
+        "hint": "坚持自己谁说都不听"
+      }
+    },
+    {
+      "id": "W220",
+      "word": "内疚",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "觉得自己对不起别人，心里过意不去、有负担",
+      "example": "偷拿了妈妈钱包里十块钱买零食，晚上看她翻来覆去数钱嘀咕着是不是记错了，他咬着被子心里像刀割一样全是内疚。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W220-scene",
+        "relation": "亲子",
+        "prompt": "为了让妈妈同意买新手机他编了个谎话，后来看到妈妈连自己买双袜子都犹豫半天，他在床上翻来覆去一晚上第二天把手机退了。",
+        "options": [
+          {
+            "text": "安心",
+            "correct": false
+          },
+          {
+            "text": "舒畅",
+            "correct": false
+          },
+          {
+            "text": "不知所措",
+            "correct": false
+          },
+          {
+            "text": "内疚",
+            "correct": true
+          }
+        ],
+        "hint": "觉得自己对不起别人"
+      }
+    },
+    {
+      "id": "W221",
+      "word": "羡慕",
+      "tendency": "中性",
+      "strength": "3",
+      "meaning": "看到别人有而自己也想有，想成为那样的人",
+      "example": "隔壁班的教室有空调而自己班只有电扇，每次课间路过他都眼巴巴往里看一眼，心里涌起一种压也压不住的羡慕。",
+      "body": [
+        "呼吸放慢",
+        "发愣"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W221-scene",
+        "relation": "亲子",
+        "prompt": "去同桌家写作业，发现她跟妈妈聊天像朋友一样什么都说，还会互相开玩笑。他坐在旁边埋头算着数学题，其实一直在听，回了家对着自己家安静的客厅站了好一会儿才换鞋。",
+        "options": [
+          {
+            "text": "羡慕",
+            "correct": true
+          },
+          {
+            "text": "心里发沉",
+            "correct": false
+          },
+          {
+            "text": "自豪",
+            "correct": false
+          },
+          {
+            "text": "着急等待",
+            "correct": false
+          }
+        ],
+        "hint": "别人有自己也想要"
+      }
+    },
+    {
+      "id": "W222",
+      "word": "怀旧感伤",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "想起过去的事心里又温暖又酸酸的复杂感",
+      "example": "翻到以前跟小学好朋友一起拍的大头贴，照片已经泛黄了，他盯着看了好久，心里涌起一阵怀旧感伤。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W222-scene",
+        "relation": "亲子",
+        "prompt": "整理旧手机的时候翻到和小学同桌的聊天记录，两个人曾经约好要考同一所中学，现在连对方在哪个城市都不知道了。",
+        "options": [
+          {
+            "text": "被包容",
+            "correct": false
+          },
+          {
+            "text": "讨厌",
+            "correct": false
+          },
+          {
+            "text": "怀旧感伤",
+            "correct": true
+          },
+          {
+            "text": "快乐",
+            "correct": false
+          }
+        ],
+        "hint": "想起过去又暖又酸"
+      }
+    },
+    {
+      "id": "W223",
+      "word": "敬畏",
+      "tendency": "积极",
+      "strength": "3",
+      "meaning": "对伟大或超越的事物既尊敬又有点不敢靠近",
+      "example": "第一次跟爸爸去烈士陵园，看到一排排墓碑上刻着十八岁十九岁，他忽然站得特别直，内心涌起了一种从没有过的敬畏。",
+      "body": [
+        "停一下",
+        "说不清"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W223-scene",
+        "relation": "亲子",
+        "prompt": "学校礼堂请来了一位九十多岁的老兵讲抗美援朝的故事，讲到战友牺牲时老人停下来擦了擦眼泪，全场的学生没有一个人动。",
+        "options": [
+          {
+            "text": "敬畏",
+            "correct": true
+          },
+          {
+            "text": "满足",
+            "correct": false
+          },
+          {
+            "text": "难堪",
+            "correct": false
+          },
+          {
+            "text": "被控制",
+            "correct": false
+          }
+        ],
+        "hint": "尊敬又有点不敢靠近"
+      }
+    },
+    {
+      "id": "W224",
+      "word": "被轻视",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "感觉自己不被当回事，被看低了心里很不舒服",
+      "example": "小组做项目他总是被分配最不重要的工作，别人讨论也不问他的意见，他坐在角落里觉得自己完全被轻视了。",
+      "body": [
+        "嗓子堵",
+        "肩膀耸"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W224-scene",
+        "relation": "亲子",
+        "prompt": "小组讨论的时候他的方案被直接跳过没人讨论，他弱弱地举了下手想说点什么，组长看了他一眼继续讲下一个话题。",
+        "options": [
+          {
+            "text": "幸福",
+            "correct": false
+          },
+          {
+            "text": "猜忌",
+            "correct": false
+          },
+          {
+            "text": "被轻视",
+            "correct": true
+          },
+          {
+            "text": "兴奋",
+            "correct": false
+          }
+        ],
+        "hint": "不被人当回事不舒服"
+      }
+    },
+    {
+      "id": "W225",
+      "word": "被否定",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "努力或存在被判为「不对/不够」，心里一阵刺痛",
+      "example": "花了一个月学画画满怀期待地给妈妈看，她瞥了一眼说还是多花时间在学习上吧，他愣在当场，那种被否定的刺痛让他整晚都没睡着。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W225-scene",
+        "relation": "亲子",
+        "prompt": "他拿着自己创作的第一首歌兴冲冲给家人听，爸爸说别搞这些没用的好好读书，他把耳机戴上把音量调到最大，但眼泪还是顺着耳机线滴了下来。",
+        "options": [
+          {
+            "text": "感激",
+            "correct": false
+          },
+          {
+            "text": "被尊重",
+            "correct": false
+          },
+          {
+            "text": "遗憾",
+            "correct": false
+          },
+          {
+            "text": "被否定",
+            "correct": true
+          }
+        ],
+        "hint": "被判不对不够心里刺痛"
+      }
+    },
+    {
+      "id": "W226",
+      "word": "被指责",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "被人当面批评和怪罪，心里又难受又想辩解",
+      "example": "弟弟打碎的东西被嫁祸到他头上，全家人轮番说他毛手毛脚，他站在客厅中间被一圈指头指着，他想辩解却被更大的声音压回来，被指责的滋味像被钉在墙上。",
+      "body": [
+        "想躲开",
+        "眼眶热"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W226-scene",
+        "relation": "亲子",
+        "prompt": "家里丢了钱第一个疑犯就是他，全家人轮番来审问他，甚至连他从小偷过东西的陈年旧事都翻出来了，他坐在客厅沙发上被一圈人围着，像在接受审判。",
+        "options": [
+          {
+            "text": "笃定",
+            "correct": false
+          },
+          {
+            "text": "成就感",
+            "correct": false
+          },
+          {
+            "text": "焦虑",
+            "correct": false
+          },
+          {
+            "text": "被指责",
+            "correct": true
+          }
+        ],
+        "hint": "被当面批评又想辩解"
+      }
+    },
+    {
+      "id": "W227",
+      "word": "被控制",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "自己的选择和自由被他人限制，心里想挣脱",
+      "example": "妈妈连他每天穿什么袜子都要安排，跟谁交朋友也要审查，他把房门锁上在日记本上写：我连呼吸都要打报告吗？这种被控制的感觉让他想砸墙。",
+      "body": [
+        "眼眶热",
+        "想躲开"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W227-scene",
+        "relation": "亲子",
+        "prompt": "妈妈把她所有的社交账号密码都记在了本子上，跟谁聊天聊了什么内容都要检查，她觉得自己像个犯人而不是女儿。",
+        "options": [
+          {
+            "text": "鼓舞",
+            "correct": false
+          },
+          {
+            "text": "轻快",
+            "correct": false
+          },
+          {
+            "text": "被控制",
+            "correct": true
+          },
+          {
+            "text": "倦怠",
+            "correct": false
+          }
+        ],
+        "hint": "选择自由被限制想挣脱"
+      }
+    },
+    {
+      "id": "W228",
+      "word": "被冷落",
+      "tendency": "消极",
+      "strength": "3",
+      "meaning": "被晾在一边没人理没人问，心里凉凉的",
+      "example": "班上的小团体聊得热火朝天，他试着插了一句话没人接，空气安静了两秒话题又转到了别处，他默默退回座位，那种被冷落比被打了一拳还疼。",
+      "body": [
+        "肩膀耸",
+        "嗓子堵"
+      ],
+      "relation": "亲子",
+      "scene": {
+        "id": "W228-scene",
+        "relation": "亲子",
+        "prompt": "她精心准备了三个多小时的生日派对结果大部分人说来不了了，来的几个人也提前走了，她一个人对着蛋糕吹蜡烛的时候蜡油滴到了手上她都没感觉。",
+        "options": [
+          {
+            "text": "软软的安心",
+            "correct": false
+          },
+          {
+            "text": "被冷落",
+            "correct": true
+          },
+          {
+            "text": "过度自责",
+            "correct": false
+          },
+          {
+            "text": "充实",
+            "correct": false
+          }
+        ],
+        "hint": "被晾一边没人理心里凉"
+      }
+    },
+    {
+      "id": "DEMO-C1",
+      "word": "委屈",
+      "tendency": "消极",
+      "strength": "2",
+      "meaning": "觉得自己被误解或不被体谅，想被看见却说不出口",
+      "example": "",
+      "body": [],
+      "relation": "夫妻",
+      "demo": true,
+      "scene": {
+        "id": "DEMO-C1-scene",
+        "relation": "夫妻",
+        "prompt": "晚饭后你说今天很累，对方回了一句「谁不累」。你停下筷子，没再说话，胸口发紧，又觉得自己不该计较。",
+        "options": [
+          {
+            "text": "委屈",
+            "correct": true
+          },
+          {
+            "text": "喜悦",
+            "correct": false
+          },
+          {
+            "text": "期待",
+            "correct": false
+          },
+          {
+            "text": "安心",
+            "correct": false
+          }
+        ],
+        "hint": "被误解后说不出口的那一下"
+      }
+    }
+  ]
+}
