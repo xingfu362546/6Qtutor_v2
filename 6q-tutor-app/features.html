@@ -382,7 +382,7 @@
       </p>
       <div class="hero__actions">
         <a class="hero__btn hero__btn--primary" href="home-app.html" target="_blank" rel="noreferrer">打开 APP 原型 ↗</a>
-        <a class="hero__btn" href="http://127.0.0.1:8878/index.html?leaf=content" target="_blank" rel="noreferrer">打开后台 ↗</a>
+        <a class="hero__btn" id="admin-link" href="http://127.0.0.1:8878/index.html?leaf=content" target="_blank" rel="noreferrer">打开后台 ↗</a>
       </div>
       <p class="hero__meta">版本 v2.0.0 · 更新日期 <span id="updated">—</span> · 入口仅提供 APP 原型与 6Q AI 管理端后台；文献列可点击打开 Obsidian 笔记 · 版本迭代规则：默认第三位递增（2.0.0 → 2.0.1），明确要求时才升次版本</p>
     </header>
@@ -484,13 +484,21 @@
     </p>
   </div>
 
-  <script src="features-data.js?v=1"></script>
+  <script src="features-data.js?v=2"></script>
   <script>
   (function () {
     "use strict";
 
     var DATA = window.TUTOR_FEATURES;
     if (!DATA) { document.getElementById("groups").innerHTML = '<div class="empty">功能清单数据未加载</div>'; return; }
+
+    var IS_LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    function resolveAdmin(raw) {
+      return String(raw).replace(/^http:\/\/127\.0\.0\.1:8878/, IS_LOCAL ? "http://127.0.0.1:8878" : "../sixQEducation-admin-replica");
+    }
+    var adminBtn = document.getElementById("admin-link");
+    if (adminBtn) adminBtn.href = resolveAdmin(adminBtn.getAttribute("href"));
+    if (DATA.adminHref) DATA.adminHref = resolveAdmin(DATA.adminHref);
 
     var STATUS = {
       done: "原型已实现",
@@ -532,7 +540,8 @@
       if (!f.entry) return '<span class="entry-none">—</span>';
       if (!f.entry.href) return '<span class="entry-none">' + esc(f.entry.label || "—") + "</span>";
       var admin = String(f.entry.href).indexOf("http://127.0.0.1:8878") === 0;
-      return '<a class="entry-link' + (admin ? " entry-link--admin" : "") + '" href="' + esc(f.entry.href) + '" target="_blank" rel="noreferrer">' + esc(f.entry.label) + " ↗</a>";
+      var href = admin ? resolveAdmin(f.entry.href) : f.entry.href;
+      return '<a class="entry-link' + (admin ? " entry-link--admin" : "") + '" href="' + esc(href) + '" target="_blank" rel="noreferrer">' + esc(f.entry.label) + " ↗</a>";
     }
     function refsCell(refs) {
       if (!refs || !refs.length) return '<span class="muted">—</span>';

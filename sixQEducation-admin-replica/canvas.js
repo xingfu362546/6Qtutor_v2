@@ -1166,7 +1166,9 @@ function stamp() {
 function renderChrome() {
   var box = document.getElementById("top-actions");
   if (!box) return;
-  box.innerHTML = '<a class="top-feature-link" href="http://127.0.0.1:8877/features.html" target="_blank" rel="noreferrer">← 回到功能清单</a><span class="who">管理员</span>';
+  var localHost = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+  var featureHref = localHost ? "http://127.0.0.1:8877/features.html" : "../6q-tutor-app/features.html";
+  box.innerHTML = '<a class="top-feature-link" href="' + featureHref + '" target="_blank" rel="noreferrer">← 回到功能清单</a><span class="who">管理员</span>';
 }
 function publish() {
   var list = problems();

@@ -33,6 +33,13 @@ python -m http.server 8878 --bind 127.0.0.1
 - UI 设计总览（独立页面，不挂在功能清单中）：<http://127.0.0.1:8877/ui-design.html>
 - 后台管理端：<http://127.0.0.1:8878/index.html?leaf=content>
 
+## Cloudflare Pages 部署
+
+- 构建输出目录使用仓库根目录 `/`（无需构建命令）。
+- 根路径 `/` 自动跳转到 `6q-tutor-app/features.html`（功能清单主页）。
+- 根 `_redirects` 提供 `/features.html`、`/ui-design.html`、`/home-app.html` 别名；若将输出目录设为 `6q-tutor-app`，`/` 同样会跳转到 `features.html`。
+- 线上环境（非 localhost）功能清单的「打开后台」与后台条目自动指向 `../sixQEducation-admin-replica/index.html?...`，后台「← 回到功能清单」自动指向 `../6q-tutor-app/features.html`。
+
 ## 本次更新（2026-12-17）
 
 - 功能清单版本标注为 **v2.0.0**，写入版本迭代规则（默认第三位递增）。
