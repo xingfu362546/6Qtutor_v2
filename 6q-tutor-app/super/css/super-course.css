@@ -3,12 +3,17 @@
    - 课程页：按源码复刻，隐藏首页品牌栏；
    - 导学师：作为新页面在壳内打开，隐藏品牌栏与底部固定 Tab，直到退回到超级爸妈首页。 */
 .q6-course-view[hidden],
+.q6-study-view[hidden],
 .q6-scroll[hidden],
 .q6-tutor-view[hidden] {
   display: none !important;
 }
 
 .q6-frame.view-course .q6-top {
+  display: none;
+}
+
+.q6-frame.view-study .q6-top {
   display: none;
 }
 
@@ -21,6 +26,7 @@
 }
 
 .q6-screen.is-course .q6-statusbar,
+.q6-screen.is-study .q6-statusbar,
 .q6-screen.is-tutor .q6-statusbar {
   background: #fff;
 }

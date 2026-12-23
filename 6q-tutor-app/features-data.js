@@ -37,7 +37,7 @@ window.TUTOR_FEATURES = {
         "点底部 Tab 或页内 hash 链接 → 只更新 location.hash → hashchange 只切换视图与内部 iframe src。",
         "切到导学师视图：外层 .q6-frame 加 view-tutor、.q6-screen 加 is-tutor → CSS 隐藏 .q6-top 与 .q6-tabs，iframe 自动撑满余下高度；退回 #/home 或 #/course 时移除对应 class，Tab 恢复，外壳坐标全程不变。",
         "导学师内点工具 / 评 / 返回 → postMessage 让外壳改 hash；浏览器前进后退也按 hash 路由回放。",
-        "路由清单：#/home；#/course[?unlock=N]；#/tutor/flow[?screen=hello|quiz][?review=1]；#/tutor/sifang[?review=1]；#/tutor/baoshan[?mountain=room|wiggle|door][?review=1]；#/tutor/abc?ci=&li=&ki=&group=&case=&role=；#/tutor/ping?ci=&li=&ki=&role=；#/tutor/emotion-guide?mode=word|scene[&review=1]；#/tutor/emotion-draw?mode=；#/tutor/emotion-study；#/tutor/emotion。"
+        "路由清单：#/home；#/course[?unlock=N]；#/study[?id=]；#/tutor/flow[?screen=hello|quiz][?review=1]；#/tutor/sifang[?review=1]；#/tutor/baoshan[?mountain=room|wiggle|door][?review=1]；#/tutor/abc?ci=&li=&ki=&group=&case=&role=；#/tutor/ping?ci=&li=&ki=&role=；#/tutor/emotion-guide?mode=word|scene[&review=1]；#/tutor/emotion-draw?mode=；#/tutor/emotion-study；#/tutor/emotion。"
       ],
       data: [
         "入口与路由表：super/js/super-app.js（TUTOR_PAGES / parseHash / hashFor / tutorSrcFor）。",
@@ -451,20 +451,22 @@ window.TUTOR_FEATURES = {
       id: "03-05", group: "map", category: "app", module: "学节点",
       name: "学节点（直播 / 短视频 / 线上课程）",
       desc: [
-        "学节点分三种子类型：直播、短视频、线上课程（每循环 ki=0/2/4）。内容卡「开始学习」→ 固定壳路由 #/tutor/live | short-video | column，进入复刻的直播间 / 短视频竖屏 / 专栏详情页。",
-        "学完点「返回学习地图」→ sessionStorage tutor-learn-return → 地图 consumeLearnReturn：节点点亮并推进光标。",
-        "后台 6Q AI 内容配置抽屉仍按 learnKind 从三张维护列表单选（CONTENT_CATALOG）；与学员端共用 localStorage tutor-content-catalog-v1（先打开后台初始化）。"
+        "学节点分三种子类型：直播、短视频、线上课程（每循环 ki=0/2/4）。点击内容卡「开始学习」先弹出**温馨提醒页**告知将前往【直播间 / 短视频 / 线上课程名称】学习；确认后跳转，取消则留在原地。",
+        "完成指标改为按行为自动判定（返回按钮只返回，不再直接算学完）：后台每个学节点可开启 / 不开启「按观看秒数」配置（不设固定秒数）。不开启：直播进入直播间即算学完、短视频进入播放页并开始播放即算学完、线上课程进入对应产品学习详情页即算学完；开启：按累计有效观看秒数达标才算学完（仅页面在前台且播放中计时，直播 / 短视频 / 线上课程通用）。",
+        "线上课程：后台改为**选择一个线上课程商品**（不再是专栏/产品）；未拥有该商品对应产品资格 → 进入课程商品详情页（不完成节点）；拥有资格 → 进入对应产品的学习详情页（复刻超级爸妈 APP 底部「学习」Tab → 线上课程学习详情页）。",
+        "返回学习地图写 sessionStorage tutor-learn-return（done 标记）；达标才点亮节点并推进光标；未达标提示「本次还没达到学完要求…」且不推进，可再进入继续累计。"
       ],
       biz: [
-        "点学 xue → press → closeCard → routeLearn(ci,li,ki) → LearnData.pickId → goTutorRoute；返回后 consumeLearnReturn 完成进度。",
-        "正式版：按发布配置 targetId、记录开始/完成时间入导学档案；线上课程资格区分商品详情与学习详情。"
+        "点学 xue → press → closeCard → routeLearn(ci,li,ki) → openLearnReminder 展示目标名称与学完条件 → 确认 routeLearnDirect：直播 #/tutor/live；短视频 #/tutor/short-video；线上课程按资格 postMessage q6-view study（mode=online|product）→ home-app #/study；返回时 consumeLearnReturn 依据 done 判断是否完成。",
+        "直播 / 短视频 / 学习详情页用 LearnData.getRule(role:ci-li-ki) 读取秒数开关：未开启自动 completeNode；开启则每秒前置可见时 addWatched(1)，达到阈值自动完成并回写 localStorage tutor-learn-progress-v1；页面展示学完条件/已观看秒数/已学完状态。",
+        "学习 Tab：home-app 底部「学习」→ #/study；学习详情页复刻课程封面、状态卡（学习中/进度条/有效期）、目录课时、去学习与返回；未拥有资格展示商品详情页并可「立即购买（演示开通）」切换为学习详情页。"
       ],
       data: [
-        "后台列表：直播 → live/live/room/list；短视频 → video/short/video/list；线上课程专栏 → goods/online/specialColumn/list（content-admin.js）。",
-        "学员端 learn-data.js + 三页 live.html / short-video.html / column-course.html。"
+        "后台列表：直播 → live/live/room/list；短视频 → video/short/video/list；线上课程商品 → goods/api/goods/onlineGoodsList（content-admin.js，维度：商品ID/线上课程商品/关联课程产品/课程类型/状态）；学节点抽屉含「完成指标」开关 f-learn-sec-on 与秒数输入 f-learn-sec。",
+        "学员端 learn-data.js：getRule/setRule（localStorage tutor-learn-rules-v1，默认 {secondsEnabled:false}）、getProgress/isCompleted/completeNode/addWatched（localStorage tutor-learn-progress-v1）、hasOnlineQual（localStorage tutor-online-owned-v1，默认 88001 已拥有）；live.html / short-video.html / super/js/study-online.js（学习 Tab、学习详情、商品详情）/ study-online.css。"
       ],
       plan: [
-        "接真实接口与资格判断；线上课程完课口径与导学档案学练评明细上报。"
+        "正式版：后台发布节点完成指标与线上课程商品绑定；直播/短视频/线上课程播放器上报真实播放进度与有效时长；资格来自资格中心订单核销；完成记录入导学档案学习记录。"
       ],
       status: "done",
       entry: { label: "APP · 学节点（直播间）", href: "home-app.html#/tutor/live?id=10021" },
@@ -659,21 +661,21 @@ window.TUTOR_FEATURES = {
       name: "工具 · ABC 对练（角色接力 + 模拟语音 + 判定扣心）",
       desc: [
         "来源：《秋香需要资料.docx》五、ABC 对练（5.1 四组练习标准 / 5.2 案例 12 道 / 5.3 改写规范 / 5.4 自评清单）。四组练习技术：聆听四步 / 一致性表达 / 吵架暂停 / 辅导对练；每组有可观察的判定维度（合格标准 / 不合格表现）。",
-        "每个练节点绑定 1 组练习技术 + 1 道案例；进入先看本组判定维度说明，然后 A 表达方 → B 聆听方 → C 观察评判方接力各发言 1 次，共 3 幕。A 以案例当事人身份说事实 + 情绪（至少说出情绪词）；B 用本组技术回应；C 先点选 B 最关键的一句，再语音说理由。",
+        "每个练节点绑定 1 组练习技术 + 1 道案例；进入先看本组判定维度说明，然后 A 表达方 → B 聆听方 → C 观察评判方接力各发言 1 次，共 3 幕。A 以案例当事人身份说事实 + 情绪（至少说出情绪词）；B 用本组技术回应；C 不再点选句子，直接语音点评：提到自己在第二幕说过的内容 + 理由命中本组判定维度。",
         "血量规则：进入节点满血 3 颗心；每次发言判「不准确」扣 1 颗心；扣到 0 立即结束、本次不通过，可「再测一次」恢复 3 颗心重开同一道案例（从 A 重演）；剩 1–3 颗心完成三幕即通过。通过不发宝箱/积分，结算展示剩余心数与三幕评语。",
         "版式为沉浸式语音舞台（参考语音对话模板，不用传统对话气泡）：深青夜色小院背景（暖灯、窗影、星点、飘叶）+ 顶部返回圆钮 / 计时胶囊 / 右侧三颗心 + 顶部小字「ABC 对练 · 组名」；舞台中央放大 Q仔 形象（当前统一用 Q仔 哭脸 GIF assets/abc/qzai-cry.gif）承载说话角色，带暖色光晕、漂浮泪滴与「Q仔 · 说话人」名牌；下方居中显示案例原话字幕；再往下是字幕式记录区（深色半透明字幕条，非左右聊天气泡）：**每幕只展示当幕**——换幕清空 `#chat`，`#role-tip` 仅写本幕任务（不堆积三幕说明），当幕用户发言流式上屏（角色小徽标 +「你 · 角色 · …」+ 逐字字幕）；判定结果不再堆在字幕区，改为独立弹窗告知（先显示「正在思考你的话…」spinner，再显示 ✓ 准确 / ✕ 不准确、原因、命中维度、扣心说明与「继续下一幕 / 知道了，继续 / 查看结果」按钮；不准确时先给原因，约 1.15s 后扣 1 颗心并更新弹窗与顶栏心数，点按钮后才进入下一幕）；底部居中声波（作答时变金色加速）、三枚大按钮：左「键盘」切换文字输入、中「语音作答」橙色圆钮、右「踩雷」演示扣心。Q仔 在听 / 思考时只轻微左右倾听摆动（不放大不改尺寸），判定准确点头、不准确垂头。判定标准：按本组判定维度判二值（准确 / 不准确）。发言判不准确时先展示「正在思考你的话 → 不符合标准的原因」，最后才扣 1 颗心。原型语音为模拟流式（点击麦克风把示范回答逐字流进字幕）；另有「踩雷」与「键盘」便于演示。"
       ],
       biz: [
         "地图练节点 abc → #/tutor/abc?ci=&li=&ki=&role=（可带 ?group=listen4|consistent|pause|counsel&case=ABC-xx）→ AbcData.configFor() 取本节点练习组 + 案例 → intro 说明页展示本组维度 → 开始对练。",
         "每幕：幕布提示角色 → `#role-tip` 只展示本幕要做的事 → 语音/键盘作答 → 模拟语音听写（约 620ms）→ 文字逐字流式上屏（约 30ms/字）→ 独立判定弹窗先「正在思考你的话…」→ 展示 ✓/✕、原因、命中维度与继续按钮；不准确先给原因（约 1150ms）再扣 1 心并更新弹窗与顶栏心数，点按钮后进下一幕（beginRole 清空字幕区，不跨幕堆积）→ 若 0 心立即 finish(false)，否则第三幕后 finish(true)。",
-        "C 幕：展示 B 回答拆出的句子列表，必先点选一句再作答；未点选语音作答会 toast 提示。judgeC 先校关键句定位，再校理由是否命中本组判定维度、结论是否与 B 实际判定一致。",
+        "C 幕：取消点选关键句与观察面板，直接语音/键盘作答。judgeC 先校发言是否提及用户在第二幕说过的话（mentionsB：原句片段或关键词二元组重合），再校理由是否命中本组判定维度、结论是否与 B 实际判定一致。", 
         "结算：写 localStorage tutor-abc[role:ci-li-ki]（passed / lastHearts / bestHearts / attempts / rounds）与 tutor-abc-records 最近 30 条；底栏「继续学习」→ 补齐 tutor-map 落点并 TutorEmbed.go('proto.html?from=practice') 回导学师学习地图；「再测一次」同案例恢复 3 心从 A 重演。"
       ],
       data: [
-        "abc-data.js：GROUPS（4 组判定维度 / B 合格关键词 / B 不合格关键词 / C 观察关键词 / 示范模板）、CASES（12 道：说话人、情境原话、场景、所属格、练习技术、默认组、情绪词、事实关键词、A 标准/踩雷答法）、judgeA/judgeB/locateKey/judgeC、demoText、configFor。",
+        "abc-data.js：GROUPS（4 组判定维度 / B 合格关键词 / B 不合格关键词 / C 观察关键词 / 示范模板）、CASES（12 道：说话人、情境原话、场景、所属格、练习技术、默认组、情绪词、事实关键词、A 标准/踩雷答法）、judgeA/judgeB/locateKey/mentionsB/judgeC、demoText(which, groupId, caseId, bResult, bText)、configFor。",
         "路由：工具 key = abc；super-app.js TUTOR_PAGES.abc、tutor-embed.js 解析 abc.html、abc.html 顶层自动跳 home-app.html#/tutor/abc。",
-        "状态：hearts=3、rounds[]（role/ok/reason/hits/picked）、bResult（sentences/keyIndex）、pickedIndex；localStorage tutor-abc / tutor-abc-records；sessionStorage tutor-abc-return。",
-        "判定规则：A=事实 + 至少一个情绪词；B=命中本组合格关键词且不命中不合格关键词（一致性表达另判「我+感受」及行为/影响线索）；C=选对关键句 + 理由命中本组维度关键词且结论与 B 实际结果一致。正式版把本组维度与合格标准交模型判定（后台练题库可配）。"
+        "状态：hearts=3、rounds[]（role/ok/reason/hits）、bResult（sentences/keyIndex）、bText（第二幕用户原话）；localStorage tutor-abc / tutor-abc-records；sessionStorage tutor-abc-return。",
+        "判定规则：A=事实 + 至少一个情绪词；B=命中本组合格关键词且不命中不合格关键词（一致性表达另判「我+感受」及行为/影响线索）；C=发言提及第二幕说过的内容 + 理由命中本组维度关键词且结论与 B 实际结果一致。正式版把本组维度与合格标准交模型判定（后台练题库可配）。"
       ],
       plan: [
         "正式版：语音接 ASR（Web Speech / 端上语音）→ 流式转写；模型按后台「练题库」的练习组判定维度 + 案例上下文判准确/不准确并给出理由；扣心与结果上报学习记录 / 导学档案。",

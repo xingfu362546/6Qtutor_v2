@@ -294,11 +294,6 @@
     background: #ffd08a; animation: blink .8s steps(2) infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }
-  .pick-quote {
-    padding: 4px 10px; border-radius: 10px; background: rgba(47, 157, 181, .28);
-    border: 1px solid rgba(130, 220, 236, .34);
-    font-size: 11px; line-height: 1.4; font-weight: 700; color: #d9f7fd; text-align: center;
-  }
 
   /* ---------- verdict modal（独立弹窗告知判定结果） ---------- */
   .vm-mask {
@@ -346,26 +341,6 @@
   .vm-card.bad .vm-foot { color: #c14a50; }
   .vm-continue { margin-top: 14px; }
 
-  /* ---------- observation panel (C role) ---------- */
-  .obs {
-    flex: none; width: 100%; margin-top: 6px; padding: 10px 11px; border-radius: 16px;
-    background: rgba(8, 28, 36, .62); border: 1px solid rgba(120, 220, 235, .36);
-    backdrop-filter: blur(10px);
-  }
-  .obs[hidden] { display: none !important; }
-  .obs-head { font-size: 11.5px; font-weight: 900; color: #9fe8f5; }
-  .obs-lines { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
-  .obs-line {
-    display: flex; align-items: flex-start; gap: 7px; width: 100%; text-align: left;
-    padding: 8px 9px; border-radius: 10px; border: 1px solid rgba(140, 220, 235, .26);
-    background: rgba(255, 255, 255, .08); font: inherit; font-size: 12px; line-height: 1.45;
-    font-weight: 650; color: #eafcff; cursor: pointer;
-  }
-  .obs-line .no { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(47, 157, 181, .4); color: #dff8ff; font-size: 10px; font-weight: 900; }
-  .obs-line.on { border-color: #6fd8ea; background: rgba(47, 157, 181, .34); box-shadow: 0 0 0 2px rgba(111, 216, 234, .2); }
-  .obs-line.on .no { background: #2f9db5; color: #fff; }
-  .obs-line:disabled { cursor: default; opacity: .72; }
-  .obs-line.locked { pointer-events: none; }
 
   /* ---------- composer ---------- */
   .composer {
@@ -511,7 +486,7 @@
   }
   .result[hidden] { display: none !important; }
   .result::-webkit-scrollbar { display: none; }
-  .phone.is-result .relay, .phone.is-result .main, .phone.is-result .composer, .phone.is-result .obs { display: none !important; }
+  .phone.is-result .relay, .phone.is-result .main, .phone.is-result .composer { display: none !important; }
   .res-hearts { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
   .res-hearts .heart { width: 42px; height: 42px; animation: heartPop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
   .res-hearts .heart:nth-child(2) { animation-delay: .1s; }
@@ -636,10 +611,6 @@
           </div>
         </div>
 
-        <div class="obs" id="obs" hidden>
-          <div class="obs-head">① 点选 B 最关键的一句，② 再语音说出理由 / 问题</div>
-          <div class="obs-lines" id="obs-lines"></div>
-        </div>
       </main>
 
       <section class="composer" id="composer">
@@ -893,8 +864,7 @@
     el.className = "cap me role-" + roleKey;
     el.innerHTML =
       '<div class="cap-meta"><span class="cap-r">' + roleKey + '</span><span>你 · ' + esc(def.name) + ' · ' + toLine + '</span></div>' +
-      '<div class="cap-text"><span class="tx"></span><i class="caret"></i></div>' +
-      '<div class="pick-quote" hidden></div>';
+      '<div class="cap-text"><span class="tx"></span><i class="caret"></i></div>';
     $("chat").appendChild(el);
     scrollBottom();
     return el;
@@ -907,7 +877,7 @@
       ? ("用「" + caseObj.speaker + "」的身份，把发生的事 + 此刻的感受说给 Q仔 听。")
       : state.cur === "B"
       ? ("用本组技术「" + group.name + "」——" + group.tagline + "，对 Q仔 说。")
-      : "先点选 B 最关键的一句，再语音对 Q仔 说出理由。";
+      : "回顾你在第二幕说过的话，用语音对 Q仔 说出你的点评理由。";
     $("role-tip").innerHTML = "本幕你是 <b>" + state.cur + " " + esc(def.name) + "</b> · " + esc(extra);
   }
   function setBusy(busy, listenText) {
@@ -923,31 +893,6 @@
     } else {
       box.hidden = true;
     }
-  }
-
-  /* ---------- observation panel (C) ---------- */
-  function paintObs() {
-    var obs = $("obs");
-    var lines = $("obs-lines");
-    if (state.cur !== "C" || !state.bResult || !state.bResult.sentences || !state.bResult.sentences.length) {
-      obs.hidden = true;
-      return;
-    }
-    obs.hidden = false;
-    lines.innerHTML = "";
-    state.bResult.sentences.forEach(function (s, i) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "obs-line" + (state.pickedIndex === i ? " on" : "");
-      btn.innerHTML = '<span class="no">' + (i + 1) + '</span><span>' + esc(s) + '</span>';
-      btn.onclick = function () {
-        if (state.busy || state.locked || state.phase !== "play") return;
-        state.pickedIndex = i;
-        paintObs();
-      };
-      lines.appendChild(btn);
-    });
-    obs.classList.toggle("locked", state.busy || state.locked);
   }
 
   /* ---------- start / roles ---------- */
@@ -982,8 +927,6 @@
     $("chat").innerHTML = "";
     $("kb").hidden = true;
     $("kb-input").value = "";
-    $("obs").hidden = true;
-    $("obs-lines").innerHTML = "";
     paintHearts(null);
     paintCaseCard();
     later(function () { paintRoleTip(); paintRelay(); }, 0);
@@ -1001,13 +944,12 @@
     $("curtain-badge").textContent = roleKey;
     $("curtain-badge").style.background = roleKey === "A" ? "#ef9a3e" : roleKey === "B" ? "#45b06f" : "#2f9db5";
     $("curtain-t").textContent = "现在你是" + def.name;
-    $("curtain-s").textContent = def.task + (roleKey === "C" ? "（先点选 B 的关键句）" : "");
+    $("curtain-s").textContent = def.task;
     $("curtain").classList.add("on");
     paintRoleTip();
     paintRelay();
     later(function () {
       $("curtain").classList.remove("on");
-      if (roleKey === "C") paintObs();
       if (typeof done === "function") done();
     }, 1250);
   }
@@ -1019,7 +961,6 @@
     setBusy(false);
     $("kb").hidden = true;
     $("kb-input").value = "";
-    $("obs").hidden = true;
     /* 每一幕只保留本幕的内容：清空上一幕的字幕/记录，不跨幕堆积 */
     $("chat").innerHTML = "";
     addSys("第 " + (ROLE_ORDER.indexOf(roleKey) + 1) + " 幕 · 你是 " + roleKey + " " + D.ROLES[roleKey].name);
@@ -1049,11 +990,7 @@
   }
   function voiceAnswer(which) {
     if (state.phase !== "play" || state.busy || state.locked) return;
-    if (state.cur === "C" && state.pickedIndex == null) {
-      toast("先点选 B 最关键的一句，再语音说理由");
-      return;
-    }
-    var text = D.demoText(currentDemoKey(which), group.id, caseObj.id, state.bResult);
+    var text = D.demoText(currentDemoKey(which), group.id, caseObj.id, state.bResult, state.bText);
     startTurn(text);
   }
 
@@ -1062,7 +999,6 @@
     if (!text) { toast("还没有内容，先说一句吧"); return; }
     state.busy = true;
     $("kb").hidden = true;
-    $("obs").classList.add("locked");
     $("mic-btn").disabled = true;
     $("bad-btn").disabled = true;
     $("kb-send").disabled = true;
@@ -1073,11 +1009,6 @@
     paintRoleTip();
 
     var bubble = addUserBubble(state.cur);
-    if (state.cur === "C" && state.bResult && typeof state.pickedIndex === "number") {
-      var q = bubble.querySelector(".pick-quote");
-      q.hidden = false;
-      q.textContent = "我选的是第 " + (state.pickedIndex + 1) + " 句：「" + state.bResult.sentences[state.pickedIndex] + "」";
-    }
     var tx = bubble.querySelector(".tx");
     var caret = bubble.querySelector(".caret");
 
@@ -1117,10 +1048,6 @@
   };
   $("kb-send").onclick = function () {
     if (state.busy || state.locked) return;
-    if (state.cur === "C" && state.pickedIndex == null) {
-      toast("先点选 B 最关键的一句，再输入理由");
-      return;
-    }
     var v = $("kb-input").value.trim();
     if (!v) { toast("还没有内容，先说一句吧"); return; }
     startTurn(v);
@@ -1186,16 +1113,15 @@
         state.bResult = res;
         state.bText = text;
       } else {
-        res = D.judgeC(group.id, state.bResult, state.pickedIndex, text);
+        res = D.judgeC(group.id, state.bResult, state.bText, text);
       }
       state.rounds.push({
         role: cur, text: text, ok: !!res.ok, reason: res.reason,
-        hits: res.hits || [], picked: state.pickedIndex
+        hits: res.hits || []
       });
       setQzai(res.ok ? "nod" : "droop");
       paintVerdictModal(cur, res);
       state.locked = true;
-      $("obs").classList.add("locked");
       setBusy(false);
       if (!res.ok) {
         /* 先展示原因，再扣心；心数变化后等用户点按钮继续 */
@@ -1221,7 +1147,6 @@
     setQzai("");
     state.locked = false;
     setBusy(false);
-    $("obs").classList.remove("locked");
     var idx = ROLE_ORDER.indexOf(state.cur);
     if (state.hearts <= 0) { finish(false); return; }
     if (idx >= ROLE_ORDER.length - 1) { finish(true); return; }
@@ -1256,7 +1181,6 @@
     state.busy = true;
     setQzai("");
     closeVerdictModal();
-    $("obs").hidden = true;
     $("listening").hidden = true;
     $("curtain").classList.remove("on");
     $("phone").classList.add("is-result");

@@ -614,6 +614,38 @@
   .toast.show { display: block; animation: rise .3s ease; }
   @keyframes rise { from { transform: translateY(10px); opacity: 0; } }
 
+  /* 学节点温馨提醒页（点击内容卡「开始学习」后，确认前往对应学习页） */
+  .learn-mask {
+    position: absolute; inset: 0; z-index: 58; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(28, 28, 30, .46); animation: fadeIn .2s ease both;
+  }
+  .learn-mask[hidden] { display: none !important; }
+  .learn-sheet {
+    width: 100%; max-width: 320px; padding: 20px 18px 16px; border-radius: 22px;
+    background: #fff; color: #3c322c; text-align: center;
+    box-shadow: 0 22px 48px -20px rgba(20, 20, 20, .45);
+    animation: cardIn .28s cubic-bezier(.34,1.35,.64,1) both;
+  }
+  .learn-sheet__ico {
+    width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 16px;
+    display: grid; place-items: center; font-size: 25px; background: #fff1e2;
+  }
+  .learn-sheet__kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #c59060; }
+  .learn-sheet h3 { margin: 5px 0 0; font-size: 18px; line-height: 1.35; }
+  .learn-sheet__name {
+    margin: 10px 0 0; padding: 9px 11px; border-radius: 12px; background: #faf6f1;
+    font-size: 14px; font-weight: 800; color: #3c322c; line-height: 1.5;
+  }
+  .learn-sheet__desc { margin: 9px 0 0; font-size: 12.5px; line-height: 1.65; color: #6a5648; }
+  .learn-sheet__rule { margin: 9px 0 0; padding: 8px 10px; border-radius: 10px; background: #fff6e9; border: 1px dashed #f0d3b0; font-size: 11.5px; line-height: 1.55; color: #8a5b2b; font-weight: 700; }
+  .learn-sheet__actions { margin-top: 14px; display: flex; gap: 8px; }
+  .learn-sheet__actions button {
+    flex: 1; height: 42px; border: 0; border-radius: 12px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .learn-sheet__cancel { background: #f4efe8; color: #7a6a5c; }
+  .learn-sheet__go { background: linear-gradient(180deg, #ffb35c, #f08a2a); color: #fff; box-shadow: 0 6px 16px -8px rgba(240, 138, 42, .8); }
+  .learn-sheet__cancel:active, .learn-sheet__go:active { transform: scale(.97); }
+
   /* ---------- review book: starry knowledge map (full constellation) ---------- */
   .review {
     position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column;
@@ -1341,6 +1373,21 @@
       </div>
     </section>
 
+    <div class="learn-mask" id="learn-mask" hidden>
+      <div class="learn-sheet" role="dialog" aria-modal="true" aria-labelledby="learn-title">
+        <div class="learn-sheet__ico" id="learn-ico">📚</div>
+        <p class="learn-sheet__kicker" id="learn-kicker">温馨提示 · 即将离开导学师</p>
+        <h3 id="learn-title">即将前往学习</h3>
+        <p class="learn-sheet__name" id="learn-name"></p>
+        <p class="learn-sheet__desc" id="learn-desc"></p>
+        <p class="learn-sheet__rule" id="learn-rule"></p>
+        <div class="learn-sheet__actions">
+          <button class="learn-sheet__cancel" id="learn-cancel" type="button">取消</button>
+          <button class="learn-sheet__go" id="learn-confirm" type="button">确认前往</button>
+        </div>
+      </div>
+    </div>
+
     <div class="whiteout" id="whiteout" aria-hidden="true"></div>
     <div id="greet-host"><img class="fallback" src="assets/sketch/qzai-book.png" alt="Q仔"></div>
     <div class="toast" id="toast"></div>
@@ -1860,14 +1907,85 @@
     return null;
   }
   var BAOSHAN_MOUNTAINS = ["room", "wiggle", "door"];
-  function routeLearn(ci, li, ki) {
-    var pick = window.LearnData ? LearnData.pickId(LearnData.kindForKi(ki), ci, li) : { id: "" };
+  var learnReminder = null;
+  function learnInfo(ci, li, ki) {
+    var LD = window.LearnData;
+    var kind = LD ? LD.kindForKi(ki) : "";
+    var pick = LD ? LD.pickId(kind, ci, li) : { id: "", title: "" };
     var id = pick.id || "";
+    var row = LD && id ? LD.findById(kind, id) : null;
+    var name = (row && (row.name || row.title)) || pick.title || (kind + " " + id);
+    var owned = kind === "线上课程" ? !!(LD && LD.hasOnlineQual(id)) : true;
+    var key = LD ? LD.nodeKey(roleId, ci, li, ki) : "";
+    var rule = LD ? LD.getRule(key) : { secondsEnabled: false, seconds: 0 };
+    var prog = LD ? LD.getProgress(key) : { watchedSec: 0, completed: false };
+    return { kind: kind, id: id, name: name, owned: owned, key: key, rule: rule, progress: prog, row: row };
+  }
+  function learnRuleText(info) {
+    if (info.rule.secondsEnabled && info.rule.seconds > 0) {
+      return "学完条件：累计有效观看 " + info.rule.seconds + " 秒（页面在前台且正在播放才计时）。已观看 " + Math.min(info.progress.watchedSec, info.rule.seconds) + " / " + info.rule.seconds + " 秒。";
+    }
+    if (info.kind === "短视频") return "学完条件：进入播放页并开始播放即算学完。";
+    if (info.kind === "线上课程") return "学完条件：进入对应线上课程的学习详情页即算学完。";
+    return "学完条件：进入直播间即算学完。";
+  }
+  function openLearnReminder(ci, li, ki, node) {
+    var info = learnInfo(ci, li, ki);
+    if (!info.kind) { routeLearnDirect(ci, li, ki); return; }
+    learnReminder = { ci: ci, li: li, ki: ki, info: info };
+    var ico = document.getElementById("learn-ico");
+    var title = document.getElementById("learn-title");
+    var name = document.getElementById("learn-name");
+    var desc = document.getElementById("learn-desc");
+    var rule = document.getElementById("learn-rule");
+    if (info.kind === "直播间") {
+      ico.textContent = "🎥";
+      title.textContent = "即将前往直播间";
+      name.textContent = "直播间 ·「" + info.name + "」";
+      desc.textContent = "点击确认后，将前往超级爸妈 APP 的直播间页面进行学习；学完后返回学习地图。";
+    } else if (info.kind === "短视频") {
+      ico.textContent = "🎬";
+      title.textContent = "即将前往短视频";
+      name.textContent = "短视频 ·「" + info.name + "」";
+      desc.textContent = "点击确认后，将前往超级爸妈 APP 的短视频播放页进行学习；看完后返回学习地图。";
+    } else {
+      ico.textContent = "📘";
+      title.textContent = info.owned ? "即将前往线上课程学习" : "即将查看线上课程商品";
+      name.textContent = "线上课程 ·「" + info.name + "」";
+      desc.textContent = info.owned
+        ? "你已拥有该线上课程商品对应的产品资格，点击确认后将前往该产品的学习详情页。"
+        : "你还没有拥有该线上课程商品对应的产品资格，点击确认后将前往课程商品详情页了解/购买。";
+    }
+    rule.textContent = learnRuleText(info);
+    document.getElementById("learn-confirm").textContent = info.kind === "线上课程" && !info.owned ? "查看商品详情" : "确认前往";
+    document.getElementById("learn-mask").hidden = false;
+  }
+  function closeLearnReminder() {
+    learnReminder = null;
+    var m = document.getElementById("learn-mask");
+    if (m) m.hidden = true;
+  }
+  function goStudyPage(mode, id, ci, li, ki) {
+    var payload = { mode: mode, id: id, ci: ci, li: li, ki: ki, role: roleId };
+    if (window.self !== window.top) {
+      try { window.parent.postMessage({ type: "q6-view", view: "study", params: payload }, "*"); return; } catch (e) { /* ignore */ }
+    }
+    location.href = "home-app.html#/study?" + "mode=" + encodeURIComponent(mode) + "&id=" + encodeURIComponent(id) + "&ci=" + ci + "&li=" + li + "&ki=" + ki + "&role=" + encodeURIComponent(roleId);
+  }
+  function routeLearnDirect(ci, li, ki) {
+    var info = learnInfo(ci, li, ki);
+    var id = info.id || "";
     var qs = "id=" + encodeURIComponent(id) + "&ci=" + ci + "&li=" + li + "&ki=" + ki + "&role=" + encodeURIComponent(roleId);
-    if (ki === 0) { goTutorRoute("#/tutor/live?" + qs); return; }
-    if (ki === 2) { goTutorRoute("#/tutor/short-video?" + qs); return; }
-    if (ki === 4) { goTutorRoute("#/tutor/column?" + qs); return; }
+    if (info.kind === "直播间" || ki === 0) { goTutorRoute("#/tutor/live?" + qs); return; }
+    if (info.kind === "短视频" || ki === 2) { goTutorRoute("#/tutor/short-video?" + qs); return; }
+    if (info.kind === "线上课程" || ki === 4) {
+      goStudyPage(info.owned ? "online" : "product", id, ci, li, ki);
+      return;
+    }
     toast("这一节先记上。学、练、评做完都会回到这张学习地图。");
+  }
+  function routeLearn(ci, li, ki) {
+    openLearnReminder(ci, li, ki, CHAPTERS[ci] && CHAPTERS[ci].loops[li] && CHAPTERS[ci].loops[li].nodes[ki]);
   }
   function consumeLearnReturn() {
     var raw = null;
@@ -1876,8 +1994,15 @@
       sessionStorage.removeItem("tutor-learn-return");
       raw = text ? JSON.parse(text) : null;
     } catch (e) { raw = null; }
-    if (!raw || !raw.done) return false;
+    if (!raw) return false;
     if (raw.role && raw.role !== roleId) return false;
+    if (!raw.done) {
+      var info0 = learnInfo(+raw.ci, +raw.li, +raw.ki);
+      var msg = "本次还没达到学完要求";
+      if (info0.rule.secondsEnabled && info0.rule.seconds > 0) msg += "（已观看 " + Math.min(info0.progress.watchedSec, info0.rule.seconds) + " / " + info0.rule.seconds + " 秒）";
+      toast(msg + "，节点暂未点亮，可再进入继续学习。");
+      return false;
+    }
     var rci = +raw.ci, rli = +raw.li, rki = +raw.ki;
     var spot = document.querySelector('.spot[data-ci="' + rci + '"][data-li="' + rli + '"][data-ki="' + rki + '"]');
     if (spot) {
@@ -2885,6 +3010,14 @@
       }
       goApp("home");
     });
+  };
+  document.getElementById("learn-cancel").onclick = closeLearnReminder;
+  document.getElementById("learn-mask").onclick = function (ev) { if (ev.target === this) closeLearnReminder(); };
+  document.getElementById("learn-confirm").onclick = function () {
+    var r = learnReminder;
+    if (!r) return;
+    closeLearnReminder();
+    routeLearnDirect(r.ci, r.li, r.ki);
   };
   document.getElementById("ex-later").onclick = function () { press(this, function () { show("map"); }); };
   document.getElementById("ex-go").onclick = function () {

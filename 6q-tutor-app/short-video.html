@@ -10,14 +10,24 @@
   .ios { width:390px; height:844px; padding:10px; border-radius:46px; background:linear-gradient(165deg,#3a3a3c,#111); }
   .phone { height:100%; border-radius:36px; overflow:hidden; position:relative; background:#000; }
   .stage { position:absolute; inset:0; background:linear-gradient(200deg,#3d2a42,#101820 60%); display:flex; align-items:center; justify-content:center; }
-  .play { width:72px; height:72px; border-radius:50%; border:0; background:rgba(255,255,255,.18); color:#fff; font-size:28px; cursor:pointer; }
-  .side { position:absolute; right:12px; bottom:140px; display:flex; flex-direction:column; gap:14px; align-items:center; font-size:11px; }
+  .play { width:72px; height:72px; border-radius:50%; border:0; background:rgba(255,255,255,.18); color:#fff; font-size:28px; cursor:pointer; transition:transform .15s ease; }
+  .play:active { transform:scale(.94); }
+  .play.playing { background:rgba(255,179,92,.28); box-shadow:0 0 0 10px rgba(255,179,92,.12); }
+  .side { position:absolute; right:12px; bottom:170px; display:flex; flex-direction:column; gap:14px; align-items:center; font-size:11px; }
   .side button { width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.15); color:#fff; cursor:pointer; }
-  .info { position:absolute; left:0; right:0; bottom:0; padding:16px 72px 80px 16px; background:linear-gradient(transparent,rgba(0,0,0,.8)); }
+  .info { position:absolute; left:0; right:0; bottom:0; padding:16px 72px 96px 16px; background:linear-gradient(transparent,rgba(0,0,0,.85)); }
   .info h1 { margin:0 0 8px; font-size:17px; line-height:1.4; }
   .info p { margin:0; font-size:12px; color:rgba(255,255,255,.75); }
-  .done { position:absolute; left:16px; right:16px; bottom:18px; height:44px; border:0; border-radius:12px; background:#f2417c; color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
+  .learn-panel { position:absolute; left:14px; right:14px; top:96px; z-index:2; padding:9px 11px; border-radius:12px; background:rgba(0,0,0,.42); border:1px solid rgba(255,255,255,.14); font-size:12px; }
+  .learn-row { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .learn-state { font-weight:800; color:#ffd58a; }
+  .learn-state.done { color:#7fe0a4; }
+  .bar-track { margin-top:6px; height:5px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; }
+  .bar-fill { height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#ffb35c,#f08a2a); transition:width .3s ease; }
+  .done { position:absolute; left:16px; right:16px; bottom:18px; z-index:3; height:44px; border:0; border-radius:12px; background:#f2417c; color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
   .back { position:absolute; top:52px; left:14px; z-index:2; height:32px; padding:0 12px; border-radius:99px; border:1px solid rgba(255,255,255,.3); background:rgba(0,0,0,.35); color:#fff; cursor:pointer; }
+  .toast-tip { position:absolute; left:16px; right:16px; bottom:72px; z-index:4; padding:9px 12px; border-radius:12px; background:rgba(20,20,20,.9); color:#ffe0ba; font-size:12px; font-weight:700; text-align:center; opacity:0; transition:opacity .2s ease; pointer-events:none; }
+  .toast-tip.on { opacity:1; }
 </style>
 <script>
 (function () {
@@ -36,10 +46,15 @@
 <body>
 <div class="ios"><div class="phone">
   <button class="back" type="button" id="back-map">‹ 地图</button>
-  <div class="stage"><button class="play" type="button" aria-label="播放">▶</button></div>
+  <div class="learn-panel">
+    <div class="learn-row"><span id="learn-rule-txt">学完条件加载中…</span><span class="learn-state" id="learn-state">未开始</span></div>
+    <div class="bar-track"><div class="bar-fill" id="learn-fill"></div></div>
+  </div>
+  <div class="stage"><button class="play" type="button" id="play-btn" aria-label="播放">▶</button></div>
   <div class="side"><button type="button">♥</button><span id="likes">0</span><button type="button">💬</button><span>评论</span></div>
   <div class="info"><h1 id="title">短视频</h1><p id="sub"></p></div>
-  <button class="done" type="button" id="done">看完，返回学习地图</button>
+  <div class="toast-tip" id="toast-tip"></div>
+  <button class="done" type="button" id="done">返回学习地图</button>
 </div></div>
 <script src="learn-data.js"></script>
 <script src="js/tutor-embed.js"></script>
@@ -47,21 +62,81 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var id = q.get("id") || "";
-  var row = window.LearnData && LearnData.findById("短视频", id);
+  var ci = parseInt(q.get("ci") || "0", 10) || 0;
+  var li = parseInt(q.get("li") || "0", 10) || 0;
+  var ki = q.get("ki") !== null && q.get("ki") !== "" ? parseInt(q.get("ki"), 10) : 2;
+  if (isNaN(ki)) ki = 2;
+  var role = q.get("role") || sessionStorage.getItem("tutor-role") || "student";
+  var LD = window.LearnData;
+  var key = LD ? LD.nodeKey(role, ci, li, ki) : "";
+  var rule = LD ? LD.getRule(key) : { secondsEnabled: false, seconds: 0 };
+  var row = LD && LD.findById("短视频", id);
+  var videoTitle = (row && row.title) || ("短视频 " + id);
   if (row) {
     document.getElementById("title").textContent = row.title;
     document.getElementById("sub").textContent = (row.shortVideoCategoryName || "") + " · " + (row.durationFormat || "") + " · " + (row.type === 1 ? "付费" : "免费");
     document.getElementById("likes").textContent = row.likeNum || 0;
   } else if (id) document.getElementById("title").textContent = "短视频 " + id;
+
+  var playing = false;
+  var playBtn = document.getElementById("play-btn");
+  function tip(msg) {
+    var el = document.getElementById("toast-tip");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(tip._t);
+    tip._t = setTimeout(function () { el.classList.remove("on"); }, 2200);
+  }
+  function paintState() {
+    var prog = LD ? LD.getProgress(key) : { watchedSec: 0, completed: false };
+    var ruleTxt = document.getElementById("learn-rule-txt");
+    var stateEl = document.getElementById("learn-state");
+    var fill = document.getElementById("learn-fill");
+    if (rule.secondsEnabled && rule.seconds > 0) {
+      var cur = Math.min(prog.watchedSec, rule.seconds);
+      ruleTxt.textContent = "累计有效观看 " + cur + " / " + rule.seconds + " 秒";
+      fill.style.width = Math.round((cur / rule.seconds) * 100) + "%";
+    } else {
+      ruleTxt.textContent = "点播放即算学完";
+      fill.style.width = prog.completed ? "100%" : "0%";
+    }
+    if (prog.completed) {
+      stateEl.textContent = "已学完";
+      stateEl.className = "learn-state done";
+    } else if (playing) {
+      stateEl.textContent = "播放中…";
+      stateEl.className = "learn-state";
+    } else {
+      stateEl.textContent = "未开始";
+      stateEl.className = "learn-state";
+    }
+  }
+  if (LD) paintState();
+  var timer = setInterval(function () {
+    if (!LD || !playing || document.hidden) return;
+    if (rule.secondsEnabled && rule.seconds > 0) {
+      var before = LD.isCompleted(key);
+      var prog = LD.addWatched(role, ci, li, ki, 1, { kind: "短视频", id: id, name: videoTitle });
+      if (!before && prog.completed) tip("已累计观看 " + rule.seconds + " 秒，本节已学完！");
+    }
+    paintState();
+  }, 1000);
+  playBtn.onclick = function () {
+    playing = !playing;
+    playBtn.textContent = playing ? "⏸" : "▶";
+    playBtn.classList.toggle("playing", playing);
+    if (LD && playing && !rule.secondsEnabled) {
+      var before = LD.isCompleted(key);
+      LD.completeNode(role, ci, li, ki, { kind: "短视频", id: id, name: videoTitle });
+      if (!before) tip("已开始播放，本节已学完！");
+    }
+    paintState();
+  };
+
   function ensureTutorMapForReturn() {
     try {
       var saved = JSON.parse(sessionStorage.getItem("tutor-map") || "null");
       if (saved && saved.seen) return;
-      var ci = parseInt(q.get("ci") || "0", 10) || 0;
-      var li = parseInt(q.get("li") || "0", 10) || 0;
-      var ki = q.get("ki") !== null && q.get("ki") !== "" ? parseInt(q.get("ki"), 10) : 2;
-      if (isNaN(ki)) ki = 2;
-      var role = q.get("role") || "student";
       var to = parseInt(sessionStorage.getItem("tutor-demo-to") || "0", 10) || 0;
       if (ci > to) to = ci;
       sessionStorage.setItem("tutor-map", JSON.stringify({ seen: true, to: to, ci: ci, li: li, ni: ki, role: role }));
@@ -69,7 +144,10 @@
     } catch (e) { /* ignore */ }
   }
   function finish() {
-    var payload = { ci: q.get("ci"), li: q.get("li"), ki: q.get("ki"), role: q.get("role"), done: true, id: id };
+    clearInterval(timer);
+    var done = LD ? LD.isCompleted(key) : false;
+    var prog = LD ? LD.getProgress(key) : { watchedSec: 0 };
+    var payload = { ci: ci, li: li, ki: ki, role: role, done: done, id: id, kind: "短视频", watchedSec: prog.watchedSec };
     try { sessionStorage.setItem("tutor-learn-return", JSON.stringify(payload)); } catch (e) { /* ignore */ }
     ensureTutorMapForReturn();
     if (window.TutorEmbed) TutorEmbed.go("proto.html?from=practice");

@@ -17,11 +17,20 @@
   @keyframes pulse { 50% { opacity:.35; } }
   .title { margin:10px 0 4px; font-size:20px; font-weight:800; line-height:1.35; }
   .meta { font-size:12px; color:rgba(255,255,255,.72); }
-  .chat { height:150px; border-top:1px solid rgba(255,255,255,.08); background:#161616; padding:10px 12px; overflow:auto; font-size:12px; color:#ccc; }
+  .learn-panel { margin-top:12px; padding:10px 12px; border-radius:12px; background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.14); font-size:12px; line-height:1.6; }
+  .learn-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .learn-state { font-weight:800; color:#ffd58a; }
+  .learn-state.done { color:#7fe0a4; }
+  .bar-track { margin-top:7px; height:6px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; }
+  .bar-fill { height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#ffb35c,#f08a2a); transition:width .3s ease; }
+  .chat { height:132px; border-top:1px solid rgba(255,255,255,.08); background:#161616; padding:10px 12px; overflow:auto; font-size:12px; color:#ccc; }
   .chat p { margin:0 0 6px; }
   .bar { display:flex; gap:8px; padding:12px; background:#0d0d0d; border-top:1px solid rgba(255,255,255,.06); }
   .back { flex:1; height:44px; border:0; border-radius:12px; background:linear-gradient(180deg,#ffb35c,#f08a2a); color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
+  .pause { flex:none; height:44px; padding:0 14px; border-radius:12px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.1); color:#fff; font-size:13px; font-weight:700; cursor:pointer; }
   .topbtn { position:absolute; z-index:5; top:52px; left:14px; height:32px; padding:0 12px; border-radius:99px; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.35); color:#fff; font-size:13px; cursor:pointer; }
+  .toast-tip { position:absolute; left:16px; right:16px; bottom:86px; z-index:6; padding:9px 12px; border-radius:12px; background:rgba(20,20,20,.88); color:#ffe0ba; font-size:12px; font-weight:700; text-align:center; opacity:0; transition:opacity .2s ease; pointer-events:none; }
+  .toast-tip.on { opacity:1; }
 </style>
 <script>
 (function () {
@@ -45,9 +54,17 @@
     <span class="live-badge" id="badge"><i></i><span id="badge-txt">直播中</span></span>
     <h1 class="title" id="title">直播间</h1>
     <p class="meta" id="meta"></p>
+    <div class="learn-panel">
+      <div class="learn-row"><span id="learn-rule-txt">学完条件加载中…</span><span class="learn-state" id="learn-state">学习中</span></div>
+      <div class="bar-track"><div class="bar-fill" id="learn-fill"></div></div>
+    </div>
   </div>
   <div class="chat" id="chat"></div>
-  <div class="bar"><button class="back" type="button" id="done">学完返回学习地图</button></div>
+  <div class="bar">
+    <button class="pause" type="button" id="pause-btn">暂停观看</button>
+    <button class="back" type="button" id="done">返回学习地图</button>
+  </div>
+  <div class="toast-tip" id="toast-tip"></div>
 </div></div>
 <script src="learn-data.js"></script>
 <script src="js/tutor-embed.js"></script>
@@ -55,7 +72,17 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var id = q.get("id") || "";
-  var room = window.LearnData && LearnData.findById("直播间", id);
+  var ci = parseInt(q.get("ci") || "0", 10) || 0;
+  var li = parseInt(q.get("li") || "0", 10) || 0;
+  var ki = q.get("ki") !== null && q.get("ki") !== "" ? parseInt(q.get("ki"), 10) : 0;
+  if (isNaN(ki)) ki = 0;
+  var role = q.get("role") || sessionStorage.getItem("tutor-role") || "student";
+  var LD = window.LearnData;
+  var key = LD ? LD.nodeKey(role, ci, li, ki) : "";
+  var rule = LD ? LD.getRule(key) : { secondsEnabled: false, seconds: 0 };
+  var room = LD && LD.findById("直播间", id);
+  var roomName = (room && room.name) || ("直播间 " + id);
+
   var titleEl = document.getElementById("title");
   var metaEl = document.getElementById("meta");
   var badgeTxt = document.getElementById("badge-txt");
@@ -80,19 +107,74 @@
     try {
       var saved = JSON.parse(sessionStorage.getItem("tutor-map") || "null");
       if (saved && saved.seen) return;
-      var ci = parseInt(q.get("ci") || "0", 10) || 0;
-      var li = parseInt(q.get("li") || "0", 10) || 0;
-      var ki = q.get("ki") !== null && q.get("ki") !== "" ? parseInt(q.get("ki"), 10) : 0;
-      if (isNaN(ki)) ki = 0;
-      var role = q.get("role") || "student";
       var to = parseInt(sessionStorage.getItem("tutor-demo-to") || "0", 10) || 0;
       if (ci > to) to = ci;
       sessionStorage.setItem("tutor-map", JSON.stringify({ seen: true, to: to, ci: ci, li: li, ni: ki, role: role }));
       sessionStorage.setItem("tutor-role", role);
     } catch (e) { /* ignore */ }
   }
+  function tip(msg) {
+    var el = document.getElementById("toast-tip");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(tip._t);
+    tip._t = setTimeout(function () { el.classList.remove("on"); }, 2200);
+  }
+  var playing = !document.hidden;
+  var pauseBtn = document.getElementById("pause-btn");
+  function paintState() {
+    var prog = LD ? LD.getProgress(key) : { watchedSec: 0, completed: false };
+    var ruleTxt = document.getElementById("learn-rule-txt");
+    var stateEl = document.getElementById("learn-state");
+    var fill = document.getElementById("learn-fill");
+    if (rule.secondsEnabled && rule.seconds > 0) {
+      var cur = Math.min(prog.watchedSec, rule.seconds);
+      ruleTxt.textContent = "累计有效观看 " + cur + " / " + rule.seconds + " 秒";
+      fill.style.width = Math.round((cur / rule.seconds) * 100) + "%";
+    } else {
+      ruleTxt.textContent = "进入直播间即算学完";
+      fill.style.width = prog.completed ? "100%" : "0%";
+    }
+    if (prog.completed) {
+      stateEl.textContent = "已学完";
+      stateEl.className = "learn-state done";
+    } else {
+      stateEl.textContent = playing ? "观看中…" : "已暂停";
+      stateEl.className = "learn-state";
+    }
+  }
+  if (LD) {
+    if (!rule.secondsEnabled) {
+      LD.completeNode(role, ci, li, ki, { kind: "直播间", id: id, name: roomName });
+    } else if (LD.isCompleted(key)) {
+      paintState();
+    }
+    paintState();
+  }
+  var timer = setInterval(function () {
+    if (!LD) return;
+    if (document.hidden || !playing) { paintState(); return; }
+    var before = LD.isCompleted(key);
+    if (rule.secondsEnabled && rule.seconds > 0 && !before) {
+      var prog = LD.addWatched(role, ci, li, ki, 1, { kind: "直播间", id: id, name: roomName });
+      if (!before && prog.completed) tip("已累计观看 " + rule.seconds + " 秒，本节已学完！");
+    }
+    paintState();
+  }, 1000);
+  pauseBtn.onclick = function () {
+    playing = !playing;
+    pauseBtn.textContent = playing ? "暂停观看" : "继续观看";
+    paintState();
+  };
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { paintState(); }
+  });
+
   function finish() {
-    var payload = { ci: q.get("ci"), li: q.get("li"), ki: q.get("ki"), role: q.get("role"), done: true, id: id };
+    clearInterval(timer);
+    var done = LD ? LD.isCompleted(key) : false;
+    var prog = LD ? LD.getProgress(key) : { watchedSec: 0 };
+    var payload = { ci: ci, li: li, ki: ki, role: role, done: done, id: id, kind: "直播间", watchedSec: prog.watchedSec };
     try { sessionStorage.setItem("tutor-learn-return", JSON.stringify(payload)); } catch (e) { /* ignore */ }
     ensureTutorMapForReturn();
     if (window.TutorEmbed) TutorEmbed.go("proto.html?from=practice");

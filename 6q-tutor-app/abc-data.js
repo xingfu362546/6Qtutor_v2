@@ -26,8 +26,8 @@
     },
     C: {
       key: "C", name: "观察评判方", en: "Observer",
-      task: "看着 Q仔 和聆听方：先点选 B 最关键的一句，再用语音对 Q仔 说出理由：B 符合或违反了本组的哪一条判定维度。",
-      rule: "C 观察评判方：选对 B 最关键的一句 + 理由命中本组维度要点"
+      task: "回顾你在第二幕说过的话，用语音对 Q仔 说出点评：提到第二幕说过的内容，并说明它符合或违反了本组的哪一条判定维度。",
+      rule: "C 观察评判方：提及第二幕说过的内容 + 理由命中本组维度要点"
     }
   };
 
@@ -61,9 +61,10 @@
       bBadTpl: function (c) {
         return "这有什么好" + c.emotion + "的，别想太多。你就应该把心思放在正事上。";
       },
-      cGoodTpl: function (c, bOk) {
-        if (bOk) return "我选这句。B 先处理了心情，把对方「" + c.emotion + "」的情绪说出来了，也守住了聆听的边界。";
-        return "我选这句。B 没有先处理心情，直接讲道理、给建议，踩了不合格表现，本组要求先接住情绪。";
+      cGoodTpl: function (c, bOk, snippet) {
+        var lead = snippet ? "刚才我在第二幕说的是「" + snippet + "」。 " : "回顾我第二幕说过的话：";
+        if (bOk) return lead + "这段回应先处理了心情，把「" + c.emotion + "」的情绪说出来了，也守住了聆听的边界。";
+        return lead + "这段回应没有先处理心情，直接讲道理、给建议，踩了不合格表现，本组要求先接住情绪。";
       }
     },
     {
@@ -85,9 +86,10 @@
       bBadTpl: function () {
         return "你怎么这么不懂事，总是这样，你就应该听我的。别再说这些没用的。";
       },
-      cGoodTpl: function (c, bOk) {
-        if (bOk) return "我选这句。B 说清了自己的感受和影响，也尊重了对方，做到了照顾自己和尊重他人。";
-        return "我选这句。B 用你你你在指责和贴标签，没有说出自己的感受和影响，不合格。";
+      cGoodTpl: function (c, bOk, snippet) {
+        var lead = snippet ? "刚才我在第二幕说的是「" + snippet + "」。 " : "回顾我第二幕说过的话：";
+        if (bOk) return lead + "这段回应说清了自己的感受和影响，也尊重了对方，做到了照顾自己和尊重他人。";
+        return lead + "这段回应用了你你你在指责和贴标签，没有说出自己的感受和影响，不合格。";
       }
     },
     {
@@ -109,9 +111,10 @@
       bBadTpl: function () {
         return "今天必须说清楚，不说清楚谁也别走。你再说一句试试！";
       },
-      cGoodTpl: function (c, bOk) {
-        if (bOk) return "我选这句。B 及时识别到温度线在上升，先暂停并用深呼吸冷静下来，还约了时间再复盘。";
-        return "我选这句。B 没有及时暂停，反而越吵越升级，踩了不合格表现，应该先冷静再复盘。";
+      cGoodTpl: function (c, bOk, snippet) {
+        var lead = snippet ? "刚才我在第二幕说的是「" + snippet + "」。 " : "回顾我第二幕说过的话：";
+        if (bOk) return lead + "这段回应及时识别到温度线在上升，先暂停并用深呼吸冷静下来，还约了时间再复盘。";
+        return lead + "这段回应没有及时暂停，反而越吵越升级，踩了不合格表现，应该先冷静再复盘。";
       }
     },
     {
@@ -134,9 +137,10 @@
       bBadTpl: function () {
         return "这明显就是你的不对，听我的，赶紧去道歉。这事我来判，你别再说了。";
       },
-      cGoodTpl: function (c, bOk) {
-        if (bOk) return "我选这句。B 先蹲下来聆听对方的情绪，又用欣赏接住对方，还引导对方说出想要的愿景，没有站队。";
-        return "我选这句。B 没有蹲下来聆听，直接站队断案，没做到角色归位，不合格。";
+      cGoodTpl: function (c, bOk, snippet) {
+        var lead = snippet ? "刚才我在第二幕说的是「" + snippet + "」。 " : "回顾我第二幕说过的话：";
+        if (bOk) return lead + "这段回应先蹲下来聆听对方的情绪，又用欣赏接住对方，还引导对方说出想要的愿景，没有站队。";
+        return lead + "这段回应没有蹲下来聆听，直接站队断案，没做到角色归位，不合格。";
       }
     }
   ];
@@ -405,32 +409,49 @@
   var C_PROBLEM = ["不合格", "踩雷", "没做到", "未达到", "不应该", "讲道理", "给建议", "越界", "指责", "贴标签", "升级", "站队", "断案", "不够", "不对", "错误", "问题", "没有", "没接住", "没先"];
   var C_PRAISE = ["做得很好", "说得很好", "很准确", "符合标准", "没问题", "对了", "很棒", "挺好"];
 
-  function judgeC(groupId, bResult, pickedIndex, text) {
+  /* 判断 C 的发言有没有提到用户在第二幕说过的内容（关键词二元组重合 / 原句片段） */
+  function mentionsB(bText, cText) {
+    var c = norm(cText);
+    if (!c) return false;
+    var rawB = String(bText == null ? "" : bText);
+    var parts = rawB.split(/[。！？!?；;，,\n]/);
+    for (var i = 0; i < parts.length; i++) {
+      var p = norm(parts[i]);
+      if (p.length >= 4 && c.indexOf(p) >= 0) return true;
+    }
+    var b = norm(rawB);
+    if (!b) return false;
+    var set = {};
+    for (var bi = 0; bi < b.length - 1; bi++) set[b.slice(bi, bi + 2)] = true;
+    var seen = {}, hit = 0;
+    for (var ci = 0; ci < c.length - 1; ci++) {
+      var g2 = c.slice(ci, ci + 2);
+      if (set[g2] && !seen[g2]) { seen[g2] = true; hit += 1; }
+    }
+    return hit >= 2;
+  }
+
+  function judgeC(groupId, bResult, bText, text) {
     var g = groupById(groupId);
     var t = norm(text);
-    var sents = (bResult && bResult.sentences) || [];
-    if (pickedIndex == null || pickedIndex < 0) {
-      return { ok: false, reason: "先点选 B 最关键的那一句，再用语音说出你的观察理由。" };
+    if (!t) return { ok: false, reason: "没有听到你的发言。回顾你第二幕说过的话，再对照本组判定维度说出你的点评理由。" };
+    if (!mentionsB(bText, text)) {
+      return { ok: false, reason: "没有提到你在第二幕说过的内容。先提到你第二幕说过的内容，再点评它是否符合本组判定维度。" };
     }
-    if (bResult && typeof bResult.keyIndex === "number" && pickedIndex !== bResult.keyIndex) {
-      return { ok: false, reason: "选错了句子：最关键的是第 " + (bResult.keyIndex + 1) + " 句「" + (sents[bResult.keyIndex] || "") + "」。" };
-    }
-    if (!t) return { ok: false, reason: "没有听到你的理由。要对照本组判定维度说明 B 符合或违反了什么。" };
     var key = hasAny(t, g.cKeys);
     if (!key) {
-      return { ok: false, reason: "理由没有对应到本组判定维度。要说出 B 符合/违反了哪一条合格标准或不合格表现（如「" + g.dims[0].name + "」）。" };
+      return { ok: false, reason: "理由没有对应到本组判定维度。要说出第二幕那句话符合/违反了哪一条合格标准或不合格表现（如「" + g.dims[0].name + "」）。" };
     }
     if (bResult && bResult.ok) {
       var neg = hasAny(t, C_NEG);
-      if (neg) return { ok: false, reason: "B 这一句是符合合格标准的，观察结论说反了（你说到「" + neg + "」）。" };
-      return { ok: true, hits: ["观察维度：" + key], reason: "观察准确：选对了关键句，也对照本组判定维度说明了理由。" };
+      if (neg) return { ok: false, reason: "第二幕那句话是符合合格标准的，观察结论说反了（你说到「" + neg + "」）。" };
+      return { ok: true, hits: ["提及第二幕内容", "观察维度：" + key], reason: "观察准确：提到了第二幕说过的内容，也对照本组判定维度说明了理由。" };
     }
     var problem = hasAny(t, C_PROBLEM);
     if (!problem) {
-      var praise = hasAny(t, C_PRAISE);
-      if (praise || !problem) return { ok: false, reason: "B 这一句其实踩了不合格表现，要指出具体问题，不能只说好或只说维度名。" };
+      return { ok: false, reason: "第二幕那句话其实踩了不合格表现，要指出具体问题，不能只说好或只说维度名。" };
     }
-    return { ok: true, hits: ["观察维度：" + key], reason: "观察准确：指出了 B 的问题，并对应到本组的判定维度。" };
+    return { ok: true, hits: ["提及第二幕内容", "观察维度：" + key], reason: "观察准确：提到了第二幕说过的内容，并指出了问题，对应到本组的判定维度。" };
   }
 
   /* ---------------- 配置：一个练节点 = 1 组练习技术 + 1 道案例 ---------------- */
@@ -460,14 +481,21 @@
   }
 
   /* 演示语音文本：每个角色有「标准答法」与「踩雷说法」 */
-  function demoText(which, groupId, caseId, bResult) {
+  function demoText(which, groupId, caseId, bResult, bText) {
     var g = groupById(groupId);
     var c = caseById(caseId);
     if (which === "A-good") return c.aDemo;
     if (which === "A-bad") return c.aBad;
     if (which === "B-good") return g.bGoodTpl(c);
     if (which === "B-bad") return g.bBadTpl(c);
-    if (which === "C-good") return g.cGoodTpl(c, !!(bResult && bResult.ok));
+    if (which === "C-good") {
+      var snippet = "";
+      if (bText) {
+        var clean = String(bText).replace(/\s+/g, " ").trim();
+        snippet = clean.length > 18 ? clean.slice(0, 18) + "…" : clean;
+      }
+      return g.cGoodTpl(c, !!(bResult && bResult.ok), snippet);
+    }
     if (which === "C-bad") return C_BAD_DEMO;
     return "";
   }
@@ -485,6 +513,7 @@
     judgeA: judgeA,
     judgeB: judgeB,
     locateKey: locateKey,
+    mentionsB: mentionsB,
     judgeC: judgeC,
     configFor: configFor,
     demoText: demoText

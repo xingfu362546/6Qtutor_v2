@@ -176,7 +176,7 @@
     if (columnSt.recommended !== "") rows = rows.filter(function (r) { return String(r.recommended) === columnSt.recommended; });
     var pg = paginate(rows, columnSt);
 
-    var html = '<div class="pad"><div class="card"><div class="page-head"><div><h1>专栏管理</h1><p class="hint" style="margin:4px 0 0">接口 goods/online/specialColumn/list · 导学师「学」节点线上课程从此表选择专栏</p></div></div>';
+    var html = '<div class="pad"><div class="card"><div class="page-head"><div><h1>专栏管理</h1><p class="hint" style="margin:4px 0 0">接口 goods/online/specialColumn/list · 导学师「学」节点线上课程从此表选择「线上课程商品」</p></div></div>';
     html += '<div class="filters"><div class="filter"><span>专栏名称</span><input id="col-q" value="' + esc(columnSt.keyword) + '"></div>';
     html += '<div class="filter"><span>状态</span><select id="col-status"><option value="">全部</option><option value="1"' + (columnSt.status === "1" ? " selected" : "") + '>上架</option><option value="0"' + (columnSt.status === "0" ? " selected" : "") + '>下架</option><option value="2"' + (columnSt.status === "2" ? " selected" : "") + '>待上架</option></select></div>';
     html += '<div class="filter"><span>首页推荐</span><select id="col-rec"><option value="">全部</option><option value="1"' + (columnSt.recommended === "1" ? " selected" : "") + '>是</option><option value="0"' + (columnSt.recommended === "0" ? " selected" : "") + '>否</option></select></div>';
@@ -225,12 +225,18 @@
       };
     }
     if (kind === "线上课程") {
+      var onlineTypeName = { 3: "视频", 4: "直播", 5: "会员", 6: "专栏", 25: "训练营" };
       return {
-        module: "线上课程管理 · 专栏管理",
-        api: "goods/online/specialColumn/list",
-        columns: ["专栏ID", "专栏名称", "更新期数", "状态"],
+        module: "线上课程管理 · 线上课程商品",
+        api: "goods/api/goods/onlineGoodsList",
+        pickLabel: "选择一个线上课程商品",
+        columns: ["商品ID", "线上课程商品", "关联课程产品", "课程类型", "状态"],
         rows: state.columns.filter(function (r) { return r.status === 1; }).map(function (r) {
-          return { id: String(r.id), label: r.name, cells: [r.goslingResourceId || r.id, r.name, String(r.updatePeriods || "—"), r.status === 1 ? "上架" : "待上架"] };
+          return {
+            id: String(r.id),
+            label: r.name,
+            cells: [String(r.id), r.name, r.productName || "—", onlineTypeName[r.goslingResourceType] || "专栏", r.status === 1 ? "上架" : "待上架"]
+          };
         })
       };
     }

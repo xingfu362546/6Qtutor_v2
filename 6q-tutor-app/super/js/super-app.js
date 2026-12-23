@@ -19,12 +19,14 @@
 
   var homeView = document.getElementById("q6-home-view");
   var courseView = document.getElementById("q6-course-view");
+  var studyView = document.getElementById("q6-study-view");
   var tutorView = document.getElementById("q6-tutor-view");
   var tutorFrame = document.getElementById("q6-tutor-frame");
   var frameShell = document.querySelector(".q6-frame");
   var screenShell = document.querySelector(".q6-screen");
   var tabHome = document.getElementById("q6-tab-home");
   var tabCourse = document.getElementById("q6-tab-course");
+  var tabStudy = document.getElementById("q6-tab-study");
   var tabTutor = document.getElementById("q6-tab-tutor");
   var dockSelect = document.getElementById("demo-to");
   var dockRestart = document.getElementById("demo-restart");
@@ -47,6 +49,7 @@
       return { view: "tutor", tutorKey: key, params: params };
     }
     if (segs[0] === "course") return { view: "course", tutorKey: null, params: params };
+    if (segs[0] === "study") return { view: "study", tutorKey: null, params: params };
     return { view: "home", tutorKey: null, params: {} };
   }
 
@@ -67,6 +70,14 @@
     }
     if (route.view === "course") {
       return "#/course" + ((route.params && route.params.unlock) ? "?unlock=" + encodeURIComponent(route.params.unlock) : "");
+    }
+    if (route.view === "study") {
+      var u = new URLSearchParams();
+      Object.keys(route.params || {}).forEach(function (k) {
+        if (route.params[k] != null && route.params[k] !== "") u.set(k, route.params[k]);
+      });
+      var q = u.toString();
+      return "#/study" + (q ? "?" + q : "");
     }
     return "#/home";
   }
@@ -109,16 +120,24 @@
     route = route || { view: "home", tutorKey: null, params: {} };
     currentRoute = route;
     var view = route.view;
+    /* 从学习页返回导学师时强制重新加载导学师 iframe，让地图消费 tutor-learn-return 回传 */
+    if (view === "study") {
+      if (tutorFrame && currentTutorSrc !== "") tutorFrame.setAttribute("src", "about:blank");
+      currentTutorSrc = "";
+    }
     if (homeView) homeView.hidden = view !== "home";
     if (courseView) courseView.hidden = view !== "course";
+    if (studyView) studyView.hidden = view !== "study";
     if (tutorView) tutorView.hidden = view !== "tutor";
     if (frameShell) {
       frameShell.classList.toggle("view-tutor", view === "tutor");
       frameShell.classList.toggle("view-course", view === "course");
+      frameShell.classList.toggle("view-study", view === "study");
     }
     if (screenShell) {
       screenShell.classList.toggle("is-tutor", view === "tutor");
       screenShell.classList.toggle("is-course", view === "course");
+      screenShell.classList.toggle("is-study", view === "study");
     }
 
     if (tabHome) {
@@ -129,12 +148,17 @@
       tabCourse.classList.toggle("is-on", view === "course");
       if (view === "course") tabCourse.setAttribute("aria-current", "page"); else tabCourse.removeAttribute("aria-current");
     }
+    if (tabStudy) {
+      tabStudy.classList.toggle("is-on", view === "study");
+      if (view === "study") tabStudy.setAttribute("aria-current", "page"); else tabStudy.removeAttribute("aria-current");
+    }
     if (tabTutor) {
       tabTutor.classList.toggle("is-on", view === "tutor");
       if (view === "tutor") tabTutor.setAttribute("aria-current", "page"); else tabTutor.removeAttribute("aria-current");
     }
 
     document.title = view === "course" ? "6Q 超级爸妈 · 课程（APP）"
+      : view === "study" ? "6Q 超级爸妈 · 学习（APP）"
       : view === "tutor" ? "6Q 超级爸妈 · 导学师（APP）"
       : "6Q 超级爸妈 · 首页（APP）";
 
@@ -149,6 +173,9 @@
     if (view === "course") {
       var unlockId = parseInt(route.params.unlock || "0", 10) || 0;
       if (window.SuperCourse) window.SuperCourse.show(unlockId);
+    }
+    if (view === "study") {
+      if (window.SuperStudy) window.SuperStudy.show(route.params || {});
     }
 
     if (dockSelect) dockSelect.value = String(savedQualification());
@@ -209,6 +236,12 @@
           try { sessionStorage.setItem("tutor-unlock-ci", String(nextUnlock)); } catch (e) { /* ignore */ }
         }
         navigate("#/course" + (nextUnlock ? "?unlock=" + nextUnlock : ""));
+      } else if (msg.view === "study") {
+        var sp = msg.params || {};
+        var u = new URLSearchParams();
+        Object.keys(sp).forEach(function (k) { if (sp[k] != null && sp[k] !== "") u.set(k, sp[k]); });
+        var qs = u.toString();
+        navigate("#/study" + (qs ? "?" + qs : ""));
       }
       return;
     }

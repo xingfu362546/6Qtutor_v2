@@ -114,13 +114,14 @@ const SYSTEMS = [
 SYSTEMS.splice(1, 0, {
   name: "6Q AI",
   menus: [
+    { name: "智能体工具管理", children: ["工具管理"] },
     { name: "导学师", children: ["内容配置", "练题库", "评题库", "学习记录"] },
     { name: "AI专区", children: ["工具管理", "积分规则", "补给包", "消耗返还", "订单管理", "情绪词数据源"] }
   ]
 });
 var systemName = "6Q AI";
 var systemLastPage = {};
-var menuOpen = { "6Q AI/导学师": true, "6Q AI/AI专区": true, "直播/直播间管理": true, "6Q业务/运营管理": true, "6Q业务/线上课程管理": true };
+var menuOpen = { "6Q AI/智能体工具管理": true, "6Q AI/导学师": true, "6Q AI/AI专区": true, "直播/直播间管理": true, "6Q业务/运营管理": true, "6Q业务/线上课程管理": true };
 var adderOpen = false;
 
 var NODE_W = 240;
@@ -374,6 +375,7 @@ function currentSystem() {
   return SYSTEMS.filter(function (s) { return s.name === systemName; })[0] || SYSTEMS[0];
 }
 function pageKey(parent, name) {
+  if (systemName === "6Q AI" && parent === "智能体工具管理" && name === "工具管理") return "agent-tools";
   if (systemName === "6Q AI" && parent === "导学师" && name === "内容配置") return "content";
   if (systemName === "6Q AI" && parent === "导学师" && name === "练题库") return "abc-bank";
   if (systemName === "6Q AI" && parent === "导学师" && name === "评题库") return "ping-bank";
@@ -402,6 +404,7 @@ function defaultPageForSystem(sys) {
   return first ? pageKey("", first.name) : "frame:" + sys + "/工作台";
 }
 function pageLabel() {
+  if (page === "agent-tools") return "智能体工具管理";
   if (page === "content") return "内容配置";
   if (page === "abc-bank") return "练题库";
   if (page === "ping-bank") return "评题库";
@@ -483,7 +486,11 @@ function render() {
   });
   document.getElementById("pagetab").innerHTML = "<span>" + esc(pageLabel()) + "</span>";
   document.getElementById("content").onclick = null;
-  if (page === "content") renderCanvas();
+  if (page === "agent-tools") {
+    if (window.AGENT_TOOL_PAGES && window.AGENT_TOOL_PAGES["agent-tools"]) window.AGENT_TOOL_PAGES["agent-tools"].render();
+    else document.getElementById("content").innerHTML = '<div class="pad"><div class="card"><p class="hint">智能体工具管理模拟脚本未加载。</p></div></div>';
+  }
+  else if (page === "content") renderCanvas();
   else if (page === "abc-bank") { if (window.renderAbcBankPage) window.renderAbcBankPage(); else document.getElementById("content").innerHTML = '<div class="pad"><div class="card"><p class="hint">练题库脚本未加载。</p></div></div>'; }
   else if (page === "ping-bank") renderPingBankPage();
   else if (page === "learning-record") renderLearningRecordPage();
@@ -1211,12 +1218,13 @@ function showVersion(id) {
 function learnPickerHtml(n, lock) {
   var source = (window.CONTENT_CATALOG && window.CONTENT_CATALOG.learnSource) ? window.CONTENT_CATALOG.learnSource(n.learnKind) : LEARN_SOURCES[n.learnKind];
   if (!source) return "";
+  var pickLabel = source.pickLabel || ("选择" + n.learnKind);
   var head = source.columns.map(function (name) { return "<th>" + esc(name) + "</th>"; }).join("");
   var body = source.rows.map(function (row) {
     var on = n.targetId === row.id ? " on" : "";
     return '<tr class="' + on.trim() + '" data-pick="' + esc(row.id) + '" data-label="' + esc(row.label) + '" data-search="' + esc(row.cells.join(" ")) + '">' + row.cells.map(function (cell) { return "<td>" + esc(cell) + "</td>"; }).join("") + "</tr>";
   }).join("");
-  return '<label>选择' + esc(n.learnKind) + '</label><input id="f-pick-q" placeholder="搜索"' + lock + '><p class="hint">来自「' + esc(source.module) + '」。字段和状态与该模块列表 ' + esc(source.api) + ' 一致。</p><div class="pick-wrap"><table class="pick-table"><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  return '<label>' + esc(pickLabel) + '</label><input id="f-pick-q" placeholder="搜索"' + lock + '><p class="hint">来自「' + esc(source.module) + '」。字段和状态与该模块列表 ' + esc(source.api) + ' 一致；未拥有该商品资格进商品详情页，拥有对应产品资格进学习详情页。</p><div class="pick-wrap"><table class="pick-table"><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
 }
 function productPickerHtml(c, lock) {
   var q = chapterProductQuery;
@@ -1349,7 +1357,13 @@ function panelHtml(issues) {
     if (n.type === "练") html += '<label>工具类型</label><select id="f-tool"' + lock + ">" + ["情绪词", "四方格", "ABC对练", "挖宝山"].map(function (t) { return '<option' + (n.tool === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select>";
     if (n.type === "练" && n.tool === "四方格") html += sifangPickerHtml(n, lock);
     if (n.type === "练" && n.tool === "ABC对练") html += abcPickerHtml(n, lock);
-    if (n.type === "学") html += '<label>学习类型</label><select id="f-learn"' + lock + ">" + ["直播间", "线上课程", "短视频"].map(function (t) { return '<option' + (n.learnKind === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select>" + learnPickerHtml(n, lock);
+    if (n.type === "学") {
+      html += '<label>学习类型</label><select id="f-learn"' + lock + ">" + ["直播间", "线上课程", "短视频"].map(function (t) { return '<option' + (n.learnKind === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select>" + learnPickerHtml(n, lock);
+      var secOn = !!n.learnSecondsEnabled;
+      html += '<label>完成指标</label><div style="display:flex;align-items:center;gap:8px;margin:4px 0 8px"><input type="checkbox" id="f-learn-sec-on"' + (secOn ? " checked" : "") + lock + ' style="width:16px;height:16px;margin:0"><span>开启「按观看秒数」达标</span></div>';
+      html += '<input id="f-learn-sec" type="number" min="1" step="1" placeholder="需观看秒数（秒）" value="' + (n.learnSeconds ? esc(n.learnSeconds) : "") + '"' + (secOn ? "" : " disabled") + lock + '>';
+      html += '<p class="hint">不开启：进入 / 开始播放即算学完，不卡时长（不设固定秒数）；开启：直播 / 短视频 / 线上课程按累计有效观看达到配置秒数才算学完（仅在页面处于前台且播放中计时）。</p>';
+    }
     if (n.type === "评") html += pingPickerHtml(n, lock);
     html += '<label>节点说明</label><textarea id="f-desc"' + lock + ">" + esc(n.desc) + '</textarea><label>可否反复学习</label><select id="f-repeat"' + lock + '><option' + (n.repeat === "是" ? " selected" : "") + '>是</option><option' + (n.repeat === "否" ? " selected" : "") + ">否</option></select>";
     html += '<p class="hint">在画布上选中这个节点，按回车删除。</p>';
@@ -1628,6 +1642,21 @@ function bindPanel() {
     n.learnKind = v;
     renderCanvas();
   });
+  var secOnEl = document.getElementById("f-learn-sec-on");
+  if (secOnEl) secOnEl.onchange = function () {
+    if (historyOpen || !selected || selected.kind !== "node") return;
+    var node = byId(nodes, selected.id);
+    if (!node) return;
+    node.learnSecondsEnabled = secOnEl.checked;
+    renderCanvas();
+  };
+  var secEl = document.getElementById("f-learn-sec");
+  if (secEl) secEl.oninput = secEl.onchange = function () {
+    if (historyOpen || !selected || selected.kind !== "node") return;
+    var node = byId(nodes, selected.id);
+    if (!node) return;
+    node.learnSeconds = secEl.value === "" ? "" : Math.max(1, parseInt(secEl.value, 10) || 1);
+  };
   bindField("f-desc", function (v, n) {
     n.desc = v;
     var name = document.querySelector(".node.selected .name");
@@ -1959,7 +1988,8 @@ function productDetailHtml() {
     "content": "content", "abc-bank": "abc-bank", "ping-bank": "ping-bank", "learning-record": "learning-record",
     "ai-tools": "ai-tools", "ai-points": "ai-points", "ai-pack": "ai-pack",
     "ai-return": "ai-return", "ai-orders": "ai-orders", "ai-emotion-source": "ai-emotion-source",
-    "ai-overview": "ai-tools"
+    "ai-overview": "ai-tools",
+    "agent-tools": "agent-tools"
   };
   if (map[leaf]) {
     systemName = "6Q AI";

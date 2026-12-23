@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="super/css/super-course.css?v=2" />
     <link rel="stylesheet" href="super/css/course-page.css?v=1" />
     <link rel="stylesheet" href="super/css/demo-dock.css?v=1" />
+    <link rel="stylesheet" href="super/css/study-online.css?v=1" />
   </head>
   <body class="app-body">
     <svg class="q6-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -229,6 +230,7 @@
             </div>
 
             <div class="app-scroll q6-scroll q6-course-view" id="q6-course-view" hidden></div>
+            <div class="app-scroll q6-scroll q6-study-view" id="q6-study-view" hidden></div>
 
             <div class="q6-tutor-view" id="q6-tutor-view" hidden>
               <iframe id="q6-tutor-frame" title="导学师" src="about:blank"></iframe>
@@ -245,9 +247,9 @@
                 <span class="q6-tab__hero-ico"><svg aria-hidden="true"><use href="#i-compass" /></svg></span>
                 <span class="q6-tab__hero-txt">导学师</span>
               </a>
-              <button class="q6-tab" type="button" data-stub>
+              <a class="q6-tab" id="q6-tab-study" href="#/study">
                 <svg aria-hidden="true"><use href="#i-study" /></svg>学习
-              </button>
+              </a>
               <button class="q6-tab" type="button" data-stub>
                 <svg aria-hidden="true"><use href="#i-me" /></svg>我的
               </button>
@@ -274,7 +276,9 @@
     </aside>
     <script src="super/js/device.js"></script>
     <script src="super/js/home6q.js?v=2"></script>
+    <script src="learn-data.js"></script>
     <script src="super/js/super-course.js?v=1"></script>
-    <script src="super/js/super-app.js?v=5"></script>
+    <script src="super/js/study-online.js?v=2"></script>
+    <script src="super/js/super-app.js?v=8"></script>
   </body>
 </html>
